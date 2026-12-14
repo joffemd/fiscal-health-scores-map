@@ -1,0 +1,47 @@
+import openpyxl, json, re, csv
+wb=openpyxl.load_workbook('out/FY2025_Fiscal_Health_Scores.xlsx',data_only=True)
+places={}
+for r in csv.DictReader(open('geo/2024_Gaz_place_national.txt'),delimiter='\t'):
+    r={k.strip():v.strip() for k,v in r.items()}
+    places.setdefault(r['USPS'],[]).append((r['NAME'],float(r['INTPTLAT']),float(r['INTPTLONG'])))
+counties={}
+for r in csv.DictReader(open('geo/2024_Gaz_counties_national.txt'),delimiter='\t'):
+    r={k.strip():v.strip() for k,v in r.items()}
+    counties[(r['USPS'],r['NAME'].lower())]=(float(r['INTPTLAT']),float(r['INTPTLONG']))
+SUF=r' (city|town|village|borough|municipality|CDP|urban county|city and borough|metropolitan government \(balance\)|city \(balance\)|consolidated government \(balance\)|unified government \(balance\)|metro government \(balance\))$'
+ALIAS={('HI','City and County of Honolulu'):'Urban Honolulu',('KY','Lexington-Fayette Urban County'):'Lexington-Fayette',('CA','Paradise Of'):'Paradise',('CA','Cathedral'):'Cathedral City',('CA','Saint Helena'):'St. Helena',('IN','Indianapolis'):'Indianapolis',('NV','Carson City'):'Carson City'}
+def geo(st,name):
+    if name.endswith(' County'):
+        c=counties.get((st,name.lower()))
+        if c: return c
+    n=ALIAS.get((st,name),name)
+    cands=[(p,la,lo) for p,la,lo in places.get(st,[]) if re.sub(SUF,'',p).lower()==n.lower()]
+    if not cands: cands=[(p,la,lo) for p,la,lo in places.get(st,[]) if p.lower().startswith(n.lower()+' ') or p.lower().startswith(n.lower()+'-')]
+    pri=['city','town','village','borough','urban county','balance','CDP']
+    cands.sort(key=lambda c:next((i for i,s in enumerate(pri) if s in c[0]),9))
+    return (cands[0][1],cands[0][2]) if cands else None
+def rows(sheet,hdr=4):
+    ws=wb[sheet]; H=[c.value for c in ws[hdr]]
+    for r in ws.iter_rows(min_row=hdr+1,values_only=True):
+        if r[0] is None or r[H.index('SCORE')] is None: continue
+        yield dict(zip(H,r))
+out=[]; miss=[]
+def add(d,sample,st,name,etype,notes,pages):
+    g=geo(st,name)
+    if not g: miss.append((sample,st,name)); return
+    num=lambda k:(float(d[k]) if d.get(k) is not None else None)
+    out.append({'id':len(out),'sample':sample,'st':st,'name':name,'type':etype,'region':d.get('Employment region') or d.get('County (employment region)'),
+      'fye':d['Fiscal year end'],'months':d['Change months'],'lat':round(g[0],4),'lon':round(g[1],4),
+      'inp':{k:num(k) for k in ['Unrestricted net position','Gov-wide expenses','Gov-wide revenues','Total long-term liabilities','GF expenditures','GF assigned','GF unassigned','ZHVI start','ZHVI end','Employment start','Employment end']},
+      'ratio':[num('UNP / expenses'),num('LT liabilities / revenues'),num('GF (assigned+unassigned) / GF exp.'),num('Home value change'),num('Employment change')],
+      'pts':[num('UNP pts (20)'),num('Debt pts (30)'),num('GF pts (30)'),num('Home value pts (10)'),num('Employment pts (10)')],
+      'score':round(float(d['SCORE']),1),'notes':notes,'pages':pages})
+for d in rows('California'):
+    add(d,'California',"CA",d['Entity'],'County' if d['Type']=='County' else 'City',d.get('Data status') and f"Data status: {d['Data status']}. Source: {d['Financial data source']}.",None)
+for sheet,lab in [('National Sample','Large cities'),('Smaller Cities Sample','Smaller cities')]:
+    for d in rows(sheet):
+        add(d,lab,d['State'],d['Entity'],'County' if 'County' in d['Entity'] else 'City',d['Extraction notes'],d['ACFR pages used'])
+p=wb['Parameters']
+params=[{'metric':p.cell(r,1).value,'w':p.cell(r,2).value,'min':p.cell(r,3).value,'max':p.cell(r,4).value} for r in range(4,9)]
+json.dump({'params':params,'entities':out},open('geo/data.json','w'),separators=(',',':'))
+print(len(out),'miss',miss)
