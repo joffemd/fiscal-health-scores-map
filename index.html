@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiscal Health Scores for US Local Governments</title>
-<meta name="claude:search" content="An interactive US map of FY2025 fiscal health scores for 297 cities and counties, with each government shown as a green, yellow or red dot by score. Hover a dot for its name and score, filter by sample or score band, search by name, and click through to a detail page that breaks the score into its five metrics and lists the underlying financial and economic data. Also a municipal fiscal stress map, scorecard and drill-down dashboard.">
+<meta name="claude:search" content="An interactive US map of FY2025 fiscal health scores for 390 cities and counties, with each government shown as a green, yellow or red dot by score. Hover a dot for its name and score, filter by sample or score band, search by name, and click through to a detail page that breaks the score into its five metrics and lists the underlying financial and economic data. Also a municipal fiscal stress map, scorecard and drill-down dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -39,7 +39,7 @@ header p{color:#c9d3ee;max-width:70ch;margin:.6em 0 0}
 <header class="band">
   <div class="wrap">
     <h1 id="headline">Fiscal Health Scores for US Local Governments</h1>
-    <p id="dek">FY2025 fiscal health scores for 297 US cities and counties, built from each government's audited financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress.</p>
+    <p id="dek">FY2025 fiscal health scores for 390 US cities and counties, built from each government's audited financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress.</p>
     <div class="kpis" id="kpis"></div>
   </div>
 </header>
@@ -142,7 +142,7 @@ footer p{max-width:90ch;margin:.3em 0}
 <footer class="band">
   <div class="wrap">
     <p>Method: five metrics scored linearly between a zero-point and a full-point value and capped (Warning Signs method): unrestricted net position / expenses (20), long-term liabilities / revenues (30), General Fund assigned + unassigned balance / GF expenditures (30), one-year home value change (10) and one-year county employment change (10).</p>
-    <p>Sources: city and county ACFRs for fiscal years ending in 2025 (California entities from the supplied extraction file; others hand- or script-extracted from acfrs.reason.org), Zillow Home Value Index, and BLS Local Area Unemployment Statistics. The smaller-cities sample was extracted more lightly than the other two.</p>
+    <p>Sources: city and county ACFRs for fiscal years ending in 2025 (California entities from the supplied extraction file; others hand- or script-extracted from acfrs.reason.org, plus a supplied fiscal-health-inputs.csv for the CSV additions), Zillow Home Value Index, and BLS Local Area Unemployment Statistics. The smaller-cities sample was extracted more lightly than the large-city sample, and CSV figures are used as supplied.</p>
   </div>
 </footer>
 
@@ -156,7 +156,7 @@ const P=[
  {name:'GF assigned + unassigned / GF expenditures',w:30,min:0.02,max:0.32,fmt:'pct'},
  {name:'Home value change',w:10,min:-0.07,max:0.03,fmt:'pct'},
  {name:'County employment change',w:10,min:-0.1,max:0,fmt:'pct'}];
-const SAMPLES=['All','California','Large cities','Smaller cities'];
+const SAMPLES=['All','California','Large cities','Smaller cities','CSV additions'];
 const BANDS=[{k:'g',label:'70 and up',test:s=>s>=70},{k:'y',label:'50 to 69',test:s=>s>=50&&s<70},{k:'r',label:'Below 50',test:s=>s<50}];
 const COL={g:'#1a9850',y:'#f2b705',r:'#d73027'};
 const BANDNAME={g:'Healthy',y:'Watch',r:'Stressed'};

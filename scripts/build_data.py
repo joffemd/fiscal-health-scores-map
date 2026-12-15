@@ -4,6 +4,10 @@ places={}
 for r in csv.DictReader(open('geo/2024_Gaz_place_national.txt'),delimiter='\t'):
     r={k.strip():v.strip() for k,v in r.items()}
     places.setdefault(r['USPS'],[]).append((r['NAME'],float(r['INTPTLAT']),float(r['INTPTLONG'])))
+cousubs={}
+for r in csv.DictReader(open('geo/2024_Gaz_cousubs_national.txt'),delimiter='\t'):
+    r={k.strip():v.strip() for k,v in r.items()}
+    cousubs.setdefault(r['USPS'],[]).append((r['NAME'],float(r['INTPTLAT']),float(r['INTPTLONG'])))
 counties={}
 for r in csv.DictReader(open('geo/2024_Gaz_counties_national.txt'),delimiter='\t'):
     r={k.strip():v.strip() for k,v in r.items()}
@@ -19,6 +23,8 @@ def geo(st,name):
     if not cands: cands=[(p,la,lo) for p,la,lo in places.get(st,[]) if p.lower().startswith(n.lower()+' ') or p.lower().startswith(n.lower()+'-')]
     pri=['city','town','village','borough','urban county','balance','CDP']
     cands.sort(key=lambda c:next((i for i,s in enumerate(pri) if s in c[0]),9))
+    if not cands:
+        cands=[(p,la,lo) for p,la,lo in cousubs.get(st,[]) if re.sub(r' (town|city|township|plantation)$','',p).lower()==n.lower()]
     return (cands[0][1],cands[0][2]) if cands else None
 def rows(sheet,hdr=4):
     ws=wb[sheet]; H=[c.value for c in ws[hdr]]
@@ -41,6 +47,9 @@ for d in rows('California'):
 for sheet,lab in [('National Sample','Large cities'),('Smaller Cities Sample','Smaller cities')]:
     for d in rows(sheet):
         add(d,lab,d['State'],d['Entity'],'County' if 'County' in d['Entity'] else 'City',d['Extraction notes'],d['ACFR pages used'])
+for d in rows('Additional Entities'):
+    nt='Financial inputs from fiscal-health-inputs.csv'+(f" (listed there as {d['Entity name in CSV']})" if d.get('Entity name in CSV') else '')+'. '+(d.get('CSV notes') or '')
+    add(d,'CSV additions',d['State'],d['Entity'],d['Type'],nt.strip(),('Source document: '+d['Revenue source document']) if d.get('Revenue source document') else None)
 p=wb['Parameters']
 params=[{'metric':p.cell(r,1).value,'w':p.cell(r,2).value,'min':p.cell(r,3).value,'max':p.cell(r,4).value} for r in range(4,9)]
 json.dump({'params':params,'entities':out},open('geo/data.json','w'),separators=(',',':'))
