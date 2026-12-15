@@ -13,7 +13,7 @@ for r in csv.DictReader(open('geo/2024_Gaz_counties_national.txt'),delimiter='\t
     r={k.strip():v.strip() for k,v in r.items()}
     counties[(r['USPS'],r['NAME'].lower())]=(float(r['INTPTLAT']),float(r['INTPTLONG']))
 SUF=r' (city|town|village|borough|municipality|CDP|urban county|city and borough|metropolitan government \(balance\)|city \(balance\)|consolidated government \(balance\)|unified government \(balance\)|metro government \(balance\))$'
-ALIAS={('HI','City and County of Honolulu'):'Urban Honolulu',('KY','Lexington-Fayette Urban County'):'Lexington-Fayette',('CA','Paradise Of'):'Paradise',('CA','Cathedral'):'Cathedral City',('CA','Saint Helena'):'St. Helena',('IN','Indianapolis'):'Indianapolis',('NV','Carson City'):'Carson City'}
+ALIAS={('HI','City and County of Honolulu'):'Urban Honolulu',('KY','Lexington-Fayette Urban County'):'Lexington-Fayette',('CA','Paradise Of'):'Paradise',('CA','Cathedral'):'Cathedral City',('CA','Saint Helena'):'St. Helena',('IN','Indianapolis'):'Indianapolis',('NV','Carson City'):'Carson City',('TN','Mt. Juliet'):'Mount Juliet'}
 def geo(st,name):
     if name.endswith(' County'):
         c=counties.get((st,name.lower()))
@@ -50,6 +50,10 @@ for sheet,lab in [('National Sample','Large cities'),('Smaller Cities Sample','S
 for d in rows('Additional Entities'):
     nt='Financial inputs from fiscal-health-inputs.csv'+(f" (listed there as {d['Entity name in CSV']})" if d.get('Entity name in CSV') else '')+'. '+(d.get('CSV notes') or '')
     add(d,'CSV additions',d['State'],d['Entity'],d['Type'],nt.strip(),('Source document: '+d['Revenue source document']) if d.get('Revenue source document') else None)
+for d in rows('LTL Extracted'):
+    nt=('Financial inputs from fiscal-health-inputs.csv'+(f" (listed there as {d['Entity name in CSV']})" if d.get('Entity name in CSV') else '')+
+        f". The CSV lacked long-term liabilities, so they were extracted by script from the ACFR: total liabilities of {d['Total liabilities (SNP)']:,.0f} less short-term payables of {d['Short-term payables subtracted']:,.0f}. Not individually reviewed.")
+    add(d,'CSV additions',d['State'],d['Entity'],d['Type'],nt,f"ACFR: {d['ACFR (archive copy)']} (Statement of Net Position on PDF page {d['SNP page in PDF']})")
 p=wb['Parameters']
 params=[{'metric':p.cell(r,1).value,'w':p.cell(r,2).value,'min':p.cell(r,3).value,'max':p.cell(r,4).value} for r in range(4,9)]
 json.dump({'params':params,'entities':out},open('geo/data.json','w'),separators=(',',':'))

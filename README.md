@@ -1,6 +1,6 @@
 # Fiscal Health Scores for US Local Governments
 
-An interactive map of FY2025 fiscal health scores for 390 US cities and counties. Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Hover for the name and score; click for a detail page showing how the five metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 623 US cities and counties. Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Hover for the name and score; click for a detail page showing how the five metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -30,4 +30,4 @@ Five metrics, each scored linearly between a zero-point and a full-point value a
 | One-year change in Zillow Home Value Index | 10 | −7% | +3% |
 | One-year change in BLS LAUS county employment | 10 | −10% | 0% |
 
-Financial data come from each government's ACFR for a fiscal year ending in 2025 (California from a supplied extraction file; others extracted from reports posted at acfrs.reason.org). The smaller-cities sample was extracted by script and spot-reviewed, a lighter check than the large-city sample. The 93 "CSV additions" use financial inputs as supplied in `fiscal-health-inputs.csv` (cities and counties with every required field, a reported long-term liability total and a fiscal year ending in 2025); where that file overlapped hand-extracted entities its figures matched, except that its long-term liabilities ran about 5 to 8 percent lower. See the workbook's Sources and Skipped sheets for details.
+Financial data come from each government's ACFR for a fiscal year ending in 2025 (California from a supplied extraction file; others extracted from reports posted at acfrs.reason.org). The smaller-cities sample was extracted by script and spot-reviewed, a lighter check than the large-city sample. The 93 "CSV additions" use financial inputs as supplied in `fiscal-health-inputs.csv` (cities and counties with every required field, a reported long-term liability total and a fiscal year ending in 2025); where that file overlapped hand-extracted entities its figures matched, except that its long-term liabilities ran about 5 to 8 percent lower. A further 233 CSV entities lacked a long-term liability total; for those, the 2025 ACFR was pulled from the acfrs.reason.org archive and long-term liabilities were computed by script as Statement of Net Position total liabilities less short-term payables (sheet "LTL Extracted"). These were not individually reviewed. See the workbook's Sources and Skipped sheets for details.
