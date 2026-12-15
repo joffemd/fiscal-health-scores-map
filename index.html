@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiscal Health Scores for US Local Governments</title>
-<meta name="claude:search" content="An interactive US map of FY2025 fiscal health scores for 623 cities and counties, with each government shown as a green, yellow or red dot by score. Hover a dot for its name and score, filter by sample or score band, search by name, and click through to a detail page that breaks the score into its five metrics and lists the underlying financial and economic data. Also a municipal fiscal stress map, scorecard and drill-down dashboard.">
+<meta name="claude:search" content="An interactive US map of FY2025 fiscal health scores for 623 cities and counties, with each government shown as a green, yellow or red dot by score. Hover a dot for its name and score, filter by category (big city, small city, county) or score band, search by name, and click through to a detail page that breaks the score into its five metrics and lists the underlying financial and economic data. Also a municipal fiscal stress map, scorecard and drill-down dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -31,6 +31,9 @@ button{cursor:pointer}
 header{background:var(--band);color:#fff}
 header h1{font-size:clamp(28px,4.2vw,46px);max-width:22ch}
 header p{color:#c9d3ee;max-width:70ch;margin:.6em 0 0}
+.demo{margin-top:18px;padding:12px 16px;border-radius:10px;background:#f2b705;color:#1c1600;font-size:16px;max-width:70ch}
+.fb{position:fixed;right:18px;bottom:18px;z-index:50;display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:22px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.fb:hover{filter:brightness(1.08)}
 .kpis{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:20px}
 .kpi b{display:block;font:700 clamp(26px,3vw,36px)/1 "Red Hat Display",sans-serif}
 .kpi span{color:#c9d3ee;font-size:14px}
@@ -40,6 +43,7 @@ header p{color:#c9d3ee;max-width:70ch;margin:.6em 0 0}
   <div class="wrap">
     <h1 id="headline">Fiscal Health Scores for US Local Governments</h1>
     <p id="dek">FY2025 fiscal health scores for 623 US cities and counties, built from each government's audited financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress.</p>
+    <div class="demo" role="note"><strong>Demonstration project.</strong> The inputs behind these scores have not been fully checked and should not be relied upon.</div>
     <div class="kpis" id="kpis"></div>
   </div>
 </header>
@@ -78,7 +82,7 @@ tbody tr:hover{background:light-dark(#f1f3f9,#14224a)}
 <main id="mapview" class="band">
   <div class="wrap">
     <div class="bar">
-      <div class="seg" id="samples" role="group" aria-label="Sample"></div>
+      <div class="seg" id="samples" role="group" aria-label="Category"></div>
       <div class="seg" id="bands" role="group" aria-label="Score band"></div>
       <input id="q" type="search" placeholder="Search a city or county" aria-label="Search by name" autocomplete="off">
     </div>
@@ -91,7 +95,7 @@ tbody tr:hover{background:light-dark(#f1f3f9,#14224a)}
     <section id="results">
       <h2 id="rtitle">Ranked list</h2>
       <div class="scroll">
-        <table class="stack"><thead><tr><th>Entity</th><th>State</th><th>Sample</th><th class="n">Score</th></tr></thead><tbody id="rows"></tbody></table>
+        <table class="stack"><thead><tr><th>Entity</th><th>State</th><th>Category</th><th class="n">Score</th></tr></thead><tbody id="rows"></tbody></table>
       </div>
       <button class="chip" id="more" type="button">Show all</button>
     </section>
@@ -139,10 +143,12 @@ dl+h3{margin-top:22px}
 footer{color:var(--mute);font-size:14px}
 footer p{max-width:90ch;margin:.3em 0}
 </style>
+<a class="fb" href="mailto:marc@publicsectorcredit.org?subject=Fiscal%20Health%20Scores%20feedback" aria-label="Send feedback by email to marc@publicsectorcredit.org">Send feedback</a>
 <footer class="band">
   <div class="wrap">
+    <p><strong>Demonstration project:</strong> inputs have not been fully checked and should not be relied upon. Questions or corrections: <a href="mailto:marc@publicsectorcredit.org" style="color:inherit">marc@publicsectorcredit.org</a>.</p>
     <p>Method: five metrics scored linearly between a zero-point and a full-point value and capped (Warning Signs method): unrestricted net position / expenses (20), long-term liabilities / revenues (30), General Fund assigned + unassigned balance / GF expenditures (30), one-year home value change (10) and one-year county employment change (10).</p>
-    <p>Sources: city and county ACFRs for fiscal years ending in 2025 (California entities from the supplied extraction file; others hand- or script-extracted from acfrs.reason.org, plus a supplied fiscal-health-inputs.csv for the CSV additions), Zillow Home Value Index, and BLS Local Area Unemployment Statistics. The smaller-cities sample was extracted more lightly than the large-city sample, and CSV figures are used as supplied, except that for 233 CSV entities lacking long-term liabilities those were extracted by script from the ACFR's Statement of Net Position and not individually reviewed.</p>
+    <p>Sources: city and county ACFRs for fiscal years ending in 2025 (California entities from the supplied extraction file; others hand- or script-extracted from acfrs.reason.org, plus a supplied fiscal-health-inputs.csv for the CSV additions), Zillow Home Value Index, and BLS Local Area Unemployment Statistics. Big cities are those with a 2024 Census population of 100,000 or more. The smaller-cities sample was extracted more lightly than the large-city sample, and CSV figures are used as supplied, except that for 233 CSV entities lacking long-term liabilities those were extracted by script from the ACFR's Statement of Net Position and not individually reviewed.</p>
   </div>
 </footer>
 
@@ -156,7 +162,7 @@ const P=[
  {name:'GF assigned + unassigned / GF expenditures',w:30,min:0.02,max:0.32,fmt:'pct'},
  {name:'Home value change',w:10,min:-0.07,max:0.03,fmt:'pct'},
  {name:'County employment change',w:10,min:-0.1,max:0,fmt:'pct'}];
-const SAMPLES=['All','California','Large cities','Smaller cities','CSV additions'];
+const SAMPLES=['All','Big City','Small City','County'];
 const BANDS=[{k:'g',label:'70 and up',test:s=>s>=70},{k:'y',label:'50 to 69',test:s=>s>=50&&s<70},{k:'r',label:'Below 50',test:s=>s<50}];
 const COL={g:'#1a9850',y:'#f2b705',r:'#d73027'};
 const BANDNAME={g:'Healthy',y:'Watch',r:'Stressed'};
@@ -171,10 +177,10 @@ const $=id=>document.getElementById(id);
 $('samples').innerHTML=SAMPLES.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s==='All'}">${s}</button>`).join('');
 $('bands').innerHTML=BANDS.map(b=>`<button type="button" class="chip" data-b="${b.k}" aria-pressed="true"><i style="background:${COL[b.k]}"></i>${b.label}</button>`).join('');
 
-const visible=()=>E.filter(e=>(sample==='All'||e.sample===sample)&&on[band(e.score)]&&(!q||(e.name+' '+e.st).toLowerCase().includes(q)));
+const visible=()=>E.filter(e=>(sample==='All'||e.cat===sample)&&on[band(e.score)]&&(!q||(e.name+' '+e.st).toLowerCase().includes(q)));
 
 function kpis(){
-  const L=sample==='All'?E:E.filter(e=>e.sample===sample);
+  const L=sample==='All'?E:E.filter(e=>e.cat===sample);
   const c={g:0,y:0,r:0};L.forEach(e=>c[band(e.score)]++);
   const s=L.map(e=>e.score).sort((a,b)=>a-b),med=s.length?(s.length%2?s[(s.length-1)/2]:(s[s.length/2-1]+s[s.length/2])/2):0;
   $('kpis').innerHTML=[[L.length,'governments'],[c.g,'<span class="dot" style="background:'+COL.g+'"></span>score 70+'],[c.y,'<span class="dot" style="background:'+COL.y+'"></span>score 50–69'],[c.r,'<span class="dot" style="background:'+COL.r+'"></span>score below 50'],[med.toFixed(1),'median score']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
@@ -208,7 +214,7 @@ function list(){
   const V=visible().sort((a,b)=>a.score-b.score);
   const shown=showAll?V:V.slice(0,25);
   $('rtitle').textContent=V.length?`${V.length} governments, most stressed first`:'No governments match';
-  $('rows').innerHTML=shown.map(e=>`<tr data-id="${e.id}" tabindex="0"><td>${esc(e.name)}</td><td>${esc(e.st)}</td><td>${esc(e.sample)}</td><td class="n"><span class="pill ${band(e.score)}" style="background:${COL[band(e.score)]}">${e.score.toFixed(1)}</span></td></tr>`).join('');
+  $('rows').innerHTML=shown.map(e=>`<tr data-id="${e.id}" tabindex="0"><td>${esc(e.name)}</td><td>${esc(e.st)}</td><td>${esc(e.cat)}</td><td class="n"><span class="pill ${band(e.score)}" style="background:${COL[band(e.score)]}">${e.score.toFixed(1)}</span></td></tr>`).join('');
   $('more').style.display=V.length>25?'':'none';$('more').textContent=showAll?'Show fewer':`Show all ${V.length}`;
 }
 function refresh(){kpis();draw();list()}
@@ -224,7 +230,7 @@ function detail(e){
   const dl=a=>'<dl>'+a.map(([k,v])=>`<dt>${k}</dt><dd title="${esc(typeof v==='number'?num(v):v)}">${esc(v)}</dd>`).join('')+'</dl>';
   $('dbody').innerHTML=`
     <div class="dhead"><div><h2>${esc(e.name)}</h2>
-      <div class="meta">${esc(e.st)} · ${esc(e.type)} · ${esc(e.sample)} sample · fiscal year ended ${esc(e.fye)}</div></div>
+      <div class="meta">${esc(e.st)} · ${esc(e.cat)}${e.pop?' · population '+e.pop.toLocaleString('en-US'):''} · fiscal year ended ${esc(e.fye)}</div></div>
       <div class="big ${b}" style="background:${COL[b]}"><div><b>${e.score.toFixed(1)}</b><span>${BANDNAME[b]}</span></div></div></div>
     <div class="grid2">
       <div class="card"><h3>How the score adds up</h3>${rows}

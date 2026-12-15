@@ -31,12 +31,37 @@ def rows(sheet,hdr=4):
     for r in ws.iter_rows(min_row=hdr+1,values_only=True):
         if r[0] is None or r[H.index('SCORE')] is None: continue
         yield dict(zip(H,r))
+ST={}
+POP={}
+for r in csv.DictReader(open('geo/sub-est2024.csv',encoding='latin-1')):
+    if r['SUMLEV'] not in ('162','061','050','170','172'): continue
+    POP.setdefault((r['STNAME'],r['SUMLEV'][:2]),{})[r['NAME'].lower()]=int(r['POPESTIMATE2024'])
+STN={r['USPS']:None for r in []}
+import us_states
+def cpop(st,name,etype):
+    sn=us_states.NAME[st]
+    if etype=='County':
+        d=POP.get((sn,'05'),{}); return d.get(name.lower()) or d.get(name.lower().replace(' county',' parish'))
+    n=ALIAS.get((st,name),name).lower()
+    best=None
+    for lev in ('16','17','06'):
+        d=POP.get((sn,lev),{})
+        for k,v in d.items():
+            base=re.sub(r' (city|town|village|borough|municipality|township|plantation|urban county|metropolitan government \(balance\)|city \(balance\)|consolidated government \(balance\)|unified government \(balance\)|metro government \(balance\)|city and borough|charter township)$','',k)
+            base=re.sub(r' \(balance\)$','',base)
+            if base==n or k==n: best=max(best or 0,v)
+        if best: return best
+    return None
+popmiss=[]
 out=[]; miss=[]
 def add(d,sample,st,name,etype,notes,pages):
     g=geo(st,name)
     if not g: miss.append((sample,st,name)); return
     num=lambda k:(float(d[k]) if d.get(k) is not None else None)
-    out.append({'id':len(out),'sample':sample,'st':st,'name':name,'type':etype,'region':d.get('Employment region') or d.get('County (employment region)'),
+    pop=d.get('Population') or cpop(st,name,etype)
+    if not pop: popmiss.append((sample,st,name))
+    cat='County' if etype=='County' else ('Big City' if (pop or 0)>=100000 or (not pop and sample=='Large cities') else 'Small City')
+    out.append({'id':len(out),'sample':sample,'cat':cat,'pop':int(pop) if pop else None,'st':st,'name':name,'type':etype,'region':d.get('Employment region') or d.get('County (employment region)'),
       'fye':d['Fiscal year end'],'months':d['Change months'],'lat':round(g[0],4),'lon':round(g[1],4),
       'inp':{k:num(k) for k in ['Unrestricted net position','Gov-wide expenses','Gov-wide revenues','Total long-term liabilities','GF expenditures','GF assigned','GF unassigned','ZHVI start','ZHVI end','Employment start','Employment end']},
       'ratio':[num('UNP / expenses'),num('LT liabilities / revenues'),num('GF (assigned+unassigned) / GF exp.'),num('Home value change'),num('Employment change')],
@@ -57,4 +82,5 @@ for d in rows('LTL Extracted'):
 p=wb['Parameters']
 params=[{'metric':p.cell(r,1).value,'w':p.cell(r,2).value,'min':p.cell(r,3).value,'max':p.cell(r,4).value} for r in range(4,9)]
 json.dump({'params':params,'entities':out},open('geo/data.json','w'),separators=(',',':'))
-print(len(out),'miss',miss)
+print(len(out),'miss',miss,'popmiss',popmiss)
+import collections;print(collections.Counter(e['cat'] for e in out))

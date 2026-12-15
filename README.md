@@ -1,6 +1,8 @@
 # Fiscal Health Scores for US Local Governments
 
-An interactive map of FY2025 fiscal health scores for 623 US cities and counties. Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Hover for the name and score; click for a detail page showing how the five metrics add up and the financial and economic inputs behind them.
+**Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
+
+An interactive map of FY2025 fiscal health scores for 623 US cities and counties. Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City or County. Hover for the name and score; click for a detail page showing how the five metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
