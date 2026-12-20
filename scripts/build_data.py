@@ -15,10 +15,10 @@ for r in csv.DictReader(open('geo/2024_Gaz_counties_national.txt'),delimiter='\t
     r={k.strip():v.strip() for k,v in r.items()}
     counties[(r['USPS'],r['NAME'].lower())]=(float(r['INTPTLAT']),float(r['INTPTLONG']))
 SUF=r' (city|town|village|borough|municipality|CDP|urban county|city and borough|metropolitan government \(balance\)|city \(balance\)|consolidated government \(balance\)|unified government \(balance\)|metro government \(balance\))$'
-ALIAS={('HI','City and County of Honolulu'):'Urban Honolulu',('KY','Lexington-Fayette Urban County'):'Lexington-Fayette',('CA','Paradise Of'):'Paradise',('CA','Cathedral'):'Cathedral City',('CA','Saint Helena'):'St. Helena',('IN','Indianapolis'):'Indianapolis',('NV','Carson City'):'Carson City',('TN','Mt. Juliet'):'Mount Juliet'}
+ALIAS={('HI','City and County of Honolulu'):'Urban Honolulu',('KY','Lexington-Fayette Urban County'):'Lexington-Fayette',('CA','Paradise Of'):'Paradise',('CA','Cathedral'):'Cathedral City',('CA','Saint Helena'):'St. Helena',('IN','Indianapolis'):'Indianapolis',('NV','Carson City'):'Carson City',('TN','Mt. Juliet'):'Mount Juliet',('NY','Saint Lawrence County'):'St. Lawrence County',('IL','La Salle County'):'LaSalle County',('NY','DeWitt'):'De Witt',('IL','Saint Charles'):'St. Charles',('FL','Saint Cloud'):'St. Cloud'}
 def geo(st,name):
     if name.endswith(' County'):
-        c=counties.get((st,name.lower()))
+        c=counties.get((st,ALIAS.get((st,name),name).lower()))
         if c: return c
     n=ALIAS.get((st,name),name)
     cands=[(p,la,lo) for p,la,lo in places.get(st,[]) if re.sub(SUF,'',p).lower()==n.lower()]
@@ -89,9 +89,17 @@ if 'FY2025 New Entities' in wb.sheetnames:
                       f"bonds ${d['LTL: Bonds']:,.0f}, loans/notes ${d['LTL: Loans & notes']:,.0f}, "
                       f"leases/SBITAs ${d['LTL: Leases & SBITAs']:,.0f}, comp. absences ${d['LTL: Comp. absences']:,.0f}, "
                       f"net pension ${d['LTL: Net pension']:,.0f}, OPEB ${d['LTL: OPEB']:,.0f}.")
+        elif ltl_m=='manual_review':
+            ltl_desc="Long-term liabilities (bonds, loans/notes, leases/SBITAs, net/total pension liability, OPEB and compensated absences, including current portions; primary government total) read from the Statement of Net Position and/or the long-term liabilities note during review."
         else:
             ltl_desc=f"Long-term liabilities extracted from Statement of Net Position unsplit long-term liabilities plus SNP-reported pension/OPEB/debt lines ({ltl_m})."
         nt=f"Extracted by script from FY2025 ACFR ({d['Source ACFR file']}). {ltl_desc} Not individually reviewed."
+        hv=(d.get('Home value source') or '').strip()
+        if hv.startswith('Own ZHVI series'):
+            rest=hv[len('Own ZHVI series'):].lstrip('. ').strip()
+            if rest: nt+=f" {rest}"
+        elif hv:
+            nt+=f" Home value source: {hv}."
         add(d,'FY2025 ACFR additions',d['State'],d['Entity'],d['Type'],nt,d.get('ACFR pages used'))
 p=wb['Parameters']
 params=[{'metric':p.cell(r,1).value,'w':p.cell(r,2).value,'min':p.cell(r,3).value,'max':p.cell(r,4).value} for r in range(4,9)]
