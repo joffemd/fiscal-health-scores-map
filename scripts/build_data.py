@@ -1,5 +1,7 @@
 import openpyxl, json, re, csv
-wb=openpyxl.load_workbook('out/FY2025_Fiscal_Health_Scores.xlsx',data_only=True)
+import os
+wb_path='data/FY2025_Fiscal_Health_Scores.xlsx' if os.path.exists('data/FY2025_Fiscal_Health_Scores.xlsx') else 'out/FY2025_Fiscal_Health_Scores.xlsx'
+wb=openpyxl.load_workbook(wb_path,data_only=True)
 places={}
 for r in csv.DictReader(open('geo/2024_Gaz_place_national.txt'),delimiter='\t'):
     r={k.strip():v.strip() for k,v in r.items()}
@@ -79,8 +81,21 @@ for d in rows('LTL Extracted'):
     nt=('Financial inputs from fiscal-health-inputs.csv'+(f" (listed there as {d['Entity name in CSV']})" if d.get('Entity name in CSV') else '')+
         f". The CSV lacked long-term liabilities, so they were extracted by script from the ACFR: total liabilities of {d['Total liabilities (SNP)']:,.0f} less short-term payables of {d['Short-term payables subtracted']:,.0f}. Not individually reviewed.")
     add(d,'CSV additions',d['State'],d['Entity'],d['Type'],nt,f"ACFR: {d['ACFR (archive copy)']} (Statement of Net Position on PDF page {d['SNP page in PDF']})")
+if 'FY2025 New Entities' in wb.sheetnames:
+    for d in rows('FY2025 New Entities'):
+        ltl_m=d.get('LTL method') or ''
+        if ltl_m=='rule6_components':
+            ltl_desc=(f"Long-term liabilities summed from primary government components (incl. current portions): "
+                      f"bonds ${d['LTL: Bonds']:,.0f}, loans/notes ${d['LTL: Loans & notes']:,.0f}, "
+                      f"leases/SBITAs ${d['LTL: Leases & SBITAs']:,.0f}, comp. absences ${d['LTL: Comp. absences']:,.0f}, "
+                      f"net pension ${d['LTL: Net pension']:,.0f}, OPEB ${d['LTL: OPEB']:,.0f}.")
+        else:
+            ltl_desc=f"Long-term liabilities extracted from Statement of Net Position unsplit long-term liabilities plus SNP-reported pension/OPEB/debt lines ({ltl_m})."
+        nt=f"Extracted by script from FY2025 ACFR ({d['Source ACFR file']}). {ltl_desc} Not individually reviewed."
+        add(d,'FY2025 ACFR additions',d['State'],d['Entity'],d['Type'],nt,d.get('ACFR pages used'))
 p=wb['Parameters']
 params=[{'metric':p.cell(r,1).value,'w':p.cell(r,2).value,'min':p.cell(r,3).value,'max':p.cell(r,4).value} for r in range(4,9)]
-json.dump({'params':params,'entities':out},open('geo/data.json','w'),separators=(',',':'))
+with open('entities.json','w') as f:
+    f.write('[\n'+',\n'.join(json.dumps(e,separators=(',',':')) for e in out)+'\n]\n')
 print(len(out),'miss',miss,'popmiss',popmiss)
 import collections;print(collections.Counter(e['cat'] for e in out))
