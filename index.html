@@ -79,8 +79,15 @@ header p{color:#c9d3ee;max-width:70ch;margin:.6em 0 0}
 .mapbox{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px}
 #map{display:block;width:100%;height:auto}
 #map .st{fill:var(--land);stroke:var(--panel);stroke-width:1}
-#map circle{stroke:var(--border);stroke-width:1.2;cursor:pointer;transition:r .12s}
-#map circle:hover,#map circle.hot{stroke:var(--ink);stroke-width:2}
+#map circle{stroke:var(--border);cursor:pointer}
+#map .st{cursor:zoom-in}
+.zoomctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.zoomctl button{width:40px;height:40px;border-radius:8px;border:1px solid var(--border);background:var(--panel);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.zoomctl button:hover{background:var(--bg)}
+.zoomctl button.rs{font-size:13px;font-weight:600}
+.zhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.72);color:#fff;padding:10px 16px;border-radius:8px;font-size:15px;pointer-events:none;opacity:0;transition:opacity .2s}
+#map{touch-action:pan-y}
+#map circle:hover,#map circle.hot{stroke:var(--ink)}
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.3;white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 12px))}
 #tip b{display:block;font-size:15px}
 .note{color:var(--mute);font-size:14px;margin:10px 0 0}
@@ -106,9 +113,11 @@ tbody tr:hover{background:light-dark(#f1f3f9,#14224a)}
     <div class="mapbox">
       <svg id="map" role="img" aria-label="US map of fiscal health scores"></svg>
       <div id="tip" role="tooltip"></div>
+      <div class="zoomctl" role="group" aria-label="Map zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zreset" class="rs" aria-label="Reset zoom">Reset</button></div>
+      <div class="zhint" id="zhint">Use Ctrl + scroll (⌘ + scroll on Mac) to zoom the map</div>
       <p class="note" id="loading">Loading map and data…</p>
     </div>
-    <p class="note">Each dot is one government. Hover for its name and score; click for the full scoring detail. California has 203 entities, so its dots overlap; use search or the list below to find one.</p>
+    <p class="note">Each dot is one government. Hover for its name and score; click for the full scoring detail. Zoom with the + and − buttons, Ctrl/⌘ + scroll, a pinch, or by clicking a state, and drag to pan. Searching zooms the map to the matching governments.</p>
     <section id="results">
       <h2 id="rtitle">Ranked list</h2>
       <div class="scroll">
@@ -203,23 +212,51 @@ function kpis(){
   $('kpis').innerHTML=[[L.length,'governments'],[c.g,'<span class="dot" style="background:'+COL.g+'"></span>score 70+'],[c.y,'<span class="dot" style="background:'+COL.y+'"></span>score 50–69'],[c.r,'<span class="dot" style="background:'+COL.r+'"></span>score below 50'],[med.toFixed(1),'median score']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
 }
 
-const svg=d3.select('#map'),tip=$('tip');
+const svg=d3.select('#map'),tip=$('tip'),zg=svg.append('g'),gs=zg.append('g'),gc=zg.append('g');
+let proj,W0=0,H0=0,R=4,K=1;
+const zoom=d3.zoom().scaleExtent([1,40])
+  .filter(ev=>{if(ev.type==='wheel'){if(ev.ctrlKey||ev.metaKey)return true;flashHint();return false}return !ev.button&&ev.type!=='dblclick'})
+  .on('zoom',ev=>{zg.attr('transform',ev.transform);K=ev.transform.k;restyle();tip.style.opacity=0});
+svg.call(zoom).on('dblclick.zoom',null);
+let hintT;function flashHint(){const h=$('zhint');h.style.opacity=1;clearTimeout(hintT);hintT=setTimeout(()=>h.style.opacity=0,1200)}
+function restyle(){gc.selectAll('circle').attr('r',R/Math.pow(K,0.8)).attr('stroke-width',1.2/K);gs.selectAll('path').attr('stroke-width',1/K)}
+function zoomTo(pts,maxK){
+  if(!pts.length)return;
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const pad=Math.max(30,W0*0.04),w=Math.max(x1-x0,1),h=Math.max(y1-y0,1);
+  const k=Math.max(1,Math.min(maxK||12,0.9/Math.max((w+2*pad)/W0,(h+2*pad)/H0)));
+  svg.transition().duration(650).call(zoom.transform,d3.zoomIdentity.translate(W0/2,H0/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2));
+}
+$('zin').addEventListener('click',()=>svg.transition().duration(300).call(zoom.scaleBy,2));
+$('zout').addEventListener('click',()=>svg.transition().duration(300).call(zoom.scaleBy,0.5));
+$('zreset').addEventListener('click',()=>svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity));
 function draw(){
   if(!states)return;
   const W=svg.node().clientWidth||900,H=Math.round(W*0.62);
+  if(W!==W0){W0=W;H0=H;svg.call(zoom.transform,d3.zoomIdentity)}
   svg.attr('viewBox',`0 0 ${W} ${H}`).attr('height',H);
-  const proj=d3.geoAlbersUsa().fitExtent([[6,6],[W-6,H-6]],states),path=d3.geoPath(proj);
-  svg.selectAll('path.st').data(states.features).join('path').attr('class','st').attr('d',path);
-  const r=Math.max(3.2,Math.min(6,W/170));
+  zoom.translateExtent([[0,0],[W,H]]).extent([[0,0],[W,H]]);
+  proj=d3.geoAlbersUsa().fitExtent([[6,6],[W-6,H-6]],states);const path=d3.geoPath(proj);
+  gs.selectAll('path.st').data(states.features).join('path').attr('class','st').attr('d',path)
+    .on('click',(ev,f)=>{const b=path.bounds(f);zoomTo([b[0],b[1]],20)});
+  const r=R=Math.max(3.2,Math.min(6,W/170));
   const V=visible().sort((a,b)=>b.score-a.score);
-  svg.selectAll('circle').data(V,d=>d.id).join('circle')
+  gc.selectAll('circle').data(V,d=>d.id).join('circle')
     .attr('cx',d=>(proj([d.lon,d.lat])||[-99,-99])[0]).attr('cy',d=>(proj([d.lon,d.lat])||[-99,-99])[1])
     .attr('r',r).attr('fill',d=>COL[band(d.score)]).attr('tabindex',0).attr('role','link')
     .attr('aria-label',d=>`${d.name}, ${d.st}: score ${d.score.toFixed(0)}`)
-    .on('mouseenter focus',function(ev,d){d3.select(this).attr('r',r*1.8).raise();showTip(this,d)})
-    .on('mouseleave blur',function(){d3.select(this).attr('r',r);tip.style.opacity=0})
+    .on('mouseenter focus',function(ev,d){d3.select(this).attr('r',r*1.8/Math.pow(K,0.8)).raise();showTip(this,d)})
+    .on('mouseleave blur',function(){d3.select(this).attr('r',r/Math.pow(K,0.8));tip.style.opacity=0})
     .on('click',(ev,d)=>{location.hash='e-'+d.id})
     .on('keydown',(ev,d)=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();location.hash='e-'+d.id}});
+  restyle();
+}
+let qT;function zoomToMatches(){
+  clearTimeout(qT);qT=setTimeout(()=>{
+    if(!q){svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity);return}
+    const P=visible().map(d=>proj([d.lon,d.lat])).filter(Boolean);
+    if(P.length&&P.length<=60)zoomTo(P,P.length===1?6:14);
+  },350);
 }
 function showTip(el,d){
   const box=$('map').getBoundingClientRect(),c=el.getBoundingClientRect(),host=tip.parentElement.getBoundingClientRect();
@@ -283,7 +320,7 @@ function route(){
 
 $('samples').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;sample=t.dataset.s;for(const x of $('samples').children)x.setAttribute('aria-pressed',x===t);refresh()});
 $('bands').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;on[t.dataset.b]=!on[t.dataset.b];t.setAttribute('aria-pressed',on[t.dataset.b]);refresh()});
-$('q').addEventListener('input',ev=>{q=ev.target.value.trim().toLowerCase();draw();list();svg.selectAll('circle').classed('hot',!!q)});
+$('q').addEventListener('input',ev=>{q=ev.target.value.trim().toLowerCase();draw();list();svg.selectAll('circle').classed('hot',!!q);zoomToMatches()});
 $('more').addEventListener('click',()=>{showAll=!showAll;list()});
 $('rows').addEventListener('click',ev=>{const t=ev.target.closest('tr');if(t)location.hash='e-'+t.dataset.id});
 $('rows').addEventListener('keydown',ev=>{const t=ev.target.closest('tr');if(t&&ev.key==='Enter')location.hash='e-'+t.dataset.id});
