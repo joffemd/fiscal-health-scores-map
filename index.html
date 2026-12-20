@@ -81,7 +81,8 @@ header p{color:#c9d3ee;max-width:70ch;margin:.6em 0 0}
 #map .st{fill:var(--land);stroke:var(--panel);stroke-width:1}
 #map circle{stroke:var(--border);cursor:pointer}
 #map .st{cursor:zoom-in}
-.zoomctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.zoomwrap{position:sticky;top:12px;height:0;z-index:5}
+.zoomctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
 .zoomctl button{width:40px;height:40px;border-radius:8px;border:1px solid var(--border);background:var(--panel);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .zoomctl button:hover{background:var(--bg)}
 .zoomctl button.rs{font-size:13px;font-weight:600}
@@ -111,13 +112,13 @@ tbody tr:hover{background:light-dark(#f1f3f9,#14224a)}
       <input id="q" type="search" placeholder="Search a city or county" aria-label="Search by name" autocomplete="off">
     </div>
     <div class="mapbox">
+      <div class="zoomwrap"><div class="zoomctl" role="group" aria-label="Map zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zreset" class="rs" aria-label="Reset zoom">Reset</button></div></div>
       <svg id="map" role="img" aria-label="US map of fiscal health scores"></svg>
       <div id="tip" role="tooltip"></div>
-      <div class="zoomctl" role="group" aria-label="Map zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zreset" class="rs" aria-label="Reset zoom">Reset</button></div>
       <div class="zhint" id="zhint">Use Ctrl + scroll (⌘ + scroll on Mac) to zoom the map</div>
       <p class="note" id="loading">Loading map and data…</p>
     </div>
-    <p class="note">Each dot is one government. Hover for its name and score; click for the full scoring detail. Zoom with the + and − buttons, Ctrl/⌘ + scroll, a pinch, or by clicking a state, and drag to pan. Searching zooms the map to the matching governments.</p>
+    <p class="note">Each dot is one government. Hover for its name and score; click for the full scoring detail. Zoom with the + and − buttons, Ctrl/⌘ + scroll, a pinch, double-clicking a spot (Shift + double-click zooms out), or by clicking a state, and drag to pan. Searching zooms the map to the matching governments.</p>
     <section id="results">
       <h2 id="rtitle">Ranked list</h2>
       <div class="scroll">
@@ -215,9 +216,9 @@ function kpis(){
 const svg=d3.select('#map'),tip=$('tip'),zg=svg.append('g'),gs=zg.append('g'),gc=zg.append('g');
 let proj,W0=0,H0=0,R=4,K=1;
 const zoom=d3.zoom().scaleExtent([1,40])
-  .filter(ev=>{if(ev.type==='wheel'){if(ev.ctrlKey||ev.metaKey)return true;flashHint();return false}return !ev.button&&ev.type!=='dblclick'})
+  .filter(ev=>{if(ev.type==='wheel'){if(ev.ctrlKey||ev.metaKey)return true;flashHint();return false}return !ev.button})
   .on('zoom',ev=>{zg.attr('transform',ev.transform);K=ev.transform.k;restyle();tip.style.opacity=0});
-svg.call(zoom).on('dblclick.zoom',null);
+svg.call(zoom);
 let hintT;function flashHint(){const h=$('zhint');h.style.opacity=1;clearTimeout(hintT);hintT=setTimeout(()=>h.style.opacity=0,1200)}
 function restyle(){gc.selectAll('circle').attr('r',R/Math.pow(K,0.8)).attr('stroke-width',1.2/K);gs.selectAll('path').attr('stroke-width',1/K)}
 function zoomTo(pts,maxK){
