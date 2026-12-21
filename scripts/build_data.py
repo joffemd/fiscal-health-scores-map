@@ -55,10 +55,23 @@ def cpop(st,name,etype):
         if best: return best
     return None
 popmiss=[]
+# December 21, 2026 recheck: status per entity from the Audit sheet
+AUD={}
+if 'Audit' in wb.sheetnames:
+    for r in wb['Audit'].iter_rows(min_row=5,values_only=True):
+        if r[0]: AUD[(r[0],r[1],r[2])]=(r[4],r[5] or '',r[6] or '')
+SMP={'California':['California'],'Large cities':['National Sample'],'Smaller cities':['Smaller Cities Sample'],'CSV additions':['Additional Entities','LTL Extracted'],'FY2025 ACFR additions':['FY2025 New Entities']}
+def recheck(sample,st,name):
+    for s in SMP.get(sample,[]):
+        if (st,name,s) in AUD:
+            stt,f,det=AUD[(st,name,s)]
+            return {'Confirmed':'Rechecked Dec. 21, 2026: all figures matched a second, independent automated reading of the ACFR.','Corrected':f'Rechecked Dec. 21, 2026 against the ACFR; corrected: {f}.','Corrected in part':f'Rechecked Dec. 21, 2026 against the ACFR; corrected: {f}. {det}.','Partly confirmed':f'Rechecked Dec. 21, 2026 against the ACFR; other figures matched. {det}.','Not rechecked':'Not covered by the Dec. 21, 2026 recheck.'}.get(stt,'')
+    return ''
 out=[]; miss=[]
 def add(d,sample,st,name,etype,notes,pages):
     g=geo(st,name)
     if not g: miss.append((sample,st,name)); return
+    notes=((notes or '')+' '+recheck(sample,st,name)).strip()
     num=lambda k:(float(d[k]) if d.get(k) is not None else None)
     pop=d.get('Population') or cpop(st,name,etype)
     if not pop: popmiss.append((sample,st,name))
@@ -89,6 +102,8 @@ if 'FY2025 New Entities' in wb.sheetnames:
                       f"bonds ${d['LTL: Bonds']:,.0f}, loans/notes ${d['LTL: Loans & notes']:,.0f}, "
                       f"leases/SBITAs ${d['LTL: Leases & SBITAs']:,.0f}, comp. absences ${d['LTL: Comp. absences']:,.0f}, "
                       f"net pension ${d['LTL: Net pension']:,.0f}, OPEB ${d['LTL: OPEB']:,.0f}.")
+        elif ltl_m=='snp_line_items_recheck':
+            ltl_desc="Long-term liabilities taken from the long-term lines of the Statement of Net Position."
         elif ltl_m=='manual_review':
             ltl_desc="Long-term liabilities (bonds, loans/notes, leases/SBITAs, net/total pension liability, OPEB and compensated absences, including current portions; primary government total) read from the Statement of Net Position and/or the long-term liabilities note during review."
         else:
