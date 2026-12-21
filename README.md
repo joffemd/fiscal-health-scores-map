@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 3752 US cities and counties (255 Big Cities, 2439 Small Cities, and 1058 Counties). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City or County. Hover for the name and score; click for a detail page showing how the five metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 4132 US cities and counties (263 Big Cities, 2811 Small Cities, and 1058 Counties). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City or County. Hover for the name and score; click for a detail page showing how the five metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -52,3 +52,7 @@ A second, independently written extractor reread the ACFRs for 3,263 of the then
 - `Audit` sheet: each government's status (Confirmed, Corrected, Corrected in part, Partly confirmed, Not rechecked) and any figure that was not independently confirmed.
 
 The recheck was automated. No figure was checked by a person.
+
+### December 21, 2026 additions
+
+New governments came from two places: reports skipped earlier because a figure could not be extracted, and reports on acfrs.reason.org that were not in the OneDrive archive. Each was added only when all seven financial inputs tied out to statement totals. Added cities use their county's Zillow ZHVI for now, flagged in `Home value source`. The `Pending` sheet lists governments whose financials are ready but that still need a Zillow or BLS figure. `scripts/build_data.py` was not rerun for this update; `entities.json` was updated directly and reconciled with the workbook score by score.
