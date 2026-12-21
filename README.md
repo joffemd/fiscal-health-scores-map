@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 4146 US cities and counties (263 Big Cities, 2824 Small Cities, and 1059 Counties). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City or County. Hover for the name and score; click for a detail page showing how the five metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 5276 US cities and counties (268 Big Cities, 3753 Small Cities, and 1255 Counties). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City or County. Hover for the name and score; click for a detail page showing how the five metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -55,4 +55,6 @@ The recheck was automated. No figure was checked by a person.
 
 ### December 21, 2026 additions
 
-New governments came from two places: reports skipped earlier because a figure could not be extracted, and reports on acfrs.reason.org that were not in the OneDrive archive. Each was added only when all seven financial inputs tied out to statement totals. Added cities use their county's Zillow ZHVI for now, flagged in `Home value source`. The `Pending` sheet lists governments whose financials are ready but that still need a Zillow or BLS figure. `scripts/build_data.py` was not rerun for this update; `entities.json` was updated directly and reconciled with the workbook score by score.
+1,525 governments were added on December 21, 2026, from two places: reports skipped earlier because a figure could not be extracted, and reports on acfrs.reason.org that were not in the OneDrive archive. Each was added only when all seven financial inputs tied out to statement totals. Home values are each government's own Zillow ZHVI series, or its county's where Zillow has none (flagged in `Home value source`); employment is BLS LAUS county employment. The `Pending` sheet lists governments whose financials are extracted but that still need a county match, a Zillow or BLS figure, or a look at an unusual value.
+
+Populations for these governments are from GeoNames and may lag Census estimates; they only set the Big City/Small City label. A few map positions are approximate and are marked in the detail notes. `scripts/build_data.py` was not rerun for this update; `entities.json` was updated directly and reconciled with the workbook score by score.
