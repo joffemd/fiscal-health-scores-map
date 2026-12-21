@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 3752 US cities and counties (255 Big Cities, 2439 Small Cities, and 1058 Counties). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City or County. Hover for the name and score; click for a detail page showing how the five metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 4146 US cities and counties (263 Big Cities, 2824 Small Cities, and 1059 Counties). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City or County. Hover for the name and score; click for a detail page showing how the five metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -44,6 +44,17 @@ Batch 3 adds 475 more, appended below the Batch 2 rows: 423 from NY and IL, plus
 
 Batch 5 adds 658 more, appended below the Batch 4 rows: CT 91, SC 83, VA 74, LA 63, MT 60, AL 55, OR 54, MO 49, PA 45, IA 44, WV 40. The same rules apply (new cities and counties only, FY2025 GAAP reports, the long-term liabilities definition, fiscal-year-end-aligned Zillow and BLS changes, the county ZHVI fallback and the duplicate rules). 9 Batch 5 rows use the county ZHVI fallback. Government-wide expenses and revenues were recovered by script from the Statement of Activities for 38 reports whose statements are on one page or on facing pages. Deposit-type liabilities (performance, court and bond deposits) counted as bonds were removed in 37 rows, and a few other extraction errors were corrected; corrections are noted in `Home value source` and in the detail-page notes. `scripts/build_data.py` treats Louisiana parishes as counties and maps 'Saint' names to the Census 'St.' spelling.
 
-### Corrections after PDF review (Dec. 21, 2026)
+### December 21, 2026 recheck
 
-A check of the scores below 50 that rested on unreviewed script figures found 13 `FY2025 New Entities` rows whose values differ from the ACFR. General Fund unassigned balances were corrected for Kyle TX, Kiryas Joel NY, Hillside IL and Granger TX, and the assigned balance for Arlington County VA. Government-wide expenses and revenues were corrected for Lafayette GA and Douglas AZ, where the script had taken governmental net expense. Long-term liabilities were corrected for Harlowton MT, Columbia County OR, Melrose MA, East Haven CT, Del Norte County CA and Monterey CA, where long-term debt or other long-term liabilities had been missed. Each correction is noted in `Home value source` and in the detail-page notes.
+A second, independently written extractor reread the ACFRs for 3,263 of the then 3,752 governments and compared all seven financial inputs with the workbook. A figure was changed only when the new reading tied out to the statements (assets less liabilities equal net position; opening balance plus change equals closing balance; fund balance lines add to the total; liability lines add to total liabilities). 627 figures were corrected for 516 governments. The most common errors were long-term liabilities missing debt that the statements report on a single "due in more than one year" line, business-type activities left out of expenses and revenues, and, for Tennessee counties, the school district's change in net position used in place of the county's.
+
+- `Corrections` sheet: every changed figure with its old value, new value, ACFR file, PDF page and basis.
+- `Audit` sheet: each government's status (Confirmed, Corrected, Corrected in part, Partly confirmed, Not rechecked) and any figure that was not independently confirmed.
+
+The recheck was automated. No figure was checked by a person.
+
+A review of the PDFs behind the scores below 50 then corrected three more rows on `FY2025 New Entities` (listed at the end of the `Corrections` sheet): Columbia County, OR long-term liabilities (long-term debt of $9,638,325 had been missed), Granger, TX General Fund unassigned (a negative $351,208, which OCR had read as 351), and Melrose, MA long-term liabilities (warrants payable and workers' compensation removed, per the long-term liabilities definition).
+
+### December 21, 2026 additions
+
+New governments came from two places: reports skipped earlier because a figure could not be extracted, and reports on acfrs.reason.org that were not in the OneDrive archive. Each was added only when all seven financial inputs tied out to statement totals. Added cities use their county's Zillow ZHVI for now, flagged in `Home value source`. The `Pending` sheet lists governments whose financials are ready but that still need a Zillow or BLS figure. `scripts/build_data.py` was not rerun for this update; `entities.json` was updated directly and reconciled with the workbook score by score.
