@@ -23,11 +23,41 @@ def status(o):
     return 'OK' if not b else 'unchecked '+','.join(b)
 
 MN={m:i+1 for i,m in enumerate('january february march april may june july august september october november december'.split())}
+def alt(pg):
+    """fallback for expenses and revenues: total expense line, change in net position, and opening plus change equals closing"""
+    T=statements.toks; num=lambda l:[x[0] for x in T(l)]
+    for i,p in enumerate(pg):
+        h='\n'.join([l for l in p.split('\n') if l.strip()][:12])
+        if not re.search(r'statements?\s+of\s+activit',h,re.I) or re.search(r'reconcil|condensed',h,re.I): continue
+        L=(p+'\n'+(pg[i+1] if i+1<len(pg) else '')).split('\n'); g=b=t=ch=be=en=None; re_=0
+        for l in L:
+            v=num(l); q=l.strip().lower()
+            if not v: continue
+            if re.match(r'total\s+governmental',q) and g is None: g=v
+            elif re.match(r'total\s+business',q) and b is None: b=v
+            elif re.match(r'total\s+(primary|government\b|functions|expenses|city|village|township|county)|^totals?\b',q) and t is None: t=v
+            elif re.match(r'(total\s+)?(change|changes|increase|decrease)\b.*net\s+(position|assets)|^change in net',q) and ch is None: ch=v
+            elif re.match(r'net position.*(begin|restated|january 1|july 1|april 1|october 1|start)|^beginning net|^net position, as',q): be=v
+            elif re.match(r'net position.*(end|june 30|december 31|march 31|sept)|^ending net',q) and en is None: en=v
+            elif re.match(r'(prior period|restatement|cumulative)',q): re_=v[-1] if v else 0
+        if ch and (g or t):
+            ex=(g[0] if g else 0)+(b[0] if b else 0) if g else t[0]
+            tot=None
+            for k in range(len(ch)):
+                if en and be and k<len(en) and k<len(be) and abs(be[k]+ch[k]-en[k])<=2:
+                    tot=k if tot is None else tot
+            if en and be:
+                k=2 if len(ch)>=3 and abs(ch[0]+ch[1]-ch[2])<=2 else 0
+                ok=k<len(en) and k<len(be) and (abs(be[k]+ch[k]-en[k])<=2 or abs(be[k]+ch[k]+re_-en[k])<=2)
+            else: k=2 if len(ch)>=3 and abs(ch[0]+ch[1]-ch[2])<=2 else 0; ok=False
+            return dict(p=i+1,exp=abs(ex),g=g and g[:6],b=b and b[:6],t=t and t[:6],ch=ch[:5],en=en and en[:5],be=be and be[:5],k=k,ok=ok)
+    return None
 def one(a):
     p,st,name,pids=a; r=dict(f=os.path.basename(p),st=st,n=name,p=pids)
     with tempfile.TemporaryDirectory() as d:
         t=os.path.join(d,st+' x.txt')
         try: subprocess.run(['timeout','90','pdftotext','-layout',p,t],capture_output=True); x=open(t,errors='ignore').read()
+            if x.count('\x03')>2000: x=x.replace('\x03',' '); open(t,'w').write(x)
         except Exception as e: r['s']='noread'; return r
         pg=x.split('\f'); r['c']=len(x); r['pg']=len(pg)
         if len(x)<8000 or len(x)/max(len(pg),1)<150: r['s']='scan'; r['cov']=re.sub(r'\s+',' ',x)[:200]; return r
@@ -35,6 +65,7 @@ def one(a):
         r['stc']=C.Counter({s:len(re.findall(r'\b'+v+r'\b',low)) for s,v in STN.items()}).most_common(3)
         r['cty']=C.Counter(m.lower() for m in re.findall(r"\b((?:St\. |Saint |Van |De |La |Le |Du |Grand |Rock |Jo )?[A-Z][A-Za-z']+) (?:County|COUNTY|Parish)\b",x[:150000])).most_common(4)
         r['tw']=[len(re.findall(k,low)) for k in ('township','village of','city of','town of','county of')]
+        r['alt']=alt(pg)
         try: o=statements.run(t)
         except Exception as e: r['s']='err '+repr(e)[:60]; return r
         r['s']=status(o); r['v']=o.get('v'); r['chk']=o.get('chk')
