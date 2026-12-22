@@ -31,6 +31,27 @@ def block(t,i,st=None):
             if re.match(r'\s*total\s+liabilities\b(?!\s*(and|,|&|\+|payable from))',l,re.I) and any(abs(x[1])>=100 or x[1]==0 for x in toks(l)): return out
         if not on: return None
     return None
+NP_=re.compile(r'\s*(net\s+(position|assets)|deferred\s+inflows?.*)\s*:?\s*$|\s*net\s+investment\s+in|\s*(net\s+)?invest(ed|ment)\s+in\s+capital',re.I)
+def bigs(l): return [x for x in toks(l) if abs(x[1])>=100 or x[1]==0]
+def synth(t,i):
+    """statement with no 'total liabilities' line: derive it as assets + deferred outflows - deferred inflows - net position"""
+    G=[l for q in (i,i+1) if q<len(t) for l in t[q].split('\n')]; ta=do=di=tn=None; st=en=None
+    for j,l in enumerate(G):
+        b=bigs(l)
+        if re.match(r'\s*total\s+assets\b(?!.*deferred)',l,re.I) and b and ta is None: ta=b
+        elif re.match(r'\s*total\s+deferred\s+outflows',l,re.I) and b and do is None: do=b
+        elif re.match(r'\s*total\s+deferred\s+inflows',l,re.I) and b and di is None: di=b
+        elif re.match(r'\s*total\s+net\s+(position|assets)',l,re.I) and b and tn is None: tn=b; end=j
+        if ta and st is None and re.match(r'\s*(current\s+)?liabilities\s*:?\s*$',l,re.I): st=j
+        elif st is not None and en is None and NP_.match(l): en=j
+    if not ta or not tn or st is None or en is None or len(ta)!=len(tn): return None
+    z=lambda a,k: a[k][1] if a and k<len(a) else 0
+    T=[(ta[k][1]+z(do,k)-z(di,k)-tn[k][1],tn[k][0]) for k in range(len(tn))]
+    if any(x[0]<0 for x in T): return None
+    line=' Total liabilities'
+    for v,e in T:
+        q=f'{v:,}' if v else '-'; line=line.ljust(max(len(line)+3,e-len(q)))+q
+    return [l for l in G[st:en] if not re.match(r'\s*total\s+(noncurrent\s+|current\s+)?liabilities\s*$',l,re.I)]+[line]
 def solve(L,want=None,al=False,force=None):
     tl=toks(L[-1]); tl=[x for x in tl if not(abs(x[1])<100 and x[1] and len(x[2].strip('() '))<=2)]
     if not tl: return None
@@ -94,6 +115,7 @@ def solve(L,want=None,al=False,force=None):
         core=lab if lab else pend
         if al and re.search('warrants?',full,re.I) and not re.search('interest',core,re.I): k='L'
         elif CLM.search(full) and not re.search(r'noncurrent liabilities, inc|loans?\b|bonds?\b|notes?\b|leases?\b|compensated|absences|opeb|pension|debt',core if core==lab and not re.match(r'(due|payable|within|in more)',lab,re.I) else full,re.I): k='C'
+        elif re.search('anticipation',full,re.I) and re.search('tax|revenue',full,re.I) and not re.search('bond',full,re.I): k='S'
         elif re.search('anticipation',full,re.I) and not re.search('interest|premium',core,re.I): k='B'
         elif sec=='LT' and not re.search(r'unearned|deposit|due to (?!.*year)|advance|retainage|accounts pay|accrued interest|developer|refund|deferred|swap|derivat|escrow',full,re.I): k='L'
         elif LT.search(full) and not ST.search(core) : k='L'
@@ -120,7 +142,8 @@ def run(f,unp=None):
     t=T(f); best=None
     for i in cands(t,unp):
         L=block(t,i)
-        if not L or len(L)<5 or len(L)>140: continue
+        if not L or len(L)>140 or any(NP_.match(l) for l in L[1:-1]) : L=synth(t,i)
+        if not L or len(L)<3 or len(L)>140: continue
         txt='\n'.join(t[i:i+3])
         r=None
         if unp:
@@ -142,7 +165,7 @@ def run(f,unp=None):
         else: r=solve(L,al=os.path.basename(f).startswith('AL '))
         if not r: continue
         if not re.search(r'accompanying|integral part|notes to|see (independent|note)',t[i]+(t[i+1] if i+1<len(t) else ''),re.I) and sum(1 for a in r['cls'] if a[2])<8: continue
-        if sum(1 for a in r['cls'] if a[2])<4 and re.search(r'2024|table|million',t[i],re.I): continue
+        if sum(1 for a in r['cls'] if a[2])<4 and re.search(r'\b2024\b.*\b2025\b|\b2025\b.*\b2024\b|table\s+\d|million',t[i],re.I): continue
         if re.search(r'long.?term liab',' '.join(a[1] for a in r['cls']),re.I) and sum(1 for a in r['cls'] if a[2])<=4 and re.search(r'2024',t[i]): continue
         k=1
         if unp is not None:
