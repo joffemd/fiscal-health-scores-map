@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 5276 US cities and counties (268 Big Cities, 3753 Small Cities, and 1255 Counties). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City or County. Hover for the name and score; click for a detail page showing how the five metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 5655 US cities and counties (278 Big Cities, 4064 Small Cities, and 1313 Counties). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City or County. Hover for the name and score; click for a detail page showing how the five metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -46,10 +46,12 @@ Batch 5 adds 658 more, appended below the Batch 4 rows: CT 91, SC 83, VA 74, LA 
 
 ### December 21, 2026 recheck
 
-A second, independently written extractor reread the ACFRs for 3,263 of the then 3,752 governments and compared all seven financial inputs with the workbook. A figure was changed only when the new reading tied out to the statements (assets less liabilities equal net position; opening balance plus change equals closing balance; fund balance lines add to the total; liability lines add to total liabilities). 881 figures were corrected for 749 governments. The most common errors were long-term liabilities missing debt that the statements report on a single "due in more than one year" line, business-type activities left out of expenses and revenues, and, for Tennessee counties, the school district's change in net position used in place of the county's.
+A second, independently written extractor reread the ACFRs for 3,263 of the then 3,752 governments and compared all seven financial inputs with the workbook. A figure was changed only when the new reading tied out to the statements (assets less liabilities equal net position; opening balance plus change equals closing balance; fund balance lines add to the total; liability lines add to total liabilities). 1234 figures were corrected for 1042 governments. The most common errors were long-term liabilities missing debt that the statements report on a single "due in more than one year" line, business-type activities left out of expenses and revenues, and, for Tennessee counties, the school district's change in net position used in place of the county's.
 
 - `Corrections` sheet: every changed figure with its old value, new value, ACFR file, PDF page and basis.
 - `Audit` sheet: each government's status (Confirmed, Corrected, Corrected in part, Partly confirmed, Not rechecked) and any figure that was not independently confirmed.
+
+Later the same day a third check rebuilt long-term liabilities for each readable report by sorting every liability line on the Statement of Net Position into long-term or other and requiring the lines to add to total liabilities. It also tested that revenues less expenses equal the reported change in net position, reread 145 reports found only in the OneDrive archive, and compared the workbook with the current version of `fiscal-health-inputs.csv`. The corrections it produced are included in the counts above. Two entries were removed: East Baton Rouge Parish, which is the same consolidated government as Baton Rouge, and Fayette County, OH, whose figures came from the report of Fayette County, WV.
 
 The recheck was automated. No figure was checked by a person.
 
@@ -57,6 +59,6 @@ A review of the PDFs behind the scores below 50 then corrected three more rows o
 
 ### December 21, 2026 additions
 
-1,525 governments were added on December 21, 2026, from two places: reports skipped earlier because a figure could not be extracted, and reports on acfrs.reason.org that were not in the OneDrive archive. Each was added only when all seven financial inputs tied out to statement totals. Home values are each government's own Zillow ZHVI series, or its county's where Zillow has none (flagged in `Home value source`); employment is BLS LAUS county employment. The `Pending` sheet lists governments whose financials are extracted but that still need a county match, a Zillow or BLS figure, or a look at an unusual value.
+1,906 governments were added on December 21, 2026, from three places: reports skipped earlier because a figure could not be extracted, reports on acfrs.reason.org that were not in the OneDrive archive, and 32 cities and counties taken from the current version of `fiscal-health-inputs.csv` (marked in their notes; those figures were not reread here). Apart from those 32, each was added only when all seven financial inputs tied out to statement totals. Home values are each government's own Zillow ZHVI series, or its county's where Zillow has none (flagged in `Home value source`); employment is BLS LAUS county employment. The `Pending` sheet lists governments whose financials are extracted but that still need a Zillow or BLS figure.
 
 Populations for these governments are from GeoNames and may lag Census estimates; they only set the Big City/Small City label. A few map positions are approximate and are marked in the detail notes. `scripts/build_data.py` was not rerun for this update; `entities.json` was updated directly and reconciled with the workbook score by score.
