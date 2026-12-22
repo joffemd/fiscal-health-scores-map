@@ -57,8 +57,9 @@ def one(a):
     with tempfile.TemporaryDirectory() as d:
         t=os.path.join(d,st+' x.txt')
         try: subprocess.run(['timeout','90','pdftotext','-layout',p,t],capture_output=True); x=open(t,errors='ignore').read()
-            if x.count('\x03')>2000: x=x.replace('\x03',' '); open(t,'w').write(x)
         except Exception as e: r['s']='noread'; return r
+        if x.count('\x03')>2000:
+            x=x.replace('\x03',' '); open(t,'w').write(x)
         pg=x.split('\f'); r['c']=len(x); r['pg']=len(pg)
         if len(x)<8000 or len(x)/max(len(pg),1)<150: r['s']='scan'; r['cov']=re.sub(r'\s+',' ',x)[:200]; return r
         r['cov']=re.sub(r'\s+',' ',x)[:420]; low=x[:150000].lower()
