@@ -103,6 +103,17 @@ tbody tr:hover{background:light-dark(#f1f3f9,#14224a)}
 .pill{display:inline-block;min-width:46px;text-align:center;padding:2px 8px;border-radius:12px;font-weight:600;color:#fff}
 .pill.y{color:#1c1600}
 #more{margin-top:12px}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;margin-bottom:10px}
+#results .rhead h2{margin:0}
+.rhead label{display:inline-flex;align-items:center;gap:8px;color:var(--mute);font-size:15px}
+@media(max-width:600px){.stack td.n{text-align:start}}
+#sort{font:inherit;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink)}
+th button{all:unset;cursor:pointer;padding:6px 0}
+th button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+th button:hover{color:var(--ink)}
+th[aria-sort] button{color:var(--ink)}
+th[aria-sort=ascending] button::after{content:" ↑"}
+th[aria-sort=descending] button::after{content:" ↓"}
 </style>
 <main id="mapview" class="band">
   <div class="wrap">
@@ -120,9 +131,9 @@ tbody tr:hover{background:light-dark(#f1f3f9,#14224a)}
     </div>
     <p class="note">Each dot is one government. Hover for its name and score; click for the full scoring detail. Zoom with the + and − buttons, Ctrl/⌘ + scroll, a pinch, double-clicking a spot (Shift + double-click zooms out), or by clicking a state, and drag to pan. Searching zooms the map to the matching governments.</p>
     <section id="results">
-      <h2 id="rtitle">Ranked list</h2>
+      <div class="rhead"><h2 id="rtitle">Ranked list</h2><label>Sort by <select id="sort"></select></label></div>
       <div class="scroll">
-        <table class="stack"><thead><tr><th>Entity</th><th>State</th><th>Category</th><th class="n">Score</th></tr></thead><tbody id="rows"></tbody></table>
+        <table class="stack"><thead><tr id="heads"><th data-k="name"><button type="button">Entity</button></th><th data-k="st"><button type="button">State</button></th><th data-k="cat"><button type="button">Category</button></th><th class="n" data-k="score"><button type="button">Score</button></th></tr></thead><tbody id="rows"></tbody></table>
       </div>
       <button class="chip" id="more" type="button">Show all</button>
     </section>
@@ -146,7 +157,7 @@ tbody tr:hover{background:light-dark(#f1f3f9,#14224a)}
 .m:first-of-type{border-top:0;padding-top:4px}
 .mt{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .mt strong{font-weight:600}
-.mt em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.mt em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap;flex:none}
 .val{font:700 22px/1.2 "Red Hat Display",sans-serif;margin:2px 0 8px}
 .track{position:relative;height:10px;border-radius:5px;background:var(--land);overflow:hidden}
 .fill{height:100%;border-radius:5px}
@@ -156,6 +167,15 @@ dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin:0}
 dt{color:var(--mute)}
 dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
 dl+h3{margin-top:22px}
+.i{position:relative;display:inline-grid;place-items:center;width:20px;height:20px;padding:0;margin-inline-start:6px;border-radius:50%;border:1.5px solid var(--mute);background:none;color:var(--mute);font:700 12px/1 Georgia,serif;vertical-align:1px;flex:none}
+.i::after{content:"";position:absolute;inset:-11px}
+.i:hover,.i[aria-expanded=true]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+.ex{margin:10px 0 12px;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:15px;line-height:1.5}
+.ex p{margin:0}.ex p+p{margin-top:8px}
+dd.ex{grid-column:1/-1;text-align:start;font-weight:400;margin:2px 0 8px}
+.neg{color:light-dark(#b3261e,#ff9b90)}
+.gist{grid-column:1/-1;margin:0;max-width:70ch;font-size:17px}
+.key{color:var(--mute);font-size:14px;margin:0 0 8px}
 .notes{margin-top:20px}
 .notes p{margin:.4em 0 0;max-width:80ch}
 </style>
@@ -189,6 +209,38 @@ const P=[
  {name:'GF assigned + unassigned / GF expenditures',w:30,min:0.02,max:0.32,fmt:'pct'},
  {name:'Home value change',w:10,min:-0.07,max:0.03,fmt:'pct'},
  {name:'County employment change',w:10,min:-0.1,max:0,fmt:'pct'}];
+const ABOUT=[
+ {s:'unrestricted net position',t:[
+  'What it measures: the financial cushion left after subtracting what the government owes from what it owns. It leaves out buildings, roads and other capital assets, and money that can only be used for a set purpose. We compare it with one year of expenses.',
+  'Why it matters: a government with a cushion can absorb a recession or an emergency without cutting services or raising taxes right away.',
+  'Reading it: 50% means the cushion equals about six months of expenses. A negative figure means obligations exceed the resources available to meet them. Pension and retiree health promises are often the cause, so a negative figure is a long-term warning and does not mean the government is out of cash today.']},
+ {s:'long-term liabilities',t:[
+  'What it measures: how much the government owes over the long run compared with one year of revenue. It counts bonds, loans, leases, unused employee leave, pensions and retiree health care, including the part due within a year. Some reports combine other obligations, such as legal claims, in the same total.',
+  'Why it matters: money that goes to old debts and retirement promises is not available for current services.',
+  'Reading it: lower is better. 1.00× means the government owes about one full year of revenue. Above 2.50× earns no points.']},
+ {s:'General Fund reserves',t:[
+  'What it measures: savings in the General Fund, the main account that pays for everyday services such as police, parks and administration, compared with one year of General Fund spending.',
+  'Why it matters: these reserves cover the gap when revenue drops or a large bill arrives.',
+  'Reading it: 17% is about two months of spending. Below 2% earns no points. We count only assigned and unassigned balances. A few governments, including New York City, hold their rainy day money in a committed balance, which this indicator does not count.']},
+ {s:'home values',t:[
+  'What it measures: the change in the typical home value over the year that ended in the last month of the fiscal year, from the Zillow Home Value Index. If Zillow has no figure for a place, we use its county.',
+  'Why it matters: property taxes are a main source of local revenue, and home values show where the tax base is heading.',
+  'Reading it: a gain of 3% or more earns full points. A sharp drop can mean weaker tax revenue in later years. This indicator describes the local economy, not how the government is managed.']},
+ {s:'county employment',t:[
+  'What it measures: the change in the number of employed residents in the county over the same 12 months, from the Bureau of Labor Statistics.',
+  'Why it matters: more people working supports sales and income tax revenue and lowers demand for assistance.',
+  'Reading it: steady or growing employment earns full points. For a city or township, this is the figure for its whole county.']}];
+const TERMS={
+ 'Unrestricted net position':'Assets minus liabilities, leaving out capital assets and money restricted to a set purpose. A negative figure is shown in red.',
+ 'Government-wide expenses':'The full cost of running the government for the year, including utilities and other fee-supported services.',
+ 'Government-wide revenues':'Everything the government took in for the year: taxes, fees, grants and other income.',
+ 'Long-term liabilities':'Bonds, loans, leases, unused employee leave, pensions and retiree health care, including the part due within a year.',
+ 'General Fund expenditures':'One year of spending from the main account for everyday services.',
+ 'GF assigned balance':'General Fund savings that officials intend to use for a specific purpose. They can usually change that plan.',
+ 'GF unassigned balance':'General Fund savings with no planned use. This is the most flexible money a government has.',
+ 'Zillow home value, start':'The typical home value 12 months before the fiscal year ended.',
+ 'Zillow home value, end':'The typical home value in the last month of the fiscal year.',
+ 'Employment region':'The county whose employment figures are used.'};
 const SAMPLES=['All','Big City','Small City','County','Township'];
 const BANDS=[{k:'g',label:'70 and up',test:s=>s>=70},{k:'y',label:'50 to 69',test:s=>s>=50&&s<70},{k:'r',label:'Below 50',test:s=>s<50}];
 const COL={g:'#1a9850',y:'#f2b705',r:'#d73027'};
@@ -198,7 +250,8 @@ const band=s=>s>=70?'g':s>=50?'y':'r';
 const money=v=>{if(v==null)return '—';const a=Math.abs(v),sg=v<0?'−':'';return sg+'$'+(a>=1e9?(a/1e9).toFixed(2)+'B':a>=1e6?(a/1e6).toFixed(1)+'M':a>=1e3?(a/1e3).toFixed(0)+'K':a.toFixed(0))};
 const num=v=>v==null?'—':Math.round(v).toLocaleString('en-US');
 const fmtR=(v,f)=>v==null?'—':f==='x'?v.toFixed(2)+'×':(v*100).toFixed(1)+'%';
-let E=[],sample='All',on={g:true,y:true,r:true},q='',showAll=false,states=null;
+const SORTS=[['score',1,'Lowest score','most stressed first'],['score',-1,'Highest score','healthiest first'],['name',1,'Name (A to Z)','sorted by name'],['name',-1,'Name (Z to A)','sorted by name, Z to A'],['st',1,'State (A to Z)','sorted by state'],['st',-1,'State (Z to A)','sorted by state, Z to A'],['cat',1,'Category (A to Z)','sorted by category'],['cat',-1,'Category (Z to A)','sorted by category, Z to A']];
+let so=0,E=[],sample='All',on={g:true,y:true,r:true},q='',showAll=false,states=null;
 const $=id=>document.getElementById(id);
 
 $('samples').innerHTML=SAMPLES.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s==='All'}">${s}</button>`).join('');
@@ -210,7 +263,7 @@ function kpis(){
   const L=sample==='All'?E:E.filter(e=>e.cat===sample);
   const c={g:0,y:0,r:0};L.forEach(e=>c[band(e.score)]++);
   const s=L.map(e=>e.score).sort((a,b)=>a-b),med=s.length?(s.length%2?s[(s.length-1)/2]:(s[s.length/2-1]+s[s.length/2])/2):0;
-  $('kpis').innerHTML=[[L.length,'governments'],[c.g,'<span class="dot" style="background:'+COL.g+'"></span>score 70+'],[c.y,'<span class="dot" style="background:'+COL.y+'"></span>score 50–69'],[c.r,'<span class="dot" style="background:'+COL.r+'"></span>score below 50'],[med.toFixed(1),'median score']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('kpis').innerHTML=[[L.length,'governments'],[c.g,'<span class="dot" style="background:'+COL.g+'"></span>score 70+'],[c.y,'<span class="dot" style="background:'+COL.y+'"></span>score 50–69'],[c.r,'<span class="dot" style="background:'+COL.r+'"></span>score below 50'],[med.toFixed(1),'median score']].map(([b,s])=>`<div class="kpi"><b>${typeof b==='number'?b.toLocaleString('en-US'):b}</b><span>${s}</span></div>`).join('');
 }
 
 const svg=d3.select('#map'),tip=$('tip'),zg=svg.append('g'),gs=zg.append('g'),gc=zg.append('g');
@@ -266,29 +319,42 @@ function showTip(el,d){
   tip.style.left=x+'px';tip.style.top=(c.top-host.top)+'px';tip.style.opacity=1;
 }
 function list(){
-  const V=visible().sort((a,b)=>a.score-b.score);
+  const [k,d,,how]=SORTS[so],V=visible().sort((a,b)=>(k==='score'?a.score-b.score:COLL.compare(a[k],b[k]))*d||(k==='st'||k==='score'?0:a.score-b.score)||COLL.compare(a.name,b.name)||COLL.compare(a.st,b.st));
+  $('sort').value=so;for(const t of $('heads').children)t.dataset.k===k?t.setAttribute('aria-sort',d>0?'ascending':'descending'):t.removeAttribute('aria-sort');
   const shown=showAll?V:V.slice(0,25);
-  $('rtitle').textContent=V.length?`${V.length} governments, most stressed first`:'No governments match';
+  $('rtitle').textContent=V.length?`${V.length.toLocaleString('en-US')} ${V.length===1?'government':'governments'}, ${how}`:'No governments match';
   $('rows').innerHTML=shown.map(e=>`<tr data-id="${e.id}" tabindex="0"><td>${esc(e.name)}</td><td>${esc(e.st)}</td><td>${esc(e.cat)}</td><td class="n"><span class="pill ${band(e.score)}" style="background:${COL[band(e.score)]}">${e.score.toFixed(1)}</span></td></tr>`).join('');
   $('more').style.display=V.length>25?'':'none';$('more').textContent=showAll?'Show fewer':`Show all ${V.length}`;
 }
+const COLL=new Intl.Collator('en',{numeric:true});
+$('sort').innerHTML=SORTS.map((s,i)=>`<option value="${i}">${s[2]}</option>`).join('');
 function refresh(){kpis();draw();list()}
 
+const info=(k,id)=>`<button type="button" class="i" aria-expanded="false" aria-controls="${id}" aria-label="What is ${k}?">i</button>`;
+const list2=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function gist(pc){
+  const f=x=>Math.round(x*1000),v=pc.map(f),hi=Math.max(...v),lo=Math.min(...v),pick=x=>list2(ABOUT.filter((_,i)=>v[i]===x).map(a=>a.s));
+  if(lo===1000)return 'Full points on all five indicators.';
+  if(hi===lo)return 'All five indicators score about the same.';
+  const p=x=>x===1000?'full points':x===0?'no points':Math.min(99,Math.max(1,Math.round(x/10)))+'% of possible points';
+  return `<strong>Strongest:</strong> ${pick(hi)} (${p(hi)}). <strong>${lo<700?'Weakest':'Lowest'}:</strong> ${pick(lo)} (${p(lo)}).`;
+}
 function detail(e){
-  const b=band(e.score),I=e.inp;
+  const b=band(e.score),I=e.inp,pc=P.map((p,i)=>(e.pts[i]??0)/p.w);
   const rows=P.map((p,i)=>{
     const v=e.ratio[i],pts=e.pts[i]??0,lo=Math.min(p.min,p.max),hi=Math.max(p.min,p.max);
-    return `<div class="m"><div class="mt"><strong>${p.name}</strong><em>${pts.toFixed(1)} of ${p.w} pts</em></div>
-      <div class="val">${fmtR(v,p.fmt)}</div>
-      <div class="track" aria-label="${pts.toFixed(1)} of ${p.w} points"><div class="fill" style="width:${(pts/p.w*100).toFixed(1)}%;background:${COL[b]}"></div></div>
+    return `<div class="m"><div class="mt"><span><strong>${p.name}</strong>${info(p.name,'x'+i)}</span><em>${pts.toFixed(1)} of ${p.w} pts</em></div>
+      <div class="ex" id="x${i}" hidden>${ABOUT[i].t.map(t=>{const c=t.indexOf(':');return `<p><strong>${t.slice(0,c+1)}</strong>${t.slice(c+1)}</p>`}).join('')}</div>
+      <div class="val${v<0&&p.w>10?' neg':''}">${fmtR(v,p.fmt)}</div>
+      <div class="track" aria-label="${pts.toFixed(1)} of ${p.w} points"><div class="fill" style="width:max(6px,${(pts/p.w*100).toFixed(1)}%);background:${COL[band(pc[i]*100)]}"></div></div>
       <div class="scale"><span>0 pts at ${fmtR(p.min,p.fmt)}</span><span>full at ${fmtR(p.max,p.fmt)}</span></div></div>`}).join('');
-  const dl=a=>'<dl>'+a.map(([k,v])=>`<dt>${k}</dt><dd title="${esc(typeof v==='number'?num(v):v)}">${esc(v)}</dd>`).join('')+'</dl>';
+  const dl=a=>'<dl>'+a.map(([k,v])=>{const t=TERMS[k],id='t'+k.replace(/\W/g,'');return `<dt>${k}${t?info(k,id):''}</dt><dd${String(v)[0]==='−'?' class="neg"':''}>${esc(v)}</dd>${t?`<dd class="ex" id="${id}" hidden>${t}</dd>`:''}`}).join('')+'</dl>';
   $('dbody').innerHTML=`
     <div class="dhead"><div><h2>${esc(e.name)}</h2>
       <div class="meta">${esc(e.st)} · ${esc(e.cat)}${e.pop?' · population '+e.pop.toLocaleString('en-US'):''} · fiscal year ended ${esc(e.fye)}</div></div>
-      <div class="big ${b}" style="background:${COL[b]}"><div><b>${e.score.toFixed(1)}</b><span>${BANDNAME[b]}</span></div></div></div>
+      <div class="big ${b}" style="background:${COL[b]}"><div><b>${e.score.toFixed(1)}</b><span>${BANDNAME[b]}</span></div></div><p class="gist">${gist(pc)}</p></div>
     <div class="grid2">
-      <div class="card"><h3>How the score adds up</h3>${rows}
+      <div class="card"><h3>How the score adds up</h3><p class="key">Bar colors show each indicator on its own: green for 70% or more of its points, yellow for 50% to 69%, red for less than 50%. Tap <b>i</b> for a plain explanation.</p>${rows}
         <div class="sum"><span>Total score</span><span>${e.score.toFixed(1)} of 100</span></div></div>
       <div class="card"><h3>Financial data</h3>${dl([
           ['Unrestricted net position',money(I['Unrestricted net position'])],
@@ -321,6 +387,9 @@ function route(){
 
 $('samples').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;sample=t.dataset.s;for(const x of $('samples').children)x.setAttribute('aria-pressed',x===t);refresh()});
 $('bands').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;on[t.dataset.b]=!on[t.dataset.b];t.setAttribute('aria-pressed',on[t.dataset.b]);refresh()});
+$('sort').addEventListener('change',ev=>{so=+ev.target.value;list()});
+$('heads').addEventListener('click',ev=>{const t=ev.target.closest('th');if(!t)return;const k=t.dataset.k;so=SORTS.findIndex(s=>s[0]===k&&s[1]===(SORTS[so][0]===k?-SORTS[so][1]:1));list()});
+$('dbody').addEventListener('click',ev=>{const t=ev.target.closest('.i');if(!t)return;const o=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o);$(t.getAttribute('aria-controls')).hidden=!o});
 $('q').addEventListener('input',ev=>{q=ev.target.value.trim().toLowerCase();draw();list();svg.selectAll('circle').classed('hot',!!q);zoomToMatches()});
 $('more').addEventListener('click',()=>{showAll=!showAll;list()});
 $('rows').addEventListener('click',ev=>{const t=ev.target.closest('tr');if(t)location.hash='e-'+t.dataset.id});
@@ -330,7 +399,7 @@ window.addEventListener('hashchange',route);
 const ro=new ResizeObserver(()=>{if($('detail').style.display!=='block')draw()});ro.observe($('map'));
 
 Promise.all([fetch('states.json').then(r=>r.json()),fetch('entities.json').then(r=>r.json())]).then(([topo,ents])=>{
-  states=topojson.feature(topo,topo.objects.states);E=ents;$('dek').textContent=`FY2025 fiscal health scores for ${E.length} US cities, counties and townships, built from each government's audited financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress.`;$('loading').remove();refresh();route();
+  states=topojson.feature(topo,topo.objects.states);E=ents;$('dek').textContent=`FY2025 fiscal health scores for ${E.length.toLocaleString('en-US')} US cities, counties and townships, built from each government's audited financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress.`;$('loading').remove();refresh();route();
 }).catch(err=>{$('loading').textContent='The map data could not be loaded. Please reload the page.'});
 }
 </script>
