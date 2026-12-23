@@ -2,14 +2,14 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 7061 US cities, counties and townships (297 Big Cities, 4519 Small Cities, 1510 Counties and 735 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 7118 US cities, counties and townships (297 Big Cities, 4549 Small Cities, 1537 Counties and 735 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
 - `index.html` – the whole app (HTML, CSS and JavaScript; loads D3 7.8.5 and topojson 3.0.2 from cdnjs).
 - `entities.json` – one record per government: location, inputs, ratios, points, score and source notes.
 - `states.json` – US state boundaries (us-atlas 3.0.1, `states-10m.json`).
-- `data/FY2025_Fiscal_Health_Scores.xlsx` – the scoring workbook (`California`, `National Sample`, `Smaller Cities Sample`, `Additional Entities`, `LTL Extracted`, and `FY2025 New Entities` sheets, `Kansas Alt Method` and `New Jersey Alt Method` for the different scoring system, plus `Alt Parameters`, `Parameters`, `Skipped` and `Sources`).
+- `data/FY2025_Fiscal_Health_Scores.xlsx` – the scoring workbook (`California`, `National Sample`, `Smaller Cities Sample`, `Additional Entities`, `LTL Extracted`, and `FY2025 New Entities` sheets, `Kansas Alt Method`, `New Jersey Alt Method` and `Other States Alt Method` for the different scoring system, plus `Alt Parameters`, `Parameters`, `Skipped` and `Sources`).
 - `data/census_general_purpose_2026.csv.gz` – the General Purpose tab of the Census Bureau's 2026 Government Units file, used to decide which governments exist and which are duplicates.
 - `scripts/extract/` – the scripts that read the annual reports (`statements.py`, `simple.py`, `liabilities.py`), match names to the Census list (`census.py`, `filenames.py`) and run over an archive (`run_archive.py`).
 - `scripts/build_data.py` – rebuilds `entities.json` from the workbook, geocoding each government with the Census 2024 Gazetteer place, county subdivision and county files.
@@ -36,26 +36,27 @@ Five metrics, each scored linearly between a zero-point and a full-point value a
 
 Financial data come from each government's ACFR for a fiscal year ending in 2025 (California from a supplied extraction file; others extracted from reports posted at acfrs.reason.org or the `ACFR_2025/General Purpose` archive). The smaller-cities sample was extracted by script and spot-reviewed, a lighter check than the large-city sample. The 93 "CSV additions" (`Additional Entities`) use financial inputs as supplied in `fiscal-health-inputs.csv` (cities and counties with every required field, a reported long-term liability total and a fiscal year ending in 2025); where that file overlapped hand-extracted entities its figures matched, except that its long-term liabilities ran about 5 to 8 percent lower. A further 233 CSV entities lacked a long-term liability total; for those, the 2025 ACFR was pulled from the acfrs.reason.org archive and long-term liabilities were computed by script as Statement of Net Position total liabilities less short-term payables (sheet `LTL Extracted`).
 
-### Kansas and New Jersey: a different scoring system
+### Governments that do not use GAAP: a different scoring system
 
-Most local governments in Kansas and New Jersey report on a cash or regulatory basis set by the state, not under GAAP. Their reports have no Statement of Net Position, so the five metrics above cannot be computed. 333 Kansas and 85 New Jersey governments are scored on four indicators instead. The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Kansas and New Jersey governments that report under GAAP keep the standard score.
+Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 475 governments are scored on four indicators instead: 333 in Kansas, 85 in New Jersey and 57 in 19 other states (AR, ID, IL, IN, IA, KY, MS, MO, NE, ND, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
 
 | Indicator | Points | 0 points at | Full points at |
 |---|---|---|---|
 | Liabilities / revenue | 40 | 2.5× | 0.1× |
 | Fund balance / spending | 40 | 2% | 40% |
-| Kansas: one-year Zillow home value change | 10 | −7% | +3% |
+| All states but New Jersey: one-year Zillow home value change | 10 | −7% | +3% |
 | New Jersey: change in equalized property value, 2022 to 2025 | 10 | −20% | +10% |
 | One-year county employment change | 10 | −10% | 0% |
 
 - **Kansas.** Liabilities are long-term debt, the share of the KPERS and KP&F net pension liability, and compensated absences where a figure was found. Revenue is total receipts of all funds, which includes transfers, debt proceeds and utility sales. Fund balance is General Fund unencumbered cash, compared with General Fund expenditures.
 - **New Jersey.** Liabilities are statutory net debt, the net pension liability, the government's own OPEB liability and compensated absences. Revenue and spending leave out school, county and special district taxes, and revenue leaves out fund balance used in the budget. OPEB that the state pays is not counted.
+- **Other states.** Liabilities are debt and the net pension liability, plus OPEB and compensated absences where a figure exists. Overfunded pension plans count as zero. Revenue is all funds, without transfers and borrowing where the report separates them. Fund balance is assigned plus unassigned General Fund balance, or the whole balance where a state does not split it. Where a report omits the pension liability, the figure comes from the state retirement system's published schedules (Idaho, Indiana, Kentucky, Mississippi, North Dakota, and Oklahoma and most Nebraska counties); `psrc` is 1 in `entities.json` and the workbook's `Sources` sheet has the links. These 57 are first scores, not full coverage.
 - **Calibration.** Applied to the 6,643 governments scored under GAAP, this system averages 77.8, against 77.2 for the published scores. 88% get the same color, and none moves between green and red. The color cutoffs are the same.
 - **Limits.** Kansas reports do not disclose retiree health liabilities, so Kansas scores may run high. New Jersey audits do disclose them, and they are often large, so New Jersey scores run low. Compare governments within a state first. The headline median covers the standard system only.
-- **Checks.** In Kansas, beginning balance plus receipts less expenditures equals the ending balance for the General Fund and for the total, and nearly all debt totals were matched to the debt schedule a second time. In New Jersey, the fund balance ties out, apart from small deferred charges, and pension, OPEB and debt figures were matched to the audit text a second time. No figure was checked by a person.
+- **Checks.** In Kansas, beginning balance plus receipts less expenditures equals the ending balance for the General Fund and for the total, and nearly all debt totals were matched to the debt schedule a second time. In New Jersey, the fund balance ties out, apart from small deferred charges, and pension, OPEB and debt figures were matched to the audit text a second time. In the other states, 258 report figures were matched to the report text a second time. No figure was checked by a person.
 - Reports that could not be read or lack a needed figure are listed at the end of the `Skipped` sheet.
 
-In `entities.json` these records have an `alt` field (`KS` or `NJ`), four values in `ratio` and `pts`, and their own keys in `inp`.
+In `entities.json` these records have an `alt` field (`KS`, `NJ` or `CB` for the other states), four values in `ratio` and `pts`, and their own keys in `inp`.
 
 ### FY2025 New Entities (Batches 1 to 3)
 
