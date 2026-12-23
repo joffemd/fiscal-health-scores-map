@@ -6,22 +6,22 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="FY2025 fiscal health scores for 6,643 US cities, counties and townships on an interactive map. A demonstration project by Marc Joffe.">
+<meta name="description" content="FY2025 fiscal health scores for 7,061 US cities, counties and townships on an interactive map. A demonstration project by Marc Joffe.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fiscalhealth.publicsectorcredit.org/">
 <meta property="og:title" content="Fiscal Health Scores for US Local Governments">
-<meta property="og:description" content="FY2025 fiscal health scores for 6,643 US cities, counties and townships on an interactive map. A demonstration project by Marc Joffe.">
-<meta property="og:image" content="https://fiscalhealth.publicsectorcredit.org/social-card.png?v=6643">
+<meta property="og:description" content="FY2025 fiscal health scores for 7,061 US cities, counties and townships on an interactive map. A demonstration project by Marc Joffe.">
+<meta property="og:image" content="https://fiscalhealth.publicsectorcredit.org/social-card.png?v=7061">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="US map with green, yellow and red dots showing fiscal health scores for 6,643 cities, counties and townships">
+<meta property="og:image:alt" content="US map with green, yellow and red dots showing fiscal health scores for 7,061 cities, counties and townships">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@marcjoffe">
 <meta name="twitter:title" content="Fiscal Health Scores for US Local Governments">
-<meta name="twitter:description" content="FY2025 fiscal health scores for 6,643 US cities, counties and townships on an interactive map. A demonstration project by Marc Joffe.">
-<meta name="twitter:image" content="https://fiscalhealth.publicsectorcredit.org/social-card.png?v=6643">
+<meta name="twitter:description" content="FY2025 fiscal health scores for 7,061 US cities, counties and townships on an interactive map. A demonstration project by Marc Joffe.">
+<meta name="twitter:image" content="https://fiscalhealth.publicsectorcredit.org/social-card.png?v=7061">
 <title>Fiscal Health Scores for US Local Governments</title>
-<meta name="claude:search" content="An interactive US map of FY2025 fiscal health scores for 6,643 cities, counties and townships, with each government shown as a green, yellow or red dot by score. Hover a dot for its name and score, filter by category (big city, small city, county, township) or score band, search by name, and click through to a detail page that breaks the score into its five metrics and lists the underlying financial and economic data. Also a municipal fiscal stress map, scorecard and drill-down dashboard.">
+<meta name="claude:search" content="An interactive US map of FY2025 fiscal health scores for 7,061 cities, counties and townships, with each government shown as a green, yellow or red dot by score. Hover a dot for its name and score, filter by category (big city, small city, county, township) or score band, search by name, and click through to a detail page that breaks the score into its metrics and lists the underlying financial and economic data. Also a municipal fiscal stress map, scorecard and drill-down dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +59,7 @@ header p{color:#c9d3ee;max-width:70ch;margin:.6em 0 0}
 <header class="band">
   <div class="wrap">
     <h1 id="headline">Fiscal Health Scores for US Local Governments</h1>
-    <p id="dek">FY2025 fiscal health scores for 6,643 US cities, counties and townships, built from each government's audited financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress.</p>
+    <p id="dek">FY2025 fiscal health scores for 7,061 US cities, counties and townships, built from each government's audited financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress. Most governments in Kansas and New Jersey do not report under GAAP and are scored with a different system.</p>
     <div class="demo" role="note"><strong>Demonstration project.</strong> The inputs behind these scores have not been fully checked and should not be relied upon.</div>
     <div class="kpis" id="kpis"></div>
   </div>
@@ -89,6 +89,14 @@ header p{color:#c9d3ee;max-width:70ch;margin:.6em 0 0}
 .zhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.72);color:#fff;padding:10px 16px;border-radius:8px;font-size:15px;pointer-events:none;opacity:0;transition:opacity .2s}
 #map{touch-action:pan-y}
 #map circle:hover,#map circle.hot{stroke:var(--ink)}
+#map circle.alt{fill:var(--panel);stroke:var(--c)}
+.ring{display:inline-block;width:12px;height:12px;border-radius:50%;border:3px solid var(--mute)}
+.tag{display:inline-block;margin-inline-start:8px;padding:1px 8px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--mute);white-space:nowrap}
+.altbox{margin:0 0 20px;padding:14px 18px;border-radius:12px;border:2px solid #f2b705;background:var(--panel);max-width:none}
+.altbox p{margin:.4em 0 0;max-width:80ch}
+#method{margin-top:28px}
+#method h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:10px}
+#method p{max-width:80ch;margin:.6em 0}
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.3;white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 12px))}
 #tip b{display:block;font-size:15px}
 .note{color:var(--mute);font-size:14px;margin:10px 0 0}
@@ -120,6 +128,7 @@ th[aria-sort=descending] button::after{content:" ↓"}
     <div class="bar">
       <div class="seg" id="samples" role="group" aria-label="Category"></div>
       <div class="seg" id="bands" role="group" aria-label="Score band"></div>
+      <button type="button" class="chip" id="altchip" aria-pressed="true"><span class="ring"></span>KS and NJ (different scoring)</button>
       <input id="q" type="search" placeholder="Search a government" aria-label="Search by name" autocomplete="off">
     </div>
     <div class="mapbox">
@@ -129,13 +138,21 @@ th[aria-sort=descending] button::after{content:" ↓"}
       <div class="zhint" id="zhint">Use Ctrl + scroll (⌘ + scroll on Mac) to zoom the map</div>
       <p class="note" id="loading">Loading map and data…</p>
     </div>
-    <p class="note">Each dot is one government. Hover for its name and score; click for the full scoring detail. Zoom with the + and − buttons, Ctrl/⌘ + scroll, a pinch, double-clicking a spot (Shift + double-click zooms out), or by clicking a state, and drag to pan. Searching zooms the map to the matching governments.</p>
+    <p class="note">Each dot is one government. Hollow dots are Kansas and New Jersey governments scored with a <a href="#method" id="mlink" style="color:inherit">different system</a>, because their reports do not follow GAAP. Hover for its name and score; click for the full scoring detail. Zoom with the + and − buttons, Ctrl/⌘ + scroll, a pinch, double-clicking a spot (Shift + double-click zooms out), or by clicking a state, and drag to pan. Searching zooms the map to the matching governments.</p>
     <section id="results">
       <div class="rhead"><h2 id="rtitle">Ranked list</h2><label>Sort by <select id="sort"></select></label></div>
       <div class="scroll">
         <table class="stack"><thead><tr id="heads"><th data-k="name"><button type="button">Entity</button></th><th data-k="st"><button type="button">State</button></th><th data-k="cat"><button type="button">Category</button></th><th class="n" data-k="score"><button type="button">Score</button></th></tr></thead><tbody id="rows"></tbody></table>
       </div>
       <button class="chip" id="more" type="button">Show all</button>
+    </section>
+    <section id="method">
+      <h2>Kansas and New Jersey use a different scoring system</h2>
+      <p>Most local governments in these two states report on a cash or regulatory basis set by the state. Their reports leave out the government-wide statements that two of our five indicators come from. We score 333 Kansas and 85 New Jersey governments with four indicators that their reports do support.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th>Indicator</th><th class="n">Points</th><th class="n">No points at</th><th class="n">Full points at</th></tr></thead><tbody id="mrows"></tbody></table></div>
+      <p>We set the scales by applying this system to the 6,643 governments we score under GAAP. The results average 77.8, against 77.2 for the published scores, and 88% of governments get the same color. The color cutoffs are the same everywhere.</p>
+      <p><strong>Read these scores with care.</strong> Compare a Kansas or New Jersey government with others in its own state before comparing it with the rest of the map. Kansas reports do not disclose retiree health liabilities, and their receipts include transfers and borrowed money, so Kansas scores may run high. New Jersey audits do disclose retiree health liabilities, and those are often large, so New Jersey scores run low. Governments in these states that report under GAAP, such as Wichita and Kearny, keep the standard score.</p>
+      <p>Comments on this method are welcome: <a href="mailto:marc@publicsectorcredit.org?subject=Kansas%20and%20New%20Jersey%20scoring" style="color:inherit">marc@publicsectorcredit.org</a>.</p>
     </section>
   </div>
 </main>
@@ -194,8 +211,8 @@ footer p{max-width:90ch;margin:.3em 0}
 <footer class="band">
   <div class="wrap">
     <p><strong>Demonstration project:</strong> inputs have not been fully checked and should not be relied upon. Questions or corrections: <a href="mailto:marc@publicsectorcredit.org" style="color:inherit">marc@publicsectorcredit.org</a>.</p>
-    <p>Method: five metrics scored linearly between a zero-point and a full-point value and capped (Warning Signs method): unrestricted net position / expenses (20), long-term liabilities / revenues (30), General Fund assigned + unassigned balance / GF expenditures (30), one-year home value change (10) and one-year county employment change (10).</p>
-    <p>Sources: city, county and township ACFRs for fiscal years ending in 2025 (California entities from the supplied extraction file; others hand- or script-extracted from acfrs.reason.org, plus a supplied fiscal-health-inputs.csv for the CSV additions), Zillow Home Value Index, and BLS Local Area Unemployment Statistics. Big cities are those with a 2024 Census population of 100,000 or more. The smaller-cities sample was extracted more lightly than the large-city sample, and CSV figures are used as supplied, except that for 233 CSV entities lacking long-term liabilities those were extracted by script from the ACFR's Statement of Net Position and not individually reviewed.</p>
+    <p>Method: five metrics scored linearly between a zero-point and a full-point value and capped (Warning Signs method): unrestricted net position / expenses (20), long-term liabilities / revenues (30), General Fund assigned + unassigned balance / GF expenditures (30), one-year home value change (10) and one-year county employment change (10). The 418 Kansas and New Jersey governments that do not report under GAAP are scored on <a href="#method" style="color:inherit">four different indicators</a>.</p>
+    <p>Sources: city, county and township ACFRs for fiscal years ending in 2025 (California entities from the supplied extraction file; others hand- or script-extracted from acfrs.reason.org, plus a supplied fiscal-health-inputs.csv for the CSV additions), Zillow Home Value Index, and BLS Local Area Unemployment Statistics. Kansas and New Jersey: 2025 regulatory-basis reports, and New Jersey Division of Taxation equalized valuations for 2022 and 2025. Big cities are those with a 2024 Census population of 100,000 or more. The smaller-cities sample was extracted more lightly than the large-city sample, and CSV figures are used as supplied, except that for 233 CSV entities lacking long-term liabilities those were extracted by script from the ACFR's Statement of Net Position and not individually reviewed.</p>
   </div>
 </footer>
 
@@ -209,6 +226,9 @@ const P=[
  {name:'GF assigned + unassigned / GF expenditures',w:30,min:0.02,max:0.32,fmt:'pct'},
  {name:'Home value change',w:10,min:-0.07,max:0.03,fmt:'pct'},
  {name:'County employment change',w:10,min:-0.1,max:0,fmt:'pct'}];
+const PA={
+ KS:[{name:'Liabilities / total receipts',w:40,min:2.5,max:0.1,fmt:'x'},{name:'General Fund cash / General Fund spending',w:40,min:0.02,max:0.4,fmt:'pct'},P[3],P[4]],
+ NJ:[{name:'Liabilities / own revenue',w:40,min:2.5,max:0.1,fmt:'x'},{name:'Fund balance / own spending',w:40,min:0.02,max:0.4,fmt:'pct'},{name:'Taxable property value change',w:10,min:-0.2,max:0.1,fmt:'pct'},P[4]]};
 const ABOUT=[
  {s:'unrestricted net position',t:[
   'What it measures: the financial cushion left after subtracting what the government owes from what it owns. It leaves out buildings, roads and other capital assets, and money that can only be used for a set purpose. We compare it with one year of expenses.',
@@ -230,7 +250,46 @@ const ABOUT=[
   'What it measures: the change in the number of employed residents in the county over the same 12 months, from the Bureau of Labor Statistics.',
   'Why it matters: more people working supports sales and income tax revenue and lowers demand for assistance.',
   'Reading it: steady or growing employment earns full points. For a city or township, this is the figure for its whole county.']}];
+const ABA={
+ KS:[{s:'liabilities',t:[
+  'What it measures: long-term debt, the government\'s share of the state pension plans\' shortfall, and unused employee leave where reported, compared with one year of receipts in all funds.',
+  'Why it matters: money that goes to old debts and pension promises is not available for current services.',
+  'Reading it: lower is better. Receipts include transfers between funds, borrowed money and utility sales, so the ratio looks better than it would under GAAP. Retiree health liabilities are not disclosed and are not counted.']},
+  {s:'General Fund cash',t:[
+  'What it measures: cash left in the General Fund at year end after setting aside unpaid bills and commitments, compared with one year of General Fund spending. Kansas calls this unencumbered cash.',
+  'Why it matters: these reserves cover the gap when revenue drops or a large bill arrives.',
+  'Reading it: 17% is about two months of spending. Some Kansas governments keep reserves in other funds, which this indicator does not count.']},ABOUT[3],ABOUT[4]],
+ NJ:[{s:'liabilities',t:[
+  'What it measures: net debt as state law defines it, plus the government\'s own pension, retiree health and unused leave obligations, compared with one year of its own revenue. Taxes collected for schools, the county and special districts are left out.',
+  'Why it matters: money that goes to old debts and retirement promises is not available for current services.',
+  'Reading it: lower is better. 1.00× means the government owes about one full year of its own revenue. Net debt includes borrowing that is approved but not yet issued. Retiree health costs that the state pays are not counted.']},
+  {s:'fund balance',t:[
+  'What it measures: the savings in the Current Fund, the main account for everyday services, compared with one year of the government\'s own spending.',
+  'Why it matters: these reserves cover the gap when revenue drops or a large bill arrives.',
+  'Reading it: 17% is about two months of spending. New Jersey governments often use part of this balance to support the next year\'s budget.']},
+  {s:'taxable property value',t:[
+  'What it measures: the change in the total market value of taxable property from the state\'s 2022 table to its 2025 table.',
+  'Why it matters: property taxes are the main source of local revenue in New Jersey, and this shows where the tax base is heading.',
+  'Reading it: growth of 10% or more over the three years earns full points. Values rose fast across the state in this period, so nearly every government gets full points.']},ABOUT[4]]};
+const ALT={
+ KS:{n:'Kansas method',h:'This score uses a different scoring system',t:'This government reports on the cash basis that Kansas law allows, not GAAP, so the standard five indicators cannot be computed. It is scored on four indicators instead. Retiree health liabilities are not disclosed, and receipts include transfers and borrowed money, so the score may run high.'},
+ NJ:{n:'New Jersey method',h:'This score uses a different scoring system',t:'This government reports on the basis that New Jersey sets for its local governments, not GAAP, so the standard five indicators cannot be computed. It is scored on four indicators instead. Taxes it collects for schools, the county and special districts are left out.'}};
+const FD={
+ KS:I=>[['General Fund cash, unencumbered',money(I.uc)],['General Fund spending',money(I.gfx)],['Receipts, all funds',money(I.rec)],['Long-term debt',money(I.debt)],['Pension liability',money(I.pen)],['Unused employee leave',I.comp==null?'Not found':money(I.comp)],['Retiree health liability','Not disclosed']],
+ NJ:I=>[['Fund balance, Current Fund',money(I.fb)],['Own spending',money(I.spend)],['Own revenue',money(I.rev)],['Taxes collected for others',money(I.passed)],['Net debt',money(I.nd)],['Pension liability',money(I.pen)],['Retiree health liability',I.opeb?money(I.opeb):'None counted'],['Unused employee leave',I.comp==null?'Not found':money(I.comp)],['Property tax collection rate',I.coll==null?'Not found':(I.coll*100).toFixed(1)+'%']]};
 const TERMS={
+ 'General Fund cash, unencumbered':'Cash in the main account at year end, after setting aside unpaid bills and commitments.',
+ 'General Fund spending':'One year of spending from the main account, including transfers to other funds.',
+ 'Receipts, all funds':'Everything received in every fund, including transfers, borrowed money and utility sales.',
+ 'Long-term debt':'Bonds, notes, loans and leases owed at year end.',
+ 'Pension liability':'The part of promised pensions that the pension plans do not yet have money for.',
+ 'Fund balance, Current Fund':'Savings in the main account for everyday services at year end.',
+ 'Own spending':'Current Fund spending, less taxes passed on to schools, the county and special districts.',
+ 'Own revenue':'Current Fund revenue, less savings used to balance the budget and taxes collected for others.',
+ 'Taxes collected for others':'New Jersey municipalities collect property tax for schools, the county and special districts. This money is left out of the score.',
+ 'Net debt':'Debt as New Jersey law defines it. It includes borrowing approved but not yet issued and leaves out debt that pays for itself, such as utility debt.',
+ 'Retiree health liability':'Promised health benefits for retired employees. In New Jersey, amounts that the state pays are not counted.',
+ 'Property tax collection rate':'The share of the year\'s property tax that was collected. It is shown for information and is not scored.',
  'Unrestricted net position':'Assets minus liabilities, leaving out capital assets and money restricted to a set purpose. A negative figure is shown in red.',
  'Government-wide expenses':'The full cost of running the government for the year, including utilities and other fee-supported services.',
  'Government-wide revenues':'Everything the government took in for the year: taxes, fees, grants and other income.',
@@ -251,19 +310,19 @@ const money=v=>{if(v==null)return '—';const a=Math.abs(v),sg=v<0?'−':'';retu
 const num=v=>v==null?'—':Math.round(v).toLocaleString('en-US');
 const fmtR=(v,f)=>v==null?'—':f==='x'?v.toFixed(2)+'×':(v*100).toFixed(1)+'%';
 const SORTS=[['score',1,'Lowest score','most stressed first'],['score',-1,'Highest score','healthiest first'],['name',1,'Name (A to Z)','sorted by name'],['name',-1,'Name (Z to A)','sorted by name, Z to A'],['st',1,'State (A to Z)','sorted by state'],['st',-1,'State (Z to A)','sorted by state, Z to A'],['cat',1,'Category (A to Z)','sorted by category'],['cat',-1,'Category (Z to A)','sorted by category, Z to A']];
-let so=0,E=[],sample='All',on={g:true,y:true,r:true},q='',showAll=false,states=null;
+let so=0,E=[],sample='All',alt=true,on={g:true,y:true,r:true},q='',showAll=false,states=null;
 const $=id=>document.getElementById(id);
 
 $('samples').innerHTML=SAMPLES.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s==='All'}">${s}</button>`).join('');
 $('bands').innerHTML=BANDS.map(b=>`<button type="button" class="chip" data-b="${b.k}" aria-pressed="true"><i style="background:${COL[b.k]}"></i>${b.label}</button>`).join('');
 
-const visible=()=>E.filter(e=>(sample==='All'||e.cat===sample)&&on[band(e.score)]&&(!q||(e.name+' '+e.st).toLowerCase().includes(q)));
+const visible=()=>E.filter(e=>(sample==='All'||e.cat===sample)&&on[band(e.score)]&&(alt||!e.alt)&&(!q||(e.name+' '+e.st).toLowerCase().includes(q)));
 
 function kpis(){
-  const L=sample==='All'?E:E.filter(e=>e.cat===sample);
+  const L=E.filter(e=>(sample==='All'||e.cat===sample)&&(alt||!e.alt));
   const c={g:0,y:0,r:0};L.forEach(e=>c[band(e.score)]++);
-  const s=L.map(e=>e.score).sort((a,b)=>a-b),med=s.length?(s.length%2?s[(s.length-1)/2]:(s[s.length/2-1]+s[s.length/2])/2):0;
-  $('kpis').innerHTML=[[L.length,'governments'],[c.g,'<span class="dot" style="background:'+COL.g+'"></span>score 70+'],[c.y,'<span class="dot" style="background:'+COL.y+'"></span>score 50–69'],[c.r,'<span class="dot" style="background:'+COL.r+'"></span>score below 50'],[med.toFixed(1),'median score']].map(([b,s])=>`<div class="kpi"><b>${typeof b==='number'?b.toLocaleString('en-US'):b}</b><span>${s}</span></div>`).join('');
+  const s=L.filter(e=>!e.alt).map(e=>e.score).sort((a,b)=>a-b),med=s.length?(s.length%2?s[(s.length-1)/2]:(s[s.length/2-1]+s[s.length/2])/2):0;
+  $('kpis').innerHTML=[[L.length,'governments'],[c.g,'<span class="dot" style="background:'+COL.g+'"></span>score 70+'],[c.y,'<span class="dot" style="background:'+COL.y+'"></span>score 50–69'],[c.r,'<span class="dot" style="background:'+COL.r+'"></span>score below 50'],[med.toFixed(1),'median score'+(alt?' (standard system)':'')]].map(([b,s])=>`<div class="kpi"><b>${typeof b==='number'?b.toLocaleString('en-US'):b}</b><span>${s}</span></div>`).join('');
 }
 
 const svg=d3.select('#map'),tip=$('tip'),zg=svg.append('g'),gs=zg.append('g'),gc=zg.append('g');
@@ -273,7 +332,7 @@ const zoom=d3.zoom().scaleExtent([1,40])
   .on('zoom',ev=>{zg.attr('transform',ev.transform);K=ev.transform.k;restyle();tip.style.opacity=0});
 svg.call(zoom);
 let hintT;function flashHint(){const h=$('zhint');h.style.opacity=1;clearTimeout(hintT);hintT=setTimeout(()=>h.style.opacity=0,1200)}
-function restyle(){gc.selectAll('circle').attr('r',R/Math.pow(K,0.8)).attr('stroke-width',1.2/K);gs.selectAll('path').attr('stroke-width',1/K)}
+function restyle(){gc.selectAll('circle').attr('r',R/Math.pow(K,0.8)).attr('stroke-width',d=>d.alt?R*0.62/Math.pow(K,0.8):1.2/K);gs.selectAll('path').attr('stroke-width',1/K)}
 function zoomTo(pts,maxK){
   if(!pts.length)return;
   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
@@ -297,8 +356,8 @@ function draw(){
   const V=visible().sort((a,b)=>b.score-a.score);
   gc.selectAll('circle').data(V,d=>d.id).join('circle')
     .attr('cx',d=>(proj([d.lon,d.lat])||[-99,-99])[0]).attr('cy',d=>(proj([d.lon,d.lat])||[-99,-99])[1])
-    .attr('r',r).attr('fill',d=>COL[band(d.score)]).attr('tabindex',0).attr('role','link')
-    .attr('aria-label',d=>`${d.name}, ${d.st}: score ${d.score.toFixed(0)}`)
+    .attr('r',r).attr('class',d=>d.alt?'alt':null).style('--c',d=>COL[band(d.score)]).attr('fill',d=>COL[band(d.score)]).attr('tabindex',0).attr('role','link')
+    .attr('aria-label',d=>`${d.name}, ${d.st}: score ${d.score.toFixed(0)}${d.alt?', different scoring system':''}`)
     .on('mouseenter focus',function(ev,d){d3.select(this).attr('r',r*1.8/Math.pow(K,0.8)).raise();showTip(this,d)})
     .on('mouseleave blur',function(){d3.select(this).attr('r',r/Math.pow(K,0.8));tip.style.opacity=0})
     .on('click',(ev,d)=>{location.hash='e-'+d.id})
@@ -314,7 +373,7 @@ let qT;function zoomToMatches(){
 }
 function showTip(el,d){
   const box=$('map').getBoundingClientRect(),c=el.getBoundingClientRect(),host=tip.parentElement.getBoundingClientRect();
-  tip.innerHTML=`<b>${esc(d.name)}, ${esc(d.st)}</b>Score ${d.score.toFixed(1)} · ${BANDNAME[band(d.score)]}`;
+  tip.innerHTML=`<b>${esc(d.name)}, ${esc(d.st)}</b>Score ${d.score.toFixed(1)} · ${BANDNAME[band(d.score)]}${d.alt?'<br>Different scoring system ('+ALT[d.alt].n+')':''}`;
   let x=c.left+c.width/2-host.left;const half=tip.offsetWidth/2;x=Math.max(half+4,Math.min(host.width-half-4,x));
   tip.style.left=x+'px';tip.style.top=(c.top-host.top)+'px';tip.style.opacity=1;
 }
@@ -323,7 +382,7 @@ function list(){
   $('sort').value=so;for(const t of $('heads').children)t.dataset.k===k?t.setAttribute('aria-sort',d>0?'ascending':'descending'):t.removeAttribute('aria-sort');
   const shown=showAll?V:V.slice(0,25);
   $('rtitle').textContent=V.length?`${V.length.toLocaleString('en-US')} ${V.length===1?'government':'governments'}, ${how}`:'No governments match';
-  $('rows').innerHTML=shown.map(e=>`<tr data-id="${e.id}" tabindex="0"><td>${esc(e.name)}</td><td>${esc(e.st)}</td><td>${esc(e.cat)}</td><td class="n"><span class="pill ${band(e.score)}" style="background:${COL[band(e.score)]}">${e.score.toFixed(1)}</span></td></tr>`).join('');
+  $('rows').innerHTML=shown.map(e=>`<tr data-id="${e.id}" tabindex="0"><td>${esc(e.name)}${e.alt?'<span class="tag">different scoring</span>':''}</td><td>${esc(e.st)}</td><td>${esc(e.cat)}</td><td class="n"><span class="pill ${band(e.score)}" style="background:${COL[band(e.score)]}">${e.score.toFixed(1)}</span></td></tr>`).join('');
   $('more').style.display=V.length>25?'':'none';$('more').textContent=showAll?'Show fewer':`Show all ${V.length}`;
 }
 const COLL=new Intl.Collator('en',{numeric:true});
@@ -332,19 +391,20 @@ function refresh(){kpis();draw();list()}
 
 const info=(k,id)=>`<button type="button" class="i" aria-expanded="false" aria-controls="${id}" aria-label="What is ${k}?">i</button>`;
 const list2=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
-function gist(pc){
-  const f=x=>Math.round(x*1000),v=pc.map(f),hi=Math.max(...v),lo=Math.min(...v),pick=x=>list2(ABOUT.filter((_,i)=>v[i]===x).map(a=>a.s));
-  if(lo===1000)return 'Full points on all five indicators.';
-  if(hi===lo)return 'All five indicators score about the same.';
+const NW={4:'four',5:'five'};
+function gist(pc,AB){
+  const f=x=>Math.round(x*1000),v=pc.map(f),hi=Math.max(...v),lo=Math.min(...v),pick=x=>list2(AB.filter((_,i)=>v[i]===x).map(a=>a.s));
+  if(lo===1000)return 'Full points on all '+NW[AB.length]+' indicators.';
+  if(hi===lo)return 'All '+NW[AB.length]+' indicators score about the same.';
   const p=x=>x===1000?'full points':x===0?'no points':Math.min(99,Math.max(1,Math.round(x/10)))+'% of possible points';
   return `<strong>Strongest:</strong> ${pick(hi)} (${p(hi)}). <strong>${lo<700?'Weakest':'Lowest'}:</strong> ${pick(lo)} (${p(lo)}).`;
 }
 function detail(e){
-  const b=band(e.score),I=e.inp,pc=P.map((p,i)=>(e.pts[i]??0)/p.w);
-  const rows=P.map((p,i)=>{
+  const b=band(e.score),I=e.inp,PP=PA[e.alt]||P,AB=ABA[e.alt]||ABOUT,pc=PP.map((p,i)=>(e.pts[i]??0)/p.w);
+  const rows=PP.map((p,i)=>{
     const v=e.ratio[i],pts=e.pts[i]??0,lo=Math.min(p.min,p.max),hi=Math.max(p.min,p.max);
     return `<div class="m"><div class="mt"><span><strong>${p.name}</strong>${info(p.name,'x'+i)}</span><em>${pts.toFixed(1)} of ${p.w} pts</em></div>
-      <div class="ex" id="x${i}" hidden>${ABOUT[i].t.map(t=>{const c=t.indexOf(':');return `<p><strong>${t.slice(0,c+1)}</strong>${t.slice(c+1)}</p>`}).join('')}</div>
+      <div class="ex" id="x${i}" hidden>${AB[i].t.map(t=>{const c=t.indexOf(':');return `<p><strong>${t.slice(0,c+1)}</strong>${t.slice(c+1)}</p>`}).join('')}</div>
       <div class="val${v<0&&p.w>10?' neg':''}">${fmtR(v,p.fmt)}</div>
       <div class="track" aria-label="${pts.toFixed(1)} of ${p.w} points"><div class="fill" style="width:max(6px,${(pts/p.w*100).toFixed(1)}%);background:${COL[band(pc[i]*100)]}"></div></div>
       <div class="scale"><span>0 pts at ${fmtR(p.min,p.fmt)}</span><span>full at ${fmtR(p.max,p.fmt)}</span></div></div>`}).join('');
@@ -352,11 +412,12 @@ function detail(e){
   $('dbody').innerHTML=`
     <div class="dhead"><div><h2>${esc(e.name)}</h2>
       <div class="meta">${esc(e.st)} · ${esc(e.cat)}${e.pop?' · population '+e.pop.toLocaleString('en-US'):''} · fiscal year ended ${esc(e.fye)}</div></div>
-      <div class="big ${b}" style="background:${COL[b]}"><div><b>${e.score.toFixed(1)}</b><span>${BANDNAME[b]}</span></div></div><p class="gist">${gist(pc)}</p></div>
+      <div class="big ${b}" style="background:${COL[b]}"><div><b>${e.score.toFixed(1)}</b><span>${BANDNAME[b]}</span></div></div><p class="gist">${gist(pc,AB)}</p></div>
+    ${e.alt?`<div class="altbox" role="note"><strong>${ALT[e.alt].h}</strong><p>${ALT[e.alt].t} <a href="#method" style="color:inherit">How it works</a></p></div>`:''}
     <div class="grid2">
       <div class="card"><h3>How the score adds up</h3><p class="key">Bar colors show each indicator on its own: green for 70% or more of its points, yellow for 50% to 69%, red for less than 50%. Tap <b>i</b> for a plain explanation.</p>${rows}
         <div class="sum"><span>Total score</span><span>${e.score.toFixed(1)} of 100</span></div></div>
-      <div class="card"><h3>Financial data</h3>${dl([
+      <div class="card"><h3>Financial data</h3>${dl(e.alt?FD[e.alt](I):[
           ['Unrestricted net position',money(I['Unrestricted net position'])],
           ['Government-wide expenses',money(I['Gov-wide expenses'])],
           ['Government-wide revenues',money(I['Gov-wide revenues'])],
@@ -366,15 +427,15 @@ function detail(e){
           ['GF unassigned balance',money(I['GF unassigned'])]])}
         <h3>Local economy</h3>${dl([
           ['Period',e.months],
-          ['Zillow home value, start',money(I['ZHVI start'])],
-          ['Zillow home value, end',money(I['ZHVI end'])],
+          ...(e.alt==='NJ'?[['Taxable property value, 2022',money(I.ev0)],['Taxable property value, 2025',money(I.ev1)]]:
+          [['Zillow home value, start',money(I['ZHVI start']??I.hv0)],['Zillow home value, end',money(I['ZHVI end']??I.hv1)]]),
           ['Employment region',e.region||'—'],
-          ['Employment, start',num(I['Employment start'])],
-          ['Employment, end',num(I['Employment end'])]])}
+          ['Employment, start',num(I['Employment start']??I.e0)],
+          ['Employment, end',num(I['Employment end']??I.e1)]])}
       </div>
     </div>
     <div class="card notes"><h3>Source notes</h3>
-      ${e.pages?`<p><strong>ACFR pages used:</strong> ${esc(e.pages)}</p>`:''}
+      ${e.pages?`<p><strong>${e.alt?'Report':'ACFR'} pages used:</strong> ${esc(e.pages)}</p>`:''}
       <p>${esc(e.notes||'Financial data from the supplied California extraction file.')}</p></div>`;
 }
 
@@ -382,11 +443,13 @@ function route(){
   const m=location.hash.match(/^#e-(\d+)$/),e=m&&E[+m[1]];
   $('mapview').style.display=e?'none':'';$('detail').style.display=e?'block':'none';
   if(e){detail(e);document.title=e.name+' fiscal health';window.scrollTo(0,0);$('back').focus({preventScroll:true})}
-  else{document.title='Fiscal Health Scores for US Local Governments';tip.style.opacity=0;draw()}
+  else{document.title='Fiscal Health Scores for US Local Governments';tip.style.opacity=0;draw();if(location.hash==='#method')$('method').scrollIntoView()}
 }
 
 $('samples').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;sample=t.dataset.s;for(const x of $('samples').children)x.setAttribute('aria-pressed',x===t);refresh()});
 $('bands').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;on[t.dataset.b]=!on[t.dataset.b];t.setAttribute('aria-pressed',on[t.dataset.b]);refresh()});
+$('altchip').addEventListener('click',ev=>{alt=!alt;ev.currentTarget.setAttribute('aria-pressed',alt);refresh()});
+$('mrows').innerHTML=[['Liabilities compared with revenue',PA.KS[0]],['Fund balance compared with spending',PA.KS[1]],['Kansas: home value change, one year',PA.KS[2]],['New Jersey: taxable property value change, 2022 to 2025',PA.NJ[2]],['County employment change, one year',PA.KS[3]]].map(([n,p])=>`<tr style="cursor:default"><td>${n}</td><td class="n">${p.w}</td><td class="n">${fmtR(p.min,p.fmt)}</td><td class="n">${fmtR(p.max,p.fmt)}</td></tr>`).join('');
 $('sort').addEventListener('change',ev=>{so=+ev.target.value;list()});
 $('heads').addEventListener('click',ev=>{const t=ev.target.closest('th');if(!t)return;const k=t.dataset.k;so=SORTS.findIndex(s=>s[0]===k&&s[1]===(SORTS[so][0]===k?-SORTS[so][1]:1));list()});
 $('dbody').addEventListener('click',ev=>{const t=ev.target.closest('.i');if(!t)return;const o=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o);$(t.getAttribute('aria-controls')).hidden=!o});
@@ -399,7 +462,7 @@ window.addEventListener('hashchange',route);
 const ro=new ResizeObserver(()=>{if($('detail').style.display!=='block')draw()});ro.observe($('map'));
 
 Promise.all([fetch('states.json').then(r=>r.json()),fetch('entities.json').then(r=>r.json())]).then(([topo,ents])=>{
-  states=topojson.feature(topo,topo.objects.states);E=ents;$('dek').textContent=`FY2025 fiscal health scores for ${E.length.toLocaleString('en-US')} US cities, counties and townships, built from each government's audited financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress.`;$('loading').remove();refresh();route();
+  states=topojson.feature(topo,topo.objects.states);E=ents;$('dek').textContent=`FY2025 fiscal health scores for ${E.length.toLocaleString('en-US')} US cities, counties and townships, built from each government's audited financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress. Most governments in Kansas and New Jersey do not report under GAAP and are scored with a different system.`;$('loading').remove();refresh();route();
 }).catch(err=>{$('loading').textContent='The map data could not be loaded. Please reload the page.'});
 }
 </script>
