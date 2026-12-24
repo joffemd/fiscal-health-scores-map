@@ -27,7 +27,8 @@ def checked(o):
     """which figures tied to a statement total"""
     if not o.get('v'): return {}
     ck=dict(o.get('chk') or {}); a=o.get('soa') or {}; q=o.get('sre') or {}; s=o.get('snp') or {}; cr=a.get('crow') or []; chg=a.get('chg')
-    if a.get('biz') and s.get('mode')=='tot3' and not any(abs(cr[i]+cr[i+1]-chg)<=3 for i in range(len(cr)-1)): ck['rev']=False
+    if chg is None: ck['rev']=False
+    elif a.get('biz') and s.get('mode')=='tot3' and not any(abs(cr[i]+cr[i+1]-chg)<=3 for i in range(len(cr)-1)): ck['rev']=False
     ck['rev']=bool(ck.get('rev') and (a.get('roll') or a.get('tie'))); ck['gfx']=bool(q.get('fbok') or q.get('xok'))
     return {k:bool(ck.get(k)) for k in K}
 

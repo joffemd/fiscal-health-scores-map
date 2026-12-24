@@ -60,8 +60,8 @@ def judge(r):
         elif v['ltl']/v['rev']>5 or v['ltl']<0 or abs(v['unp'])/v['exp']>8 or (v['asg']+v['una'])/v['gfx']>10 or v['exp']<v['gfx']*.5: bad.append('a ratio is far outside the usual range')
     return v,bad
 def read(a):
-    r=ra.one(a)
-    return r
+    try: return ra.one(a)
+    except Exception as e: return dict(f=os.path.basename(a[0]),st=a[1],n=a[2],p=a[3],s='err '+repr(e)[:80])
 def fye(r):
     q=[tuple(x[0]) for x in r.get('fye') or [] if x[0][2]==2025 and x[0][1]>=28]
     if q: return q[0]
