@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 8355 US cities, counties and townships (331 Big Cities, 5115 Small Cities, 1715 Counties and 1194 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 8356 US cities, counties and townships (331 Big Cities, 5116 Small Cities, 1715 Counties and 1194 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -148,3 +148,4 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **Added later the same day.** Rankin County, MS and Bucks County, PA, from reports added to the archive. The Bucks report is a scan, so its figures were checked against the page images.
 - **Also added.** McLennan County and Wylie, TX; Carmel, IN; Parker, CO; and Edina, MN, from full reports added to the archive. The earlier McLennan file held only the Single Audit report. Carmel's published water utility net position looks wrong; the published figure is used, and a correction would add about 3 to 4 points.
 - **Last three.** Palm Bay, FL; Gaithersburg, MD; and Minnetonka, MN, from reports added to the archive. The copy of the Palm Bay report has no auditor letter, so its figures may not be audited.
+- **Danbury, CT**, from a report added to the archive. Its bond anticipation notes ($155.3 million) are counted as debt.
