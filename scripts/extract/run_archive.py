@@ -4,7 +4,8 @@ import sys,os,re,json,subprocess,tempfile,collections as C
 from multiprocessing import Pool
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from filenames import *
-import statements,liabilities
+import statements,liabilities,simple
+PDFTOTEXT=os.environ.get('PDFTOTEXT','pdftotext')
 K=('unp','exp','rev','ltl','gfx','asg','una')
 def status(o):
     if not o: return 'nofile'
@@ -21,6 +22,15 @@ def status(o):
     if s['mode']=='sum2': return 'mode'
     b=[k for k in K if not ck[k]]
     return 'OK' if not b else 'unchecked '+','.join(b)
+
+def checked(o):
+    """which figures tied to a statement total"""
+    if not o.get('v'): return {}
+    ck=dict(o.get('chk') or {}); a=o.get('soa') or {}; q=o.get('sre') or {}; s=o.get('snp') or {}; cr=a.get('crow') or []; chg=a.get('chg')
+    if chg is None: ck['rev']=False
+    elif a.get('biz') and s.get('mode')=='tot3' and not any(abs(cr[i]+cr[i+1]-chg)<=3 for i in range(len(cr)-1)): ck['rev']=False
+    ck['rev']=bool(ck.get('rev') and (a.get('roll') or a.get('tie'))); ck['gfx']=bool(q.get('fbok') or q.get('xok'))
+    return {k:bool(ck.get(k)) for k in K}
 
 MN={m:i+1 for i,m in enumerate('january february march april may june july august september october november december'.split())}
 def alt(pg):
@@ -56,12 +66,13 @@ def one(a):
     p,st,name,pids=a; r=dict(f=os.path.basename(p),st=st,n=name,p=pids)
     with tempfile.TemporaryDirectory() as d:
         t=os.path.join(d,st+' x.txt')
-        try: subprocess.run(['timeout','90','pdftotext','-layout',p,t],capture_output=True); x=open(t,errors='ignore').read()
+        try: subprocess.run([PDFTOTEXT,'-layout','-enc','UTF-8',p,t],capture_output=True,timeout=120); x=open(t,encoding='utf-8',errors='ignore').read()
         except Exception as e: r['s']='noread'; return r
         if x.count('\x03')>2000:
-            x=x.replace('\x03',' '); open(t,'w').write(x)
+            x=x.replace('\x03',' '); open(t,'w',encoding='utf-8').write(x)
         pg=x.split('\f'); r['c']=len(x); r['pg']=len(pg)
         if len(x)<8000 or len(x)/max(len(pg),1)<150: r['s']='scan'; r['cov']=re.sub(r'\s+',' ',x)[:200]; return r
+        r['aud']=bool(re.search(r'independent\s+auditor|auditor.{0,3}s\s+report|we\s+have\s+audited',x,re.I)); r['d25']=C.Counter(m.lower() for m in re.findall(r'\b((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+(?:28|29|30|31)),?\s*2025\b',x,re.I)).most_common(3); r['stm']=sum(1 for q in pg if len(re.findall(r'\d,\d{3}',q))>=15 and re.search(r'balance\s+sheet|statements?\s+of\s+(net\s+position|assets|revenues|cash\s+receipts)|combined\s+statement',q[:900],re.I))
         r['cov']=re.sub(r'\s+',' ',x)[:420]; low=x[:150000].lower()
         r['stc']=C.Counter({s:len(re.findall(r'\b'+v+r'\b',low)) for s,v in STN.items()}).most_common(3)
         r['cty']=C.Counter(m.lower() for m in re.findall(r"\b((?:St\. |Saint |Van |De |La |Le |Du |Grand |Rock |Jo )?[A-Z][A-Za-z']+) (?:County|COUNTY|Parish)\b",x[:150000])).most_common(4)
@@ -69,7 +80,7 @@ def one(a):
         r['alt']=alt(pg)
         try: o=statements.run(t)
         except Exception as e: r['s']='err '+repr(e)[:60]; return r
-        r['s']=status(o); r['v']=o.get('v'); r['chk']=o.get('chk')
+        r['s']=status(o); r['v']=o.get('v'); r['chk']=o.get('chk'); r['ok1']=checked(o)
         i=(o.get('snp') or {}).get('page',1)-1; w=' '.join(pg[:12]); r['cash']=[bool(re.search(r'modified\s+cash\s+basis|cash\s+basis\s+of\s+accounting|regulatory\s+basis|other\s+than\s+accounting\s+principles\s+generally|other\s+comprehensive\s+basis|prescribed\s+(or\s+permitted\s+)?by',z,re.I)) for z in (w,' '.join(pg[max(i,0):i+3]))]
         c=C.Counter()
         for q in pg[max(i,0):i+3]:
@@ -80,6 +91,8 @@ def one(a):
                 z=liabilities.run(t,o['v']['unp'])
                 if z: r['L']=dict(nar=z['nar']*z['scale'],clm=z['clm']*z['scale'],T=z['T']*z['scale'],tie=z['tie'],al=z.get('align'),cls=[(k,re.sub(r'\s+',' ',l)[:34],v) for k,l,v in z['cls'] if v])
             except Exception as e: r['L']=repr(e)[:50]
+        try: B=simple.run(t); r['B']={k:B.get(k) for k in K+('snp','soa','bs','sre')}
+        except Exception as e: r['B']={}
         so=[]
         for q in pg[max((o.get('soa') or {}).get('page',1)-1,0):][:2]:
             for l in q.split('\n'):

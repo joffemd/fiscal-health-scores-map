@@ -7,7 +7,9 @@ An interactive map of FY2025 fiscal health scores for 8361 US cities, counties a
 ## Files
 
 - `index.html` – the whole app (HTML, CSS and JavaScript; loads D3 7.8.5 and topojson 3.0.2 from cdnjs).
-- `late-filers.html` – "Suspected Late Filers": 67 cities and counties of 50,000 or more residents with no FY2025 audit found as of Dec. 24, 2026. The list is an array inside the page; delete a row (and update the counts of 67 here, in the page and in `index.html`) when a report turns up.
+- `late-filers.html` and `late-filers.json` – "Suspected Late Filers": cities and counties of 50,000 or more residents with no FY2025 audit found, first compiled on Dec. 24, 2026 (67 governments). `scripts/weekly.py` takes a government off the list when its 2025 report turns up.
+- `scripts/weekly.py` – the weekly update: reads new reports in the archive, scores those whose figures all tie out, and updates the late filers list. See `WEEKLY.md`.
+- `data/reference_unscored.json.gz`, `data/county_jobs.csv` – home values, map positions, populations and county employment that `weekly.py` uses for governments not yet on the map.
 - `entities.json` – one record per government: location, inputs, ratios, points, score and source notes.
 - `states.json` – US state boundaries (us-atlas 3.0.1, `states-10m.json`).
 - `data/FY2025_Fiscal_Health_Scores.xlsx` – the scoring workbook (`California`, `National Sample`, `Smaller Cities Sample`, `Additional Entities`, `LTL Extracted`, and `FY2025 New Entities` sheets, `Kansas Alt Method`, `New Jersey Alt Method` and `Other States Alt Method` for the different scoring system, plus `Alt Parameters`, `Parameters`, `Skipped` and `Sources`).
@@ -151,3 +153,9 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **Last three.** Palm Bay, FL; Gaithersburg, MD; and Minnetonka, MN, from reports added to the archive. The copy of the Palm Bay report has no auditor letter, so its figures may not be audited.
 - **Danbury, CT**, from a report added to the archive. Its bond anticipation notes ($155.3 million) are counted as debt.
 - **Also added.** Stamford, CT; Quincy, MA; Oak Park, IL; and Otter Tail County, MN, from reports added to the archive. Bayonne, NJ was added with the New Jersey method. Its audit gives no retiree health liability for most city retirees, so its score may run high.
+
+### Weekly update script (Dec. 24, 2026)
+
+- **Added.** `scripts/weekly.py` and `WEEKLY.md`. The script reuses the readers in `scripts/extract` and holds a report for review unless every figure ties to a statement total.
+- **Test.** 220 governments already on the map were picked at random and their reports were read again. The script accepted 178 and held the rest. Of the 178, 172 matched the published figures, 5 had small differences, and 1 (Talladega County, AL) differed by more than a point. The published figures mostly came from the same readers, so this is not an independent check.
+- **Corrected.** That test and a reread of similar Alabama reports showed that warrants payable, which are long-term debt in Alabama, had been missed for two counties. St. Clair County's long-term liabilities went from $35.1 million to $67.2 million and its score from 76.8 to 68.9. Talladega County's went from $17.6 million to $30.9 million and its score from 98.5 to 96.6.

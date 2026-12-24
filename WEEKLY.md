@@ -1,0 +1,76 @@
+# Weekly update
+
+The weekly update reads annual reports newly added to the archive, scores the governments whose figures check out, and takes them off the Suspected Late Filers page.
+
+These instructions are for Claude Code running on Marc's Windows laptop, after the download and renaming job has finished. They can also be followed by a person.
+
+## Needs
+
+- Python 3.9 or later with `openpyxl` (`pip install openpyxl`).
+- `pdftotext`. Git for Windows includes one, and the script finds it there. Otherwise install poppler and set `PDFTOTEXT` to its full path.
+- LibreOffice is optional. With it, the script recalculates the workbook and checks that every workbook score equals the map score. Without it, the workbook calculates when it is opened in Excel, and that check is skipped.
+- Internet access to `api.bls.gov` for county employment not already in `data/county_jobs.csv`.
+
+## Steps
+
+1. Wait for the download and renaming job to finish. Do not run while files are still being moved.
+2. Get the latest version: `git checkout main`, then `git pull`. Stop and tell Marc if there are local changes you did not make.
+3. Look first, changing nothing:
+
+       python scripts/weekly.py "C:\Users\joffe\OneDrive\ACFR_2025"
+
+   Read `weekly_report.md`. Stop and tell Marc, without saving, if any of these is true:
+   - more than 200 governments would be scored in one week (the first run may pass this, so ask him about that one)
+   - a name or score looks clearly wrong
+   - more than 10 governments would come off the late filers list
+4. Save: the same command with `--save`. It updates `entities.json`, the workbook, the counts in `index.html` and `README.md`, `late-filers.json` and `data/reports_seen.csv`. If it prints STOPPED, or fails, undo with `git checkout -- .` and tell Marc.
+5. Read the reports marked LATE FILER in the review list by hand, then the largest others, up to about 15 a week. See the next section.
+6. Check the page: run `python -m http.server 8000`, open http://localhost:8000 and http://localhost:8000/late-filers.html, and confirm that the map loads and the new governments can be found by search.
+7. Commit everything, including `weekly_report.md`, and push to `main`. If the push is refused because someone else pushed first, do not merge data files by hand: run `git fetch` and `git reset --hard origin/main`, then start again at step 3.
+8. Give Marc a short summary: how many were scored, who came off the late list, and which late filers still need a look.
+
+Never change files in the archive as part of this update. The claude.ai copy of the map is not updated by this process; Marc can ask Claude to sync it. The picture shown when the site is shared (`social-card.png`) is not redrawn either, so its count can lag.
+
+The first run reads about 3,000 reports that are in the archive but not on the map, and may take half an hour or more. Later runs read only new files.
+
+## Reading a report by hand
+
+`weekly_review.json` lists each report the script would not score, with the reason and any figures it did tie out. Late filers come first, then the largest governments.
+
+First confirm that the file is the complete audited 2025 report of that government. Watch for a single audit report without the financial statements, a different government with the same name, and an older year.
+
+If it is a valid 2025 report but cannot be scored, take the government off the late list:
+
+    python scripts/weekly.py --filed "MO|Greene County" --save
+
+If the report follows GAAP, take these figures from it and put them in a JSON file. Use whole dollars; multiply if the report is in thousands.
+
+    [{"st":"MO", "name":"Greene County", "fye":"2025-12-31",
+      "file":"MO Greene County 2025.pdf", "pages":"24, 25, 27, 29",
+      "unp":0, "exp":0, "rev":0, "ltl":0, "gfx":0, "asg":0, "una":0, "note":""}]
+
+| Key | Figure |
+|---|---|
+| `unp` | Unrestricted net position, total primary government |
+| `exp` | Total expenses, total primary government, Statement of Activities |
+| `rev` | Expenses plus the change in net position, total primary government |
+| `ltl` | Bonds, notes, loans, leases, subscriptions, compensated absences, net pension liability and OPEB, including the part due within one year. Bond anticipation notes count. |
+| `gfx` | General Fund total expenditures, governmental funds statement |
+| `asg`, `una` | General Fund assigned and unassigned fund balance |
+
+Leave out of `ltl`: claims and workers' compensation, landfill closure, pollution cleanup, deposits, retainage, unearned revenue, accrued interest, and short-term borrowing for cash flow such as tax anticipation notes. Take figures from the primary government column, never from component units or the prior year.
+
+Before saving, confirm that total liabilities equal the sum of the liability lines, that opening net position plus the change (and any restatement) equals closing net position, and that the fund balance lines add to the General Fund total. If a figure does not tie, leave the government in review.
+
+    python scripts/weekly.py --hand figures.json
+    python scripts/weekly.py --hand figures.json --save
+
+Reports on a cash or state-rules basis (most of Kansas and New Jersey, and some governments elsewhere) use a different scoring system that this script does not cover. Leave those in review, and take the government off the late list if its 2025 report is valid.
+
+## How the script decides
+
+- Two separate readers pull seven figures from the statements. A figure is used only if it ties to a statement total. The report goes to review if the two readers disagree on any figure, or if a ratio is far outside the usual range.
+- The government must be identified from the report's own cover, not only from the file name.
+- A government comes off the late list only when the file has an auditor's report, a 2025 fiscal year end, at least 25 pages and financial statements, and names that government on its cover.
+- Files are remembered by state and size in `data/reports_seen.csv`, so a renamed file is not read again. Use `--again` to reread them.
+- No figure is checked by a person.
