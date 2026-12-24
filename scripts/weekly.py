@@ -168,10 +168,10 @@ def counts(n0,E):
     r=re.sub(r'scores for \d+ US cities, counties and townships \(\d+ Big Cities, \d+ Small Cities, \d+ Counties and \d+ Townships\)',f"scores for {n} US cities, counties and townships ({c['Big City']} Big Cities, {c['Small City']} Small Cities, {c['County']} Counties and {c['Township']} Townships)",r); open(D('README.md'),'w',encoding='utf-8',newline='\n').write(r)
 
 # ---------- late filers ----------
-def latepid(x): 
-    n=x[0].replace('ʻ','')
-    z=[u for u in find(x[1],n) if (u['t']=='1')==(x[2]=='County' )] or find(x[1],n)
-    return z[0]['pid'] if z else None
+def latepid(x):
+    n=x[0].replace('ʻ',''); z=find(x[1],n) or find(x[1],n+' County') or [u for u in U if u['st']==x[1] and u['pop'] and u['base'].lower().startswith(n.lower().split('-')[0].split(' county')[0])]
+    z=[u for u in z if (u['t']=='1')==(x[2]=='County')] or z
+    return z[0]['pid'] if z else x[0]+'|'+x[1]
 def unlate(gone,save):
     """gone: {pid: reason}. returns removed names"""
     j=rj('late-filers.json'); out=[x for x in j['rows'] if latepid(x) in gone]
@@ -217,7 +217,7 @@ def main():
                 p=os.path.join(root,st,f); size=str(os.path.getsize(p))
                 if (st,size) in old and not a.again: c['seen before']+=1; continue
                 if BAD.search(f[3:]): c['special-purpose']+=1; continue
-                s,n=clean(f); m=re.match(r'^(.*\b(?:township|town|city|village)\b),\s*(.+ county)$',n,re.I); h=find(s,m.group(1),m.group(2)) if m else find(s,n)
+                f1=re.sub(r'\s*\(Report \d+\)|(?<=2025) \(\d\) 2025(?=\.pdf)','',f); s,n=clean(f1); q=re.match(r'^(.+?) \(([^)]*?(?:County|Parish|Region))\)',f1[3:]); m=re.match(r'^(.*\b(?:township|town|city|village)\b),\s*(.+ county)$',n,re.I); h=find(st,q.group(1),q.group(2)) if q else find(s,m.group(1),m.group(2)) if m else find(s,n)
                 if f in USED or h and all(u['pid'] in done for u in h): c['already on the map']+=1; continue
                 L.append(((p,st,n,[u['pid'] for u in h if u['pid'] not in done][:12]),size))
         L=L[:a.limit]; print(dict(c),'files to read:',len(L),flush=True); size={os.path.basename(x[0][0])+x[0][1]:x[1] for x in L}; R=[]
@@ -236,6 +236,7 @@ def main():
             if not u: out('review','could not tell which government this is ('+w+')'); continue
             if u['pid'] in done or u['pid'] not in G: out('skip','already on the map',u); continue
             if is_audit(r,w) and w=='ok' and u['pid'] in lp: gone[u['pid']]='2025 report in the archive'
+            if re.search(r'\b(township|twp)\b',r['f'],re.I) and u['t']!='3': out('review','the file name says township but the report was matched to another kind of government',u); continue
             fy=fye(r)
             if w!='ok': out('review','the name on the cover does not match the file name',u); continue
             if not fy: out('review','no 2025 fiscal year end found on the statements',u); continue
@@ -258,7 +259,8 @@ def main():
     if a.save:
         ready=add(ready)
         if a.archive:
-            for s in seen: old[(s['state'],s['size'])]=s
+            for s in seen:
+                if not s['reason'].startswith('figures are ready'): old[(s['state'],s['size'])]=s
             with open(sp,'w',encoding='utf-8',newline='') as o:
                 w=csv.DictWriter(o,['state','size','file','government','status','reason','date'],lineterminator='\n'); w.writeheader(); w.writerows(sorted(old.values(),key=lambda x:(x['state'],x['file'],x['size'])))
     off=unlate(gone,a.save) if a.archive or a.filed or a.hand else []
