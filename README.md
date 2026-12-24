@@ -7,6 +7,7 @@ An interactive map of FY2025 fiscal health scores for 8361 US cities, counties a
 ## Files
 
 - `index.html` – the whole app (HTML, CSS and JavaScript; loads D3 7.8.5 and topojson 3.0.2 from cdnjs).
+- `late-filers.html` – "Suspected Late Filers": 67 cities and counties of 50,000 or more residents with no FY2025 audit found as of Dec. 24, 2026. The list is an array inside the page; delete a row (and update the counts of 67 here, in the page and in `index.html`) when a report turns up.
 - `entities.json` – one record per government: location, inputs, ratios, points, score and source notes.
 - `states.json` – US state boundaries (us-atlas 3.0.1, `states-10m.json`).
 - `data/FY2025_Fiscal_Health_Scores.xlsx` – the scoring workbook (`California`, `National Sample`, `Smaller Cities Sample`, `Additional Entities`, `LTL Extracted`, and `FY2025 New Entities` sheets, `Kansas Alt Method`, `New Jersey Alt Method` and `Other States Alt Method` for the different scoring system, plus `Alt Parameters`, `Parameters`, `Skipped` and `Sources`).

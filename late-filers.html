@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suspected Late Filers</title>
+<meta name="claude:search" content="A sortable, searchable table of 67 US cities and counties suspected of being late with their fiscal year 2025 audits. Each row gives population, fiscal year end, federal due date, days past due, how late the 2024 audit was, and what was found. A companion page to the Fiscal Health Scores map.">
+<meta name="description" content="67 US cities and counties for which we found no fiscal year 2025 audit as of December 24, 2026, after the federal due date had passed.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fiscalhealth.publicsectorcredit.org/late-filers.html">
+<meta property="og:title" content="Suspected Late Filers">
+<meta property="og:description" content="67 US cities and counties for which we found no fiscal year 2025 audit as of December 24, 2026, after the federal due date had passed.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@marcjoffe">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#070f26);--panel:light-dark(#fff,#0f1b3d);--ink:light-dark(#121826,#eef1f8);--mute:light-dark(#5a6478,#a7b0c6);--line:light-dark(#dde1ea,#24315a);--band:#0b1f4b;--acc:#e0115f;--land:light-dark(#e6e9f0,#17244a);--border:light-dark(#fff,#0f1b3d);--g:#1a9850;--y:#f2b705;--r:#d73027}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff}
+header a{color:#fff;display:inline-block;padding:10px 0;margin-bottom:8px;font-weight:600}
+h1{font-size:clamp(30px,4.2vw,46px)}
+header p{color:#c9d3ee;max-width:70ch;margin:.7em 0 0}
+.demo{margin-top:18px;padding:12px 16px;border-radius:10px;background:#f2b705;color:#1c1600;max-width:70ch}
+.demo a{color:inherit;display:inline;padding:0;margin:0}
+</style>
+<header class="band"><div class="wrap">
+<a href="https://fiscalhealth.publicsectorcredit.org/">← Fiscal health map</a>
+<h1>Suspected Late Filers</h1>
+<p>We found no fiscal year 2025 audit for these 67 cities and counties as of December 24, 2026. The usual federal due date has passed for all of them. All have at least 50,000 residents, and together they serve about 8.6 million people.</p>
+<div class="demo" role="note"><strong>Suspected, not confirmed.</strong> A report may exist that we did not find, and some governments have extensions. If your government has issued its 2025 audit, please send it to <a href="mailto:marc@publicsectorcredit.org?subject=Suspected%20Late%20Filers%20correction">marc@publicsectorcredit.org</a> and we will correct this page.</div>
+</div></header>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px}
+.bar input,.bar select{font:inherit;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink)}
+.bar label{display:inline-flex;align-items:center;gap:8px;color:var(--mute)}
+#count{color:var(--mute);margin:0}
+table{border-collapse:collapse;width:100%;background:var(--panel)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute);vertical-align:bottom}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+td:not(:first-child){white-space:nowrap}
+td b{font-weight:600}
+td small{display:block;font-size:14px;color:var(--mute);max-width:52ch;white-space:normal}
+td a{color:inherit}
+th button{all:unset;cursor:pointer;padding:6px 0}
+th button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+th[aria-sort] button{color:var(--ink)}
+th[aria-sort=ascending] button::after{content:" ↑"}
+th[aria-sort=descending] button::after{content:" ↓"}
+@media(max-width:600px){.stack td.n{text-align:start}.stack td:first-child{padding-inline-start:0;font-size:16px}.stack td:first-child::before{display:none}}
+#notes{margin-top:32px}
+#notes h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:10px}
+#notes p{max-width:80ch;margin:.7em 0}
+#notes a{color:inherit}
+</style>
+<main class="band"><div class="wrap">
+<div class="bar">
+<input id="q" type="search" placeholder="Search a government" aria-label="Search by name or state" autocomplete="off">
+<label>Sort by <select id="sort"></select></label>
+<p id="count" aria-live="polite"></p>
+</div>
+<div class="scroll"><table class="stack"><thead><tr id="heads"></tr></thead><tbody id="rows"></tbody></table></div>
+<section id="notes">
+<h2>How we made this list</h2>
+<p>We started with cities and counties of 50,000 or more residents that were missing from the map. We looked for a 2025 audit in the Federal Audit Clearinghouse and in our own collection of reports. For some governments we also checked their own website, their state auditor's website or the news. The notes in the table say what we found. Where there is no note, we did not check the government's own website.</p>
+<p>In 66 of the 67 cases the 2024 audit reached the clearinghouse at least three months after its due date. That record is a main reason we suspect a delay this year. Anchorage is the exception: we found no 2024 filing there.</p>
+<p><strong>The federal due date.</strong> Governments that spend enough federal money must submit a single audit within nine months after their fiscal year ends, or sooner if the auditor finishes earlier. The threshold is $750,000 in a year, or $1 million for fiscal years beginning on or after October 1, 2024. We did not confirm that each government passed the threshold in 2025. States set their own deadlines, which can be earlier or later.</p>
+<p>A late audit does not by itself show that a government is in financial trouble or has misused money.</p>
+</section>
+</div></main>
+<script>
+{
+// name, state, type, population, fiscal year end (J June 30, S September 30, D December 31), 2024 audit filed, days late, note, source
+const R=[
+["Norfolk County", "MA", "County", 740754, "J", "2026-06-15", 441, "Its 2024 audit says accounts were not reconciled promptly, delaying audits over several years.", "https://fac.procurementexpress.com/audits/403687"],
+["Madison County", "AL", "County", 423355, "S", "2026-03-20", 263, "Published a September 30, 2025 financial report in a newspaper on December 24, 2025. The notice does not say whether the figures were audited.", "https://speakinoutweeklynews.net/wp-content/uploads/2025/12/reduced.SON_.12.24.2025.PAGEB5_.pdf"],
+["Newark", "NJ", "City", 317303, "D", "2026-05-14", 226, "The city's audit page ends with 2021.", null],
+["Greene County", "MO", "County", 307942, "D", "2026-02-25", 148, "Latest audit found is for 2024, dated February 17, 2026.", "https://greenecountymo.gov/files/file.php?id=46039"],
+["St. Paul", "MN", "City", 307465, "D", "2026-03-25", 176, "The city's report page ends with 2024. That audit is dated February 11, 2026.", "https://www.stpaul.gov/departments/financial-services/annual-comprehensive-financial-report"],
+["Anchorage", "AK", "City", 289600, "D", null, null, "The city's report page ends with 2024.", null],
+["Washington County", "AR", "County", 266184, "D", "2026-06-15", 258, "The county's page ends with an unaudited 2024 report and a 2023 federal audit.", "https://www.washingtoncountyar.gov/government/departments-a-e/comptroller"],
+["Montgomery County", "AL", "County", 225894, "S", "2026-05-29", 333, "Moody's withdrew the county's bond ratings in July 2025 because its 2023 audit was missing.", "https://1819news.com/news/item/moodys-withdraws-montgomery-countys-bond-ratings-due-to-missing-audit"],
+["Benton County", "WA", "County", 218190, "D", "2026-10-27", 392, "State auditors tied problems in earlier years' statements to staff turnover, a software conversion and audit delays.", "https://www.tricitiesbusinessnews.com/articles/8094-county-audit"],
+["Champaign County", "IL", "County", 212374, "D", "2026-06-30", 273, "An August 2026 county presentation said the 2025 audit was underway and called the 2025 records significantly flawed.", "https://www.champaigncountyil.gov/CountyBoard/LegisBudgetHearings/2026/260826_Meeting/260826_Presentation.pdf"],
+["Hawaiʻi County", "HI", "County", 209790, "J", "2025-07-22", 113, "The county auditor's page shows 2024 as the latest report.", "https://www.hawaiicounty.gov/our-county/legislative/office-of-the-county-auditor/audit-reports"],
+["Augusta-Richmond County", "GA", "City", 201737, "D", "2026-07-15", 288, "Georgia granted an extension through the end of the year, according to a June 2026 news report. Augusta may therefore be on time under state rules.", "https://www.wrdw.com/2026/06/23/augusta-committees-move-downtown-parking-plan-forward-review-completed-fy-2024-audit/"],
+["Lee County", "AL", "County", 187847, "S", "2026-10-06", 463, "No 2025 audit found on the state auditor's site.", null],
+["Medina County", "OH", "County", 184625, "D", "2026-03-31", 182, null, null],
+["Monroe County", "PA", "County", 166523, "D", "2026-04-09", 191, null, null],
+["Johnson County", "IA", "County", 160080, "J", "2026-10-15", 563, null, null],
+["Penobscot County", "ME", "County", 156840, "D", "2026-08-18", 322, null, null],
+["Monroe County", "IN", "County", 140702, "D", "2026-03-11", 162, "No 2025 audit found on the state auditor's site.", null],
+["Gallatin County", "MT", "County", 126984, "J", "2026-10-15", 563, null, null],
+["Missoula County", "MT", "County", 122546, "J", "2026-06-08", 434, null, null],
+["Hunt County", "TX", "County", 118729, "S", "2026-03-03", 246, "The county's page lists an unaudited 2024-2025 report. Its latest audit there is for 2024.", "https://newtools.cira.state.tx.us/page/hunt.budget"],
+["Lycoming County", "PA", "County", 113236, "D", "2026-06-15", 258, null, null],
+["South Fulton", "GA", "City", 112003, "S", "2026-03-25", 268, null, null],
+["Houston County", "AL", "County", 109366, "S", "2025-10-20", 112, "No 2025 audit found on the state auditor's site.", null],
+["Jurupa Valley", "CA", "City", 108154, "J", "2026-03-08", 342, null, null],
+["Grant County", "WA", "County", 104717, "D", "2026-07-08", 281, "No 2025 audit found on the state auditor's site.", null],
+["South Bend", "IN", "City", 103713, "D", "2026-04-17", 199, "No 2025 audit found on the state auditor's site.", null],
+["Etowah County", "AL", "County", 103207, "S", "2025-11-10", 133, "No 2025 audit found on the state auditor's site.", null],
+["Rogers County", "OK", "County", 101371, "J", "2025-08-15", 137, null, null],
+["Madison County", "KY", "County", 99582, "J", "2026-10-23", 571, null, null],
+["Ashtabula County", "OH", "County", 96906, "D", "2026-06-13", 256, null, null],
+["Reading", "PA", "City", 96000, "D", "2026-06-02", 245, null, null],
+["Geauga County", "OH", "County", 95362, "D", "2026-07-31", 304, null, null],
+["Cullman County", "AL", "County", 92604, "S", "2026-02-06", 221, "No 2025 audit found on the state auditor's site.", null],
+["Trenton", "NJ", "City", 91193, "D", "2026-02-05", 128, null, null],
+["Compton", "CA", "City", 91129, "J", "2026-03-09", 343, "A report on its 2025 transportation funds said the city's 2024 and 2025 audits were both still in progress.", "https://libraryarchives.metro.net/DB_Attachments/Vasquez%20FY25/Compton%20-%20FY25%20Consolidated%20Prop%20AC%20MR%20MM%20and%20TDA%203%20Report%20-%20Final.pdf"],
+["Payne County", "OK", "County", 84199, "J", "2025-09-16", 169, null, null],
+["Redmond", "WA", "City", 82195, "D", "2026-09-28", 363, "No 2025 audit found on the state auditor's site.", null],
+["Cicero", "IL", "City", 82090, "D", "2026-10-15", 380, "Its 2023 audit reached the federal clearinghouse on April 14, 2026.", "https://fac.procurementexpress.com/audits/398703"],
+["Kauaʻi County", "HI", "County", 73840, "J", "2025-11-20", 234, "The county auditor's page shows 2024 as the latest report.", "https://www.kauai.gov/Government/County-Council/Office-of-the-County-Auditor/Reports"],
+["East Orange", "NJ", "City", 71850, "D", "2026-02-04", 127, null, null],
+["Lauderdale County", "MS", "County", 70588, "S", "2026-03-30", 273, "The state auditor's site shows 2024 as the latest.", null],
+["Jackson", "TN", "City", 69303, "J", "2025-11-05", 219, null, null],
+["McCracken County", "KY", "County", 67550, "J", "2025-12-13", 257, null, null],
+["Pulaski County", "KY", "County", 66842, "J", "2026-06-10", 436, null, null],
+["Aroostook County", "ME", "County", 66776, "J", "2026-07-27", 483, null, null],
+["Muskogee County", "OK", "County", 66752, "J", "2025-09-24", 177, null, null],
+["Columbia County", "PA", "County", 66012, "D", "2026-04-27", 209, null, null],
+["Lincoln County", "MO", "County", 65888, "D", "2026-03-19", 170, null, null],
+["Lorain", "OH", "City", 65751, "D", "2026-05-06", 218, null, null],
+["Carbon County", "PA", "County", 65743, "D", "2026-06-03", 246, null, null],
+["Belknap County", "NH", "County", 65257, "D", "2026-08-13", 317, null, null],
+["Porterville", "CA", "City", 63517, "J", "2025-10-27", 210, null, null],
+["Scott County", "KY", "County", 61700, "J", "2025-10-15", 198, null, null],
+["Newton County", "MO", "County", 61519, "D", "2026-09-14", 349, null, null],
+["Pearl River County", "MS", "County", 59030, "S", "2026-06-26", 361, "The state auditor's site shows 2024 as the latest.", null],
+["Colbert County", "AL", "County", 58785, "S", "2025-12-08", 161, "No 2025 audit found on the state auditor's site.", null],
+["National City", "CA", "City", 58460, "J", "2025-12-10", 254, null, null],
+["Lancaster", "PA", "City", 58441, "D", "2026-02-06", 129, null, null],
+["Grady County", "OK", "County", 58353, "J", "2025-11-13", 227, null, null],
+["Pocatello", "ID", "City", 58231, "S", "2026-07-23", 388, null, null],
+["Texas City", "TX", "City", 57875, "S", "2026-05-14", 318, null, null],
+["Southaven", "MS", "City", 57493, "S", "2025-09-30", 92, "The state auditor's site shows 2024 as the latest.", null],
+["Coffee County", "AL", "County", 56358, "S", "2026-11-19", 507, "No 2025 audit found on the state auditor's site.", null],
+["Methuen", "MA", "City", 54272, "J", "2025-07-21", 112, "The city's archive lists 2023 as its latest audited statements.", "https://methuen.gov/Archive.aspx"],
+["Tuolumne County", "CA", "County", 53893, "J", "2026-09-04", 522, null, null],
+["Troy", "NY", "City", 51065, "D", "2026-01-06", 98, "The city's audit archive ends with 2024.", "https://www.troyny.gov/Archive.aspx?AMID=40"]
+];
+const FY={J:['June 30, 2025','2026-03-31'],S:['Sept. 30, 2025','2026-06-30'],D:['Dec. 31, 2025','2026-09-30']};
+const $=i=>document.getElementById(i),AS=Date.UTC(2026,11,24);
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036fʻ'.]/g,'').toLowerCase();
+const day=s=>new Date(s+'T00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'});
+const past=r=>Math.round((AS-Date.parse(FY[r[4]][1]))/864e5);
+const C=[['Government',r=>fold(r[0]),1],['State',r=>r[1],1],['Population',r=>r[3],-1],['Fiscal year end',r=>FY[r[4]][1],1],['Federal due date',r=>FY[r[4]][1],1],['Days past due, Dec. 24',past,-1],['2024 audit, days late',r=>r[6]??-1,-1]];
+let k=2,d=-1,q='';
+$('heads').innerHTML=C.map((c,i)=>`<th${[2,5,6].includes(i)?' class="n"':''} data-k="${i}"><button type="button">${c[0]}</button></th>`).join('');
+$('sort').innerHTML=[0,1,2,5,6].map(i=>`<option value="${i}">${C[i][0]}</option>`).join('');
+function draw(){
+  const f=C[k][1],L=R.filter(r=>fold(r[0]+' '+r[1]).includes(q)).sort((a,b)=>{const x=f(a),y=f(b);return (x<y?-1:x>y?1:0)*d||b[3]-a[3]});
+  $('rows').innerHTML=L.map(r=>`<tr><td><b>${r[0]}</b>${r[7]?`<small>${r[7]}${r[8]?` <a href="${r[8]}">Source</a>`:''}</small>`:''}</td><td>${r[1]}</td><td class="n">${r[3].toLocaleString('en-US')}</td><td>${FY[r[4]][0]}</td><td>${day(FY[r[4]][1])}</td><td class="n">${past(r)}</td><td class="n">${r[6]??'None found'}</td></tr>`).join('');
+  $('count').textContent=L.length===R.length?`${R.length} governments`:`${L.length} of ${R.length} governments`;
+  for(const t of $('heads').children)+t.dataset.k===k?t.setAttribute('aria-sort',d>0?'ascending':'descending'):t.removeAttribute('aria-sort');
+  $('sort').value=k===3||k===4?5:k;
+}
+$('heads').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const n=+t.parentNode.dataset.k;d=n===k?-d:C[n][2];k=n;draw()});
+$('sort').addEventListener('change',e=>{k=+e.target.value;d=C[k][2];draw()});
+$('q').addEventListener('input',e=>{q=fold(e.target.value.trim());draw()});
+draw();
+}
+</script>
+</body>
+</html>
