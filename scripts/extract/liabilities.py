@@ -2,7 +2,7 @@
 import re,json,os,sys,collections as C
 _C={}
 def T(f):
-    if f not in _C: _C.clear(); _C[f]=open(f,errors='ignore').read().split('\f')
+    if f not in _C: _C.clear(); _C[f]=open(f,encoding='utf-8',errors='ignore').read().split('\f')
     return _C[f]
 NUM=re.compile(r'\(?\{?\$?\s?(?<![\w.])\d{1,3}(?:,\s?\d{3})+(?![\d])\)?|(?<![\w,.%-])\(?\d{1,3}\)?(?![\w,.%])|(?<=\s)[-–—]+(?=\s|$)|(?<=\s)-0-(?=\s|$)')
 def toks(l):

@@ -330,7 +330,7 @@ def sre(pages,start,fb):
     return None
 def run(path):
     st=path.split('/')[-1][:2]
-    txt=open(path,errors='ignore').read(); pages=txt.split('\f')
+    txt=open(path,encoding='utf-8',errors='ignore').read(); pages=txt.split('\f')
     o={'n':len(pages),'chars':len(txt)}
     s=snp(pages); o['snp']=s
     if not s or 'tnp' not in s: return o

@@ -30,7 +30,7 @@ def cols(row):
     if len(v)>=3 and abs(v[0]+v[1]-v[2])<=2 and v[2]: return 2
     return None
 def run(f):
-    pg=open(f).read().split('\f'); o={}
+    pg=open(f,encoding='utf-8',errors='ignore').read().split('\f'); o={}
     # net position
     for i,p in enumerate(pg):
         h=head(p)
