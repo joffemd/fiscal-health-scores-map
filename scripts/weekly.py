@@ -28,7 +28,7 @@ K=('unp','exp','rev','ltl','gfx','asg','una')
 LABEL=dict(unp='unrestricted net position',exp='expenses',rev='revenues',ltl='long-term liabilities',gfx='General Fund expenditures',asg='General Fund assigned',una='General Fund unassigned')
 INP=dict(unp='Unrestricted net position',exp='Gov-wide expenses',rev='Gov-wide revenues',ltl='Total long-term liabilities',gfx='GF expenditures',asg='GF assigned',una='GF unassigned')
 MO=['','January','February','March','April','May','June','July','August','September','October','November','December']
-UP={u['pid']:u for u in U}
+UP={u['pid']:u for u in U}; USED=set()
 TODAY=datetime.date.today(); NICE=f'{MO[TODAY.month]} {TODAY.day}, {TODAY.year}'
 rj=lambda f: json.load(open(D(f),encoding='utf-8'))
 
@@ -186,6 +186,7 @@ def scored():
     E=rj('entities.json'); s=set()
     for e in E:
         for u in find(e['st'],e['name'],e['region'])[:1]: s.add(u['pid'])
+    global USED; USED={m for e in E for m in re.findall(r'\b[A-Z]{2} [^/;:]*?\.pdf',str(e['notes'])+' '+str(e['pages']))}
     return s,{(e['st'],e['name'].lower()) for e in E}
 def main():
     ap=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument('archive',nargs='?'); ap.add_argument('--save',action='store_true'); ap.add_argument('--hand'); ap.add_argument('--filed',action='append',default=[]); ap.add_argument('--only',help='read only files whose name contains this'); ap.add_argument('--again',action='store_true',help='read files again even if seen before'); ap.add_argument('--limit',type=int); ap.add_argument('--jobs',type=int,default=max(1,(os.cpu_count() or 2)-1)); a=ap.parse_args()
@@ -217,7 +218,7 @@ def main():
                 if (st,size) in old and not a.again: c['seen before']+=1; continue
                 if BAD.search(f[3:]): c['special-purpose']+=1; continue
                 s,n=clean(f); m=re.match(r'^(.*\b(?:township|town|city|village)\b),\s*(.+ county)$',n,re.I); h=find(s,m.group(1),m.group(2)) if m else find(s,n)
-                if h and all(u['pid'] in done for u in h): c['already on the map']+=1; continue
+                if f in USED or h and all(u['pid'] in done for u in h): c['already on the map']+=1; continue
                 L.append(((p,st,n,[u['pid'] for u in h if u['pid'] not in done][:12]),size))
         L=L[:a.limit]; print(dict(c),'files to read:',len(L),flush=True); size={os.path.basename(x[0][0])+x[0][1]:x[1] for x in L}; R=[]
         with Pool(a.jobs) as pool:
@@ -233,7 +234,7 @@ def main():
             if r['s'] in('scan','noread') or r['s'].startswith('err'): out('review',{'scan':'scanned pages with no text: read by hand or with text recognition','noread':'the file could not be opened'}.get(r['s'],'the reader failed on this file'),UP[r['p'][0]] if len(r['p'])==1 else None); continue
             u,w=ident(r)
             if not u: out('review','could not tell which government this is ('+w+')'); continue
-            if u['pid'] in done: out('skip','already on the map',u); continue
+            if u['pid'] in done or u['pid'] not in G: out('skip','already on the map',u); continue
             if is_audit(r,w) and w=='ok' and u['pid'] in lp: gone[u['pid']]='2025 report in the archive'
             fy=fye(r)
             if w!='ok': out('review','the name on the cover does not match the file name',u); continue
