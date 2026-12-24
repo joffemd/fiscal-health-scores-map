@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 8356 US cities, counties and townships (331 Big Cities, 5116 Small Cities, 1715 Counties and 1194 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 8361 US cities, counties and townships (333 Big Cities, 5118 Small Cities, 1716 Counties and 1194 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -38,7 +38,7 @@ Financial data come from each government's ACFR for a fiscal year ending in 2025
 
 ### Governments that do not use GAAP: a different scoring system
 
-Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 964 governments are scored on four indicators instead: 333 in Kansas, 85 in New Jersey and 546 in 19 other states (AR, ID, IL, IN, IA, KY, MS, MO, NE, ND, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
+Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 965 governments are scored on four indicators instead: 333 in Kansas, 86 in New Jersey and 546 in 19 other states (AR, ID, IL, IN, IA, KY, MS, MO, NE, ND, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
 
 | Indicator | Points | 0 points at | Full points at |
 |---|---|---|---|
@@ -149,3 +149,4 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **Also added.** McLennan County and Wylie, TX; Carmel, IN; Parker, CO; and Edina, MN, from full reports added to the archive. The earlier McLennan file held only the Single Audit report. Carmel's published water utility net position looks wrong; the published figure is used, and a correction would add about 3 to 4 points.
 - **Last three.** Palm Bay, FL; Gaithersburg, MD; and Minnetonka, MN, from reports added to the archive. The copy of the Palm Bay report has no auditor letter, so its figures may not be audited.
 - **Danbury, CT**, from a report added to the archive. Its bond anticipation notes ($155.3 million) are counted as debt.
+- **Also added.** Stamford, CT; Quincy, MA; Oak Park, IL; and Otter Tail County, MN, from reports added to the archive. Bayonne, NJ was added with the New Jersey method. Its audit gives no retiree health liability for most city retirees, so its score may run high.
