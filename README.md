@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 7236 US cities, counties and townships (300 Big Cities, 4623 Small Cities, 1578 Counties and 735 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 7293 US cities, counties and townships (305 Big Cities, 4675 Small Cities, 1578 Counties and 735 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -103,3 +103,11 @@ Populations for these governments are 2024 Census estimates from the Census Bure
 - The list can be sorted by name, state, category or score.
 - The figures for the 25 highest and 25 lowest scoring big cities were compared again with the statements in their FY2025 reports. The three General Fund figures, expenses, revenues and unrestricted net position matched for all 50. Long-term liabilities were adjusted for seven (Hayward, Houston, Laredo, Long Beach, Rancho Cucamonga, Thousand Oaks and Vancouver, WA) to take out items that are not long-term debt or employee benefits; only Laredo's score changed, from 26.9 to 27.4.
 - Known inconsistency: the California, National, Smaller Cities, Additional and LTL Extracted sheets include claims and some other long-term obligations in long-term liabilities. The FY2025 New Entities sheet leaves them out where the report lists them separately.
+
+### December 23, 2026: Puerto Rico
+
+- **Added.** 57 municipios with FY2025 financial statements, scored with the standard GAAP method and appended to `FY2025 New Entities`. All 57 reports in the archive's PR folder that belong to a municipio are included; three municipal housing project reports are not.
+- **Home prices.** Zillow has no Puerto Rico data, and the Federal Housing Finance Agency publishes only one index for the whole island. Every municipio uses that index (all-transactions, not seasonally adjusted: 228.64 in 2024 Q2, 257.96 in 2025 Q2). The 12.8% gain earns the full 10 points everywhere.
+- **Pensions.** Cataño, Cayey, Guayama, Salinas, Toa Alta and Vega Baja leave out the pension liability because the retirement system had not supplied it. It is estimated at 14.5 times FY2024 PayGo benefit payments, the median ratio among 49 municipios that report the liability (most fall between 12 and 17). The estimate is added to long-term liabilities and subtracted from unrestricted net position. Many other auditors could not verify the pension figures; those pages say so.
+- **Employment and population.** BLS LAUS by municipio, June 2024 to June 2025, and Census estimates for July 1, 2025.
+- **Map.** Puerto Rico is drawn in an inset, enlarged and not to scale.

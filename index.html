@@ -6,22 +6,22 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="FY2025 fiscal health scores for 7,236 US cities, counties and townships on an interactive map. A demonstration project by Marc Joffe.">
+<meta name="description" content="FY2025 fiscal health scores for 7,293 US cities, counties and townships on an interactive map. A demonstration project by Marc Joffe.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fiscalhealth.publicsectorcredit.org/">
 <meta property="og:title" content="Fiscal Health Scores for US Local Governments">
-<meta property="og:description" content="FY2025 fiscal health scores for 7,236 US cities, counties and townships on an interactive map. A demonstration project by Marc Joffe.">
-<meta property="og:image" content="https://fiscalhealth.publicsectorcredit.org/social-card.png?v=7236">
+<meta property="og:description" content="FY2025 fiscal health scores for 7,293 US cities, counties and townships on an interactive map. A demonstration project by Marc Joffe.">
+<meta property="og:image" content="https://fiscalhealth.publicsectorcredit.org/social-card.png?v=7293">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="US map with green, yellow and red dots showing fiscal health scores for 7,236 cities, counties and townships">
+<meta property="og:image:alt" content="US map with green, yellow and red dots showing fiscal health scores for 7,293 cities, counties and townships">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@marcjoffe">
 <meta name="twitter:title" content="Fiscal Health Scores for US Local Governments">
-<meta name="twitter:description" content="FY2025 fiscal health scores for 7,236 US cities, counties and townships on an interactive map. A demonstration project by Marc Joffe.">
-<meta name="twitter:image" content="https://fiscalhealth.publicsectorcredit.org/social-card.png?v=7236">
+<meta name="twitter:description" content="FY2025 fiscal health scores for 7,293 US cities, counties and townships on an interactive map. A demonstration project by Marc Joffe.">
+<meta name="twitter:image" content="https://fiscalhealth.publicsectorcredit.org/social-card.png?v=7293">
 <title>Fiscal Health Scores for US Local Governments</title>
-<meta name="claude:search" content="An interactive US map of FY2025 fiscal health scores for 7,236 cities, counties and townships, with each government shown as a green, yellow or red dot by score. Hover a dot for its name and score, filter by category (big city, small city, county, township) or score band, search by name, and click through to a detail page that breaks the score into its metrics and lists the underlying financial and economic data. Also a municipal fiscal stress map, scorecard and drill-down dashboard.">
+<meta name="claude:search" content="An interactive US map of FY2025 fiscal health scores for 7,293 cities, counties and townships, with each government shown as a green, yellow or red dot by score. Hover a dot for its name and score, filter by category (big city, small city, county, township) or score band, search by name, and click through to a detail page that breaks the score into its metrics and lists the underlying financial and economic data. Also a municipal fiscal stress map, scorecard and drill-down dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +59,7 @@ header p{color:#c9d3ee;max-width:70ch;margin:.6em 0 0}
 <header class="band">
   <div class="wrap">
     <h1 id="headline">Fiscal Health Scores for US Local Governments</h1>
-    <p id="dek">FY2025 fiscal health scores for 7,236 US cities, counties and townships, built from each government's audited financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.</p>
+    <p id="dek">FY2025 fiscal health scores for 7,293 US cities, counties and townships, built from each government's audited financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.</p>
     <div class="demo" role="note"><strong>Demonstration project.</strong> The inputs behind these scores have not been fully checked and should not be relied upon.</div>
     <div class="kpis" id="kpis"></div>
   </div>
@@ -81,6 +81,7 @@ header p{color:#c9d3ee;max-width:70ch;margin:.6em 0 0}
 #map .st{fill:var(--land);stroke:var(--panel);stroke-width:1}
 #map circle{stroke:var(--border);cursor:pointer}
 #map .st{cursor:zoom-in}
+#map .prl{fill:var(--ink);opacity:.7;text-anchor:middle;pointer-events:none}
 .zoomwrap{position:sticky;top:12px;height:0;z-index:5}
 .zoomctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
 .zoomctl button{width:40px;height:40px;border-radius:8px;border:1px solid var(--border);background:var(--panel);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}
@@ -213,7 +214,7 @@ footer p{max-width:90ch;margin:.3em 0}
   <div class="wrap">
     <p><strong>Demonstration project:</strong> inputs have not been fully checked and should not be relied upon. Questions or corrections: <a href="mailto:marc@publicsectorcredit.org" style="color:inherit">marc@publicsectorcredit.org</a>.</p>
     <p>Method: five metrics scored linearly between a zero-point and a full-point value and capped (Warning Signs method): unrestricted net position / expenses (20), long-term liabilities / revenues (30), General Fund assigned + unassigned balance / GF expenditures (30), one-year home value change (10) and one-year county employment change (10). The 556 governments that do not report under GAAP are scored on <a href="#method" style="color:inherit">four different indicators</a>.</p>
-    <p>Sources: city, county and township ACFRs for fiscal years ending in 2025 (California entities from the supplied extraction file; others hand- or script-extracted from acfrs.reason.org, plus a supplied fiscal-health-inputs.csv for the CSV additions), Zillow Home Value Index, and BLS Local Area Unemployment Statistics. Kansas and New Jersey: 2025 regulatory-basis reports, and New Jersey Division of Taxation equalized valuations for 2022 and 2025. Other non-GAAP states: 2025 cash-basis or regulatory reports and, where noted, state retirement system reports. Big cities are those with a 2024 Census population of 100,000 or more. The smaller-cities sample was extracted more lightly than the large-city sample, and CSV figures are used as supplied, except that for 233 CSV entities lacking long-term liabilities those were extracted by script from the ACFR's Statement of Net Position and not individually reviewed.</p>
+    <p>Sources: city, county and township ACFRs for fiscal years ending in 2025 (California entities from the supplied extraction file; others hand- or script-extracted from acfrs.reason.org, plus a supplied fiscal-health-inputs.csv for the CSV additions), Zillow Home Value Index, and BLS Local Area Unemployment Statistics. Kansas and New Jersey: 2025 regulatory-basis reports, and New Jersey Division of Taxation equalized valuations for 2022 and 2025. Other non-GAAP states: 2025 cash-basis or regulatory reports and, where noted, state retirement system reports. Puerto Rico: municipio financial statements for the year ended June 30, 2025, and the FHFA house price index for the whole island, because Zillow does not cover it. Six municipios (Cataño, Cayey, Guayama, Salinas, Toa Alta and Vega Baja) do not report a pension liability; we estimate it from their retiree benefit payments, and their pages say so. Big cities are those with a 2024 Census population of 100,000 or more. The smaller-cities sample was extracted more lightly than the large-city sample, and CSV figures are used as supplied, except that for 233 CSV entities lacking long-term liabilities those were extracted by script from the ACFR's Statement of Net Position and not individually reviewed.</p>
   </div>
 </footer>
 
@@ -245,7 +246,7 @@ const ABOUT=[
   'Why it matters: these reserves cover the gap when revenue drops or a large bill arrives.',
   'Reading it: 17% is about two months of spending. Below 2% earns no points. We count only assigned and unassigned balances. A few governments, including New York City, hold their rainy day money in a committed balance, which this indicator does not count.']},
  {s:'home values',t:[
-  'What it measures: the change in the typical home value over the year that ended in the last month of the fiscal year, from the Zillow Home Value Index. If Zillow has no figure for a place, we use its county.',
+  'What it measures: the change in the typical home value over the year that ended in the last month of the fiscal year, from the Zillow Home Value Index. If Zillow has no figure for a place, we use its county. Zillow does not cover Puerto Rico, so all municipios use one island-wide index from the Federal Housing Finance Agency.',
   'Why it matters: property taxes are a main source of local revenue, and home values show where the tax base is heading.',
   'Reading it: a gain of 3% or more earns full points. A sharp drop can mean weaker tax revenue in later years. This indicator describes the local economy, not how the government is managed.']},
  {s:'county employment',t:[
@@ -313,6 +314,8 @@ const TERMS={
  'General Fund expenditures':'One year of spending from the main account for everyday services.',
  'GF assigned balance':'General Fund savings that officials intend to use for a specific purpose. They can usually change that plan.',
  'GF unassigned balance':'General Fund savings with no planned use. This is the most flexible money a government has.',
+ 'House price index, start':'The Federal Housing Finance Agency house price index for all of Puerto Rico, second quarter of 2024.',
+ 'House price index, end':'The Federal Housing Finance Agency house price index for all of Puerto Rico, second quarter of 2025.',
  'Zillow home value, start':'The typical home value 12 months before the fiscal year ended.',
  'Zillow home value, end':'The typical home value in the last month of the fiscal year.',
  'Employment region':'The county whose employment figures are used.'};
@@ -332,7 +335,8 @@ const $=id=>document.getElementById(id);
 $('samples').innerHTML=SAMPLES.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s==='All'}">${s}</button>`).join('');
 $('bands').innerHTML=BANDS.map(b=>`<button type="button" class="chip" data-b="${b.k}" aria-pressed="true"><i style="background:${COL[b.k]}"></i>${b.label}</button>`).join('');
 
-const visible=()=>E.filter(e=>(sample==='All'||e.cat===sample)&&on[band(e.score)]&&(alt||!e.alt)&&(!q||(e.name+' '+e.st).toLowerCase().includes(q)));
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const visible=()=>E.filter(e=>(sample==='All'||e.cat===sample)&&on[band(e.score)]&&(alt||!e.alt)&&(!q||fold(e.name+' '+e.st+(e.st==='PR'?' puerto rico':'')).includes(q)));
 
 function kpis(){
   const L=E.filter(e=>(sample==='All'||e.cat===sample)&&(alt||!e.alt));
@@ -348,7 +352,7 @@ const zoom=d3.zoom().scaleExtent([1,40])
   .on('zoom',ev=>{zg.attr('transform',ev.transform);K=ev.transform.k;restyle();tip.style.opacity=0});
 svg.call(zoom);
 let hintT;function flashHint(){const h=$('zhint');h.style.opacity=1;clearTimeout(hintT);hintT=setTimeout(()=>h.style.opacity=0,1200)}
-function restyle(){gc.selectAll('circle').attr('r',R/Math.pow(K,0.8)).attr('stroke-width',d=>d.alt?R*0.62/Math.pow(K,0.8):1.2/K);gs.selectAll('path').attr('stroke-width',1/K)}
+function restyle(){gc.selectAll('circle').attr('r',R/Math.pow(K,0.8)).attr('stroke-width',d=>d.alt?R*0.62/Math.pow(K,0.8):1.2/K);gs.selectAll('path').attr('stroke-width',1/K);gs.selectAll('text').attr('font-size',11/Math.pow(K,0.85))}
 function zoomTo(pts,maxK){
   if(!pts.length)return;
   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
@@ -365,9 +369,13 @@ function draw(){
   if(W!==W0){W0=W;H0=H;svg.call(zoom.transform,d3.zoomIdentity)}
   svg.attr('viewBox',`0 0 ${W} ${H}`).attr('height',H);
   zoom.translateExtent([[0,0],[W,H]]).extent([[0,0],[W,H]]);
-  proj=d3.geoAlbersUsa().fitExtent([[6,6],[W-6,H-6]],states);const path=d3.geoPath(proj);
+  const us=d3.geoAlbersUsa().fitExtent([[6,6],[W-6,H-6]],states),box=[[W*0.875,H*0.90],[W-8,H-8]];
+  const pr=d3.geoMercator().fitExtent(box,{type:'MultiPoint',coordinates:[[-67.28,17.92],[-65.22,18.53]]}),usPath=d3.geoPath(us),prPath=d3.geoPath(pr);
+  proj=p=>p[1]<19&&p[0]>-68&&p[0]<-65?pr(p):us(p);
+  const path=f=>f.id==='72'?prPath(f):usPath(f);path.bounds=f=>(f.id==='72'?prPath:usPath).bounds(f);
   gs.selectAll('path.st').data(states.features).join('path').attr('class','st').attr('d',path)
     .on('click',(ev,f)=>{const b=path.bounds(f);zoomTo([b[0],b[1]],20)});
+  gs.selectAll('text').data(['Puerto Rico']).join('text').attr('class','prl').attr('x',(box[0][0]+box[1][0])/2).attr('y',box[0][1]-5).style('display',W<600?'none':null).text(d=>d);
   const r=R=Math.max(3.2,Math.min(6,W/170));
   const V=visible().sort((a,b)=>b.score-a.score);
   gc.selectAll('circle').data(V,d=>d.id).join('circle')
@@ -444,7 +452,7 @@ function detail(e){
         <h3>Local economy</h3>${dl([
           ['Period',e.months],
           ...(e.alt==='NJ'?[['Taxable property value, 2022',money(I.ev0)],['Taxable property value, 2025',money(I.ev1)]]:
-          [['Zillow home value, start',money(I['ZHVI start']??I.hv0)],['Zillow home value, end',money(I['ZHVI end']??I.hv1)]]),
+          e.hpi?[['House price index, start',I['ZHVI start'].toFixed(2)],['House price index, end',I['ZHVI end'].toFixed(2)]]:[['Zillow home value, start',money(I['ZHVI start']??I.hv0)],['Zillow home value, end',money(I['ZHVI end']??I.hv1)]]),
           ['Employment region',e.region||'—'],
           ['Employment, start',num(I['Employment start']??I.e0)],
           ['Employment, end',num(I['Employment end']??I.e1)]])}
@@ -469,7 +477,7 @@ $('mrows').innerHTML=[['Liabilities compared with revenue',PA.KS[0]],['Fund bala
 $('sort').addEventListener('change',ev=>{so=+ev.target.value;list()});
 $('heads').addEventListener('click',ev=>{const t=ev.target.closest('th');if(!t)return;const k=t.dataset.k;so=SORTS.findIndex(s=>s[0]===k&&s[1]===(SORTS[so][0]===k?-SORTS[so][1]:1));list()});
 $('dbody').addEventListener('click',ev=>{const t=ev.target.closest('.i');if(!t)return;const o=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o);$(t.getAttribute('aria-controls')).hidden=!o});
-$('q').addEventListener('input',ev=>{q=ev.target.value.trim().toLowerCase();draw();list();svg.selectAll('circle').classed('hot',!!q);zoomToMatches()});
+$('q').addEventListener('input',ev=>{q=fold(ev.target.value.trim());draw();list();svg.selectAll('circle').classed('hot',!!q);zoomToMatches()});
 $('more').addEventListener('click',()=>{showAll=!showAll;list()});
 $('rows').addEventListener('click',ev=>{const t=ev.target.closest('tr');if(t)location.hash='e-'+t.dataset.id});
 $('rows').addEventListener('keydown',ev=>{const t=ev.target.closest('tr');if(t&&ev.key==='Enter')location.hash='e-'+t.dataset.id});
@@ -478,7 +486,7 @@ window.addEventListener('hashchange',route);
 const ro=new ResizeObserver(()=>{if($('detail').style.display!=='block')draw()});ro.observe($('map'));
 
 Promise.all([fetch('states.json').then(r=>r.json()),fetch('entities.json').then(r=>r.json())]).then(([topo,ents])=>{
-  states=topojson.feature(topo,topo.objects.states);E=ents;$('dek').textContent=`FY2025 fiscal health scores for ${E.length.toLocaleString('en-US')} US cities, counties and townships, built from each government's audited financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.`;$('loading').remove();refresh();route();
+  states=topojson.feature(topo,topo.objects.states);{const f=states.features.find(f=>f.id==='72');if(f)f.geometry.coordinates=f.geometry.coordinates.filter(p=>p[0].every(c=>c[0]>-67.5))}E=ents;$('dek').textContent=`FY2025 fiscal health scores for ${E.length.toLocaleString('en-US')} US cities, counties and townships, built from each government's audited financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.`;$('loading').remove();refresh();route();
 }).catch(err=>{$('loading').textContent='The map data could not be loaded. Please reload the page.'});
 }
 </script>
