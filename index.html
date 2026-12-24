@@ -143,7 +143,7 @@ th[aria-sort=descending] button::after{content:" ↓"}
     <section id="results">
       <div class="rhead"><h2 id="rtitle">Ranked list</h2><label>Sort by <select id="sort"></select></label></div>
       <div class="scroll">
-        <table class="stack"><thead><tr id="heads"><th data-k="name"><button type="button">Entity</button></th><th data-k="st"><button type="button">State</button></th><th data-k="cat"><button type="button">Category</button></th><th class="n" data-k="score"><button type="button">Score</button></th></tr></thead><tbody id="rows"></tbody></table>
+        <table class="stack"><thead><tr id="heads"><th data-k="name"><button type="button">Entity</button></th><th data-k="st"><button type="button">State</button></th><th data-k="cat"><button type="button">Category</button></th><th class="n" data-k="pop"><button type="button">Population</button></th><th class="n" data-k="score"><button type="button">Score</button></th></tr></thead><tbody id="rows"></tbody></table>
       </div>
       <button class="chip" id="more" type="button">Show all</button>
     </section>
@@ -328,7 +328,7 @@ const band=s=>s>=70?'g':s>=50?'y':'r';
 const money=v=>{if(v==null)return '—';const a=Math.abs(v),sg=v<0?'−':'';return sg+'$'+(a>=1e9?(a/1e9).toFixed(2)+'B':a>=1e6?(a/1e6).toFixed(1)+'M':a>=1e3?(a/1e3).toFixed(0)+'K':a.toFixed(0))};
 const num=v=>v==null?'—':Math.round(v).toLocaleString('en-US');
 const fmtR=(v,f)=>v==null?'—':f==='x'?v.toFixed(2)+'×':(v*100).toFixed(1)+'%';
-const SORTS=[['score',1,'Lowest score','most stressed first'],['score',-1,'Highest score','healthiest first'],['name',1,'Name (A to Z)','sorted by name'],['name',-1,'Name (Z to A)','sorted by name, Z to A'],['st',1,'State (A to Z)','sorted by state'],['st',-1,'State (Z to A)','sorted by state, Z to A'],['cat',1,'Category (A to Z)','sorted by category'],['cat',-1,'Category (Z to A)','sorted by category, Z to A']];
+const SORTS=[['score',1,'Lowest score','most stressed first'],['score',-1,'Highest score','healthiest first'],['name',1,'Name (A to Z)','sorted by name'],['name',-1,'Name (Z to A)','sorted by name, Z to A'],['st',1,'State (A to Z)','sorted by state'],['st',-1,'State (Z to A)','sorted by state, Z to A'],['cat',1,'Category (A to Z)','sorted by category'],['cat',-1,'Category (Z to A)','sorted by category, Z to A'],['pop',-1,'Largest population','largest population first'],['pop',1,'Smallest population','smallest population first']];
 let so=0,E=[],sample='All',alt=true,on={g:true,y:true,r:true},q='',showAll=false,states=null;
 const $=id=>document.getElementById(id);
 
@@ -402,11 +402,11 @@ function showTip(el,d){
   tip.style.left=x+'px';tip.style.top=(c.top-host.top)+'px';tip.style.opacity=1;
 }
 function list(){
-  const [k,d,,how]=SORTS[so],V=visible().sort((a,b)=>(k==='score'?a.score-b.score:COLL.compare(a[k],b[k]))*d||(k==='st'||k==='score'?0:a.score-b.score)||COLL.compare(a.name,b.name)||COLL.compare(a.st,b.st));
+  const [k,d,,how]=SORTS[so],V=visible().sort((a,b)=>(k==='pop'&&!(a.pop&&b.pop)?(!a.pop-!b.pop)*d:k==='score'||k==='pop'?a[k]-b[k]:COLL.compare(a[k],b[k]))*d||(k==='st'||k==='score'?0:a.score-b.score)||COLL.compare(a.name,b.name)||COLL.compare(a.st,b.st));
   $('sort').value=so;for(const t of $('heads').children)t.dataset.k===k?t.setAttribute('aria-sort',d>0?'ascending':'descending'):t.removeAttribute('aria-sort');
   const shown=showAll?V:V.slice(0,25);
   $('rtitle').textContent=V.length?`${V.length.toLocaleString('en-US')} ${V.length===1?'government':'governments'}, ${how}`:'No governments match';
-  $('rows').innerHTML=shown.map(e=>`<tr data-id="${e.id}" tabindex="0"><td>${esc(e.name)}${e.alt?'<span class="tag">different scoring</span>':''}</td><td>${esc(e.st)}</td><td>${esc(e.cat)}</td><td class="n"><span class="pill ${band(e.score)}" style="background:${COL[band(e.score)]}">${e.score.toFixed(1)}</span></td></tr>`).join('');
+  $('rows').innerHTML=shown.map(e=>`<tr data-id="${e.id}" tabindex="0"><td>${esc(e.name)}${e.alt?'<span class="tag">different scoring</span>':''}</td><td>${esc(e.st)}</td><td>${esc(e.cat)}</td><td class="n">${e.pop?e.pop.toLocaleString('en-US'):'—'}</td><td class="n"><span class="pill ${band(e.score)}" style="background:${COL[band(e.score)]}">${e.score.toFixed(1)}</span></td></tr>`).join('');
   $('more').style.display=V.length>25?'':'none';$('more').textContent=showAll?'Show fewer':`Show all ${V.length}`;
 }
 const COLL=new Intl.Collator('en',{numeric:true});
@@ -475,7 +475,7 @@ $('bands').addEventListener('click',ev=>{const t=ev.target.closest('button');if(
 $('altchip').addEventListener('click',ev=>{alt=!alt;ev.currentTarget.setAttribute('aria-pressed',alt);refresh()});
 $('mrows').innerHTML=[['Liabilities compared with revenue',PA.KS[0]],['Fund balance compared with spending',PA.KS[1]],['Home value change, one year (all states but New Jersey)',PA.KS[2]],['Taxable property value change, 2022 to 2025 (New Jersey only)',PA.NJ[2]],['County employment change, one year',PA.KS[3]]].map(([n,p])=>`<tr style="cursor:default"><td>${n}</td><td class="n">${p.w}</td><td class="n">${fmtR(p.min,p.fmt)}</td><td class="n">${fmtR(p.max,p.fmt)}</td></tr>`).join('');
 $('sort').addEventListener('change',ev=>{so=+ev.target.value;list()});
-$('heads').addEventListener('click',ev=>{const t=ev.target.closest('th');if(!t)return;const k=t.dataset.k;so=SORTS.findIndex(s=>s[0]===k&&s[1]===(SORTS[so][0]===k?-SORTS[so][1]:1));list()});
+$('heads').addEventListener('click',ev=>{const t=ev.target.closest('th');if(!t)return;const k=t.dataset.k;so=SORTS.findIndex(s=>s[0]===k&&s[1]===(SORTS[so][0]===k?-SORTS[so][1]:k==='pop'?-1:1));list()});
 $('dbody').addEventListener('click',ev=>{const t=ev.target.closest('.i');if(!t)return;const o=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o);$(t.getAttribute('aria-controls')).hidden=!o});
 $('q').addEventListener('input',ev=>{q=fold(ev.target.value.trim());draw();list();svg.selectAll('circle').classed('hot',!!q);zoomToMatches()});
 $('more').addEventListener('click',()=>{showAll=!showAll;list()});
