@@ -53,6 +53,7 @@ def judge(r):
         z=x if x is not None else y
         if z is None: bad.append(f'{LABEL[k]} did not tie to a statement total')
         else: v[k]=z
+    if isinstance(r.get('L'),dict) and any(k in 'LB' and re.match(r'total (current|liabil)',l,re.I) for k,l,_ in r['L'].get('cls') or []): bad.append('current liabilities could not be split from long-term liabilities')
     if r['s'].startswith('mode'): bad.append('the statement layout is unusual')
     if not bad:
         if min(v['exp'],v['gfx'],v['rev'])<=0: bad.append('a total that must be above zero is not')
