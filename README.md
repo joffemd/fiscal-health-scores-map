@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 7773 US cities, counties and townships (310 Big Cities, 5060 Small Cities, 1668 Counties and 735 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 8000 US cities, counties and townships (310 Big Cities, 5060 Small Cities, 1668 Counties and 962 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -111,3 +111,9 @@ Populations for these governments are 2024 Census estimates from the Census Bure
 - **Pensions.** Cataño, Cayey, Guayama, Salinas, Toa Alta and Vega Baja leave out the pension liability because the retirement system had not supplied it. It is estimated at 14.5 times FY2024 PayGo benefit payments, the median ratio among 49 municipios that report the liability (most fall between 12 and 17). The estimate is added to long-term liabilities and subtracted from unrestricted net position. Many other auditors could not verify the pension figures; those pages say so.
 - **Employment and population.** BLS LAUS by municipio, June 2024 to June 2025, and Census estimates for July 1, 2025.
 - **Map.** Puerto Rico is drawn in an inset, enlarged and not to scale.
+
+### December 24, 2026: townships (Batch 7)
+
+- **Added.** 227 townships with FY2025 GAAP financial statements: 169 in Michigan, 53 in Illinois and 5 in Pennsylvania. They are appended to `FY2025 New Entities` and scored with the standard method. As for the townships already on the map, each uses its county's Zillow home value and county employment, with the one-year changes aligned to the report's fiscal-year-end month. The map now shows 8,000 governments, including 962 townships.
+- **Names.** Where the Census list has more than one township with the same name in a state, the county is shown in parentheses. MI Homer Township (Midland County) also carries its county because the map already has a Homer Township in Calhoun County. The file named MI Millen Township is the report of Mitchell Township, Alcona County. IL Champaign Township 2025.pdf and IL Champaign City Township 2025.pdf are the same report of the Town of the City of Champaign, scored as Champaign City Township.
+- **Not added yet.** Township reports on a cash, modified cash or regulatory basis (330 files) and scanned or image-only reports (436 files) are listed on the workbook's `Skipped` sheet and are kept for later review.
