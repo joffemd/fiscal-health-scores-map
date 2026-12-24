@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 8253 US cities, counties and townships (311 Big Cities, 5097 Small Cities, 1668 Counties and 1177 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 8320 US cities, counties and townships (328 Big Cities, 5105 Small Cities, 1710 Counties and 1177 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -128,3 +128,9 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **Pension.** The net pension liability is taken from the report, and an overfunded plan counts as zero. A report that shows no pension plan counts as zero. A report that shows the government takes part in a pension plan but gives no net pension liability is skipped.
 - **Names.** Hanover Township (Jo Daviess County) and Seward Township (Kendall County) carry their county because the map already has a township of that name in another county. Marion Township (Lee and Ogle counties) and Montgomery Township (Crawford and Woodford counties) are two townships each and carry their county.
 - **Not added.** 226 files are listed in `batch8_skipped.csv` and on the workbook's `Skipped` sheet, mostly because the report shows pension participation but no net pension liability.
+
+### Reports in the archive that had not been scored (Dec. 24, 2026)
+
+- **Added.** 67 larger cities and counties (population of 50,000 or more) whose FY2025 reports were in the archive but could not be read automatically. They are appended to `FY2025 New Entities` and scored with the standard method. The map now shows 8,320 governments.
+- **Checks.** The figures were read from the four main statements, by text recognition where the pages are images. Each one was then matched to the report text a second time, and the long-term lines on each Statement of Net Position were compared with the lines counted. That comparison added two missed lines, for Loveland, CO and Victoria, TX.
+- **Not added.** 29 reports are not on a GAAP basis. Ten files are not a full annual report of the government they are named for: Santa Maria, CA; Yorba Linda, CA; Napa, CA; Carver County, MN; Lackawanna County, PA; Valencia County, NM; Pulaski and Sebastian Counties, AR; McLennan County, TX; and Schenectady, NY. San Buenaventura, CA was already on the map as Ventura.
