@@ -38,7 +38,7 @@ Financial data come from each government's ACFR for a fiscal year ending in 2025
 
 ### Governments that do not use GAAP: a different scoring system
 
-Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 964 governments are scored on four indicators instead: 333 in Kansas, 85 in New Jersey and 529 in 19 other states (AR, ID, IL, IN, IA, KY, MS, MO, NE, ND, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
+Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 964 governments are scored on four indicators instead: 333 in Kansas, 85 in New Jersey and 546 in 19 other states (AR, ID, IL, IN, IA, KY, MS, MO, NE, ND, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
 
 | Indicator | Points | 0 points at | Full points at |
 |---|---|---|---|
