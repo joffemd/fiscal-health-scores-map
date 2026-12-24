@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 8001 US cities, counties and townships (311 Big Cities, 5060 Small Cities, 1668 Counties and 962 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 8253 US cities, counties and townships (311 Big Cities, 5097 Small Cities, 1668 Counties and 1177 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -38,7 +38,7 @@ Financial data come from each government's ACFR for a fiscal year ending in 2025
 
 ### Governments that do not use GAAP: a different scoring system
 
-Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 695 governments are scored on four indicators instead: 333 in Kansas, 85 in New Jersey and 277 in 19 other states (AR, ID, IL, IN, IA, KY, MS, MO, NE, ND, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
+Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 947 governments are scored on four indicators instead: 333 in Kansas, 85 in New Jersey and 529 in 19 other states (AR, ID, IL, IN, IA, KY, MS, MO, NE, ND, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
 
 | Indicator | Points | 0 points at | Full points at |
 |---|---|---|---|
@@ -121,3 +121,10 @@ Populations for these governments are 2024 Census estimates from the Census Bure
 ### Stockton, CA (Dec. 24, 2026)
 
 Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was found on the city's website and scored with the standard method. Its $93.8 million of claims payable is left out of long-term liabilities, as for other governments.
+
+### December 24, 2026: non-GAAP and cash-basis reports (Batch 8)
+
+- **Added.** 252 governments whose FY2025 reports are on a cash or modified cash basis, scored with the cash-basis method already used for the other states on `Other States Alt Method`: 215 Illinois townships, 24 Illinois cities and villages, 6 Vermont towns, 5 Wyoming towns, Scooba, Mississippi and Emerson, Nebraska. They are appended after the first 8,001 records with `alt` = `CB`. Townships use their county's Zillow home value and county employment, with the one-year changes aligned to each report's fiscal-year-end month; cities and towns use their own Zillow series where one exists, otherwise the county series, flagged in the notes. The map now shows 8,253 governments, including 1,177 townships.
+- **Pension.** The net pension liability is taken from the report, and an overfunded plan counts as zero. A report that shows no pension plan counts as zero. A report that shows the government takes part in a pension plan but gives no net pension liability is skipped.
+- **Names.** Hanover Township (Jo Daviess County) and Seward Township (Kendall County) carry their county because the map already has a township of that name in another county. Marion Township (Lee and Ogle counties) and Montgomery Township (Crawford and Woodford counties) are two townships each and carry their county.
+- **Not added.** 226 files are listed in `batch8_skipped.csv` and on the workbook's `Skipped` sheet, mostly because the report shows pension participation but no net pension liability.
