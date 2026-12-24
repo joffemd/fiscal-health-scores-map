@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 8320 US cities, counties and townships (328 Big Cities, 5105 Small Cities, 1710 Counties and 1177 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 8337 US cities, counties and townships (328 Big Cities, 5105 Small Cities, 1710 Counties and 1194 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -38,7 +38,7 @@ Financial data come from each government's ACFR for a fiscal year ending in 2025
 
 ### Governments that do not use GAAP: a different scoring system
 
-Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 947 governments are scored on four indicators instead: 333 in Kansas, 85 in New Jersey and 529 in 19 other states (AR, ID, IL, IN, IA, KY, MS, MO, NE, ND, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
+Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 964 governments are scored on four indicators instead: 333 in Kansas, 85 in New Jersey and 529 in 19 other states (AR, ID, IL, IN, IA, KY, MS, MO, NE, ND, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
 
 | Indicator | Points | 0 points at | Full points at |
 |---|---|---|---|
@@ -134,3 +134,10 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **Added.** 67 larger cities and counties (population of 50,000 or more) whose FY2025 reports were in the archive but could not be read automatically. They are appended to `FY2025 New Entities` and scored with the standard method. The map now shows 8,320 governments.
 - **Checks.** The figures were read from the four main statements, by text recognition where the pages are images. Each one was then matched to the report text a second time, and the long-term lines on each Statement of Net Position were compared with the lines counted. That comparison added two missed lines, for Loveland, CO and Victoria, TX.
 - **Not added.** 29 reports are not on a GAAP basis. Ten files are not a full annual report of the government they are named for: Santa Maria, CA; Yorba Linda, CA; Napa, CA; Carver County, MN; Lackawanna County, PA; Valencia County, NM; Pulaski and Sebastian Counties, AR; McLennan County, TX; and Schenectady, NY. San Buenaventura, CA was already on the map as Ventura.
+
+### December 24, 2026: scanned reports, first subset (Batch 9)
+
+- **Added.** 17 Illinois townships whose FY2025 cash-basis reports are scans with no text layer. The pages were read with OCR (tesseract, with sideways pages turned upright first), and the figures were taken from the OCR text with the same rules as the Batch 8 cash-basis rows. The 17 are scored with the cash-basis method on `Other States Alt Method`, with `alt` = `CB`. As for other townships, each uses its county's Zillow home value (flagged "County ZHVI fallback") and county employment, with the one-year changes aligned to the March 31 fiscal-year end. The map now shows 8,337 governments, including 1,194 townships.
+- **Subset.** This is a small first pass at the scanned reports. 42 of the shortest scanned Illinois township reports were chosen, and 17 were scored. One file was skipped because the OCR was unreadable, and two because the report shows IMRF participation but no net pension liability. The other 22 were read by OCR but not reviewed in this pass and are left for later.
+- **Names.** New Salem Township (Pike County) carries its county because the map already has New Salem Township (McDonough County). IL Crooked Creek Township 2025 (2).pdf is the Cumberland County township; the plain-named file is the Jasper County township of the same name.
+- **Not checked by a person.** As with the other new rows, the notes say no figure was checked by a person. Five of the 17 were compared with the scanned pages afterwards; see `batch9_spotcheck_notes.md` in the batch output.
