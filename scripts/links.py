@@ -5,11 +5,12 @@
 ARCHIVE is the folder that holds "General Purpose". Writes report_links.json, which the map page uses for its
 "View the financial report" button. A file is linked only if at least two of the government's published figures
 appear in it, so a renamed or misfiled report is not linked. Links already checked are kept while the file still
-exists; --again checks everything. Run it after weekly.py and after any renaming. Needs pdftotext."""
+exists; --again checks everything. Run it after weekly.py and after any renaming. Needs pdftotext; uses tesseract and pdftoppm for
+scanned pages if they are installed."""
 import sys,os
 if not sys.flags.utf8_mode:
     import subprocess; sys.exit(subprocess.call([sys.executable,'-X','utf8',*sys.argv]))
-import argparse,json,re,subprocess,time,collections as C
+import argparse,json,re,shutil,subprocess,tempfile,time,collections as C
 from multiprocessing import Pool
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import weekly as w
@@ -24,6 +25,16 @@ def hits(t,vals):
         if v>=10**6 and v%1000==0: f.add(f'{v//1000:,}')
         n+=bool(f&s)
     return n
+TESS=shutil.which('tesseract'); PPM=shutil.which('pdftoppm')
+def ocr(p,a,b):
+    """text of pages a to b read from page images, for reports whose text layer is missing or garbled"""
+    o=[]
+    with tempfile.TemporaryDirectory() as d:
+        try:
+            subprocess.run([PPM,'-gray','-r','170','-f',str(a),'-l',str(b),p,os.path.join(d,'p')],capture_output=True,timeout=300)
+            for f in sorted(os.listdir(d)): o.append(subprocess.run([TESS,os.path.join(d,f),'-','--psm','6'],capture_output=True,timeout=120,env={**os.environ,'OMP_THREAD_LIMIT':'1'}).stdout.decode('utf-8','ignore'))
+        except Exception: pass
+    return re.sub(r'(?<=\d)[,.] ?(?=\d{3}\b)',',','\n'.join(o))
 def check(job):
     """returns (id, file, how) for the first candidate that holds the government's figures"""
     i,root,vals,pages,named,cands=job; scan=None; need=min(2,len(vals))
@@ -33,7 +44,14 @@ def check(job):
         t=text(p)
         if need and hits(t,vals)>=need: return i,f,'figures'
         if len(re.sub(r'\s','',t))<3000 and f==named: scan=f
+    if TESS and PPM and need:
+        for f in cands[:4]:
+            p=os.path.join(root,f); n=text(p).count('\f')
+            a,b=(pages if pages and pages[1]-pages[0]<=24 and pages[1]<=n+1 else (1,min(n,60)))
+            if hits(ocr(p,a,b),vals)>=need: return i,f,'figures (OCR)'
     return (i,scan,'scan') if scan else (i,None,'no match' if cands else 'no file')
+NOT=re.compile(r'school|college|hospital|medical|library|housing|water|sewer|fire|metro dist|university|district',re.I)
+def sq(x): return re.sub(r'\W','',x.lower())
 def unit(f):
     """Census units a file name could mean, read the same way as weekly.py"""
     st=f[:2]; f1=re.sub(r'\s*\(Report \d+\)|(?<=2025) \(\d\) 2025(?=\.pdf)','',f); s,n=w.clean(f1); q=re.match(r'^(.+?) \(([^)]*?(?:County|Parish|Region))\)',f1[3:]); m=re.match(r'^(.*\b(?:township|town|city|village)\b),\s*(.+ county)$',n,re.I)
@@ -56,7 +74,8 @@ def main():
         m=re.search(r'\b'+e['st']+r' [^/;:]*?\.pdf',str(e['notes'])+' '+str(e['pages'])); named=m[0] if m else None
         z=w.find(e['st'],e['name'],e['region'])[:1]; base=re.sub(r' \(.*','',e['name'])
         c=[named,f"{e['st']} {e['name']} 2025.pdf",f"{e['st']} {base} 2025.pdf",f"{e['st']} {base} ({e['region']}) 2025.pdf",f"{e['st']} {base} County 2025.pdf",f"{e['st']} City of {base} 2025.pdf"]+(BY[z[0]['pid']] if z else [])
-        c=[f for f in dict.fromkeys(c) if f in have][:8]
+        k=sq(re.sub(r' (County|Township|Parish|Borough|Town|Village)$','',base)); near=sorted((f for f in have if len(k)>3 and k in sq(f[3:]) and not NOT.search(f)),key=len)
+        c=[f for f in dict.fromkeys(c+near) if f in have][:8]
         if r and r[1]==len(c) and not r[0]: continue
         v=sorted({abs(round(x)) for k,x in e['inp'].items() if k not in SKIP and isinstance(x,(int,float)) and abs(x)>=1000})
         g=[int(x) for x in re.findall(r'\d+',re.sub(r'LTL.*','',str(e['pages'] or '')))] ; g=(min(g),max(g)) if g and min(g)>0 else None
