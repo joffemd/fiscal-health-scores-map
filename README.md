@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 8361 US cities, counties and townships (333 Big Cities, 5118 Small Cities, 1716 Counties and 1194 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 8360 US cities, counties and townships (333 Big Cities, 5118 Small Cities, 1715 Counties and 1194 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -163,4 +163,6 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 
 ## Links to the reports
 
-A government's page has a "View the financial report (PDF)" button when its report is in the project's shared OneDrive folder. `scripts/links.py` picks the file and links it only if at least two of the published figures for that government appear in it (read by text recognition when the PDF is a scan). A few scans that could not be read are linked by file name alone. On December 25, 2026, 7,714 of 8,361 governments had a link. The result of the check for every government is in `data/link_check.json`.
+A government's page has a "View the financial report (PDF)" button when its report is in the project's shared OneDrive folder. `scripts/links.py` picks the file and links it only if at least two of the published figures for that government appear in it (read by text recognition when the PDF is a scan). A few scans that could not be read are linked by file name alone. On December 25, 2026, 7,713 of 8,360 governments had a link. The result of the check for every government is in `data/link_check.json`.
+
+Checking the links also found scores that rested on the wrong file. On December 25, 2026, Fulton County, GA and Collin County, TX were rescored from their FY2025 reports (the earlier figures came from another entity's report and from an FY2023 report). Tacoma, WA, York County, ME and Waynesville, MO were updated to the versions of their reports now in the archive. A duplicate entry for Doña Ana County, NM was removed.
