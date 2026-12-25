@@ -432,7 +432,7 @@ function gist(pc,AB){
 }
 let REP;   // report_links.json: which file in the shared OneDrive folder holds each government's report
 const repURL=(d,f)=>{const u=encodeURIComponent,dir=d.folder+'/'+f.slice(0,2);
-  return `https://onedrive.live.com/?redeem=${btoa(d.share).replace(/=+$/,'')}&id=${u(dir+'/'+f)}&parent=${u(dir)}&listurl=${u(d.folder.split('/').slice(0,4).join('/'))}`};
+  return `https://onedrive.live.com/?redeem=${btoa(d.share).replace(/=+$/,'')}&id=${u(dir+'/'+f)}&parent=${u(dir)}&listurl=${u(d.folder.split('/').slice(0,4).join('/'))}&migratedtospo=true&ga=1`};
 // OneDrive opens a file by direct address only after the browser has visited the shared folder once.
 // So the first click opens the share, then sends the same tab to the file. Later clicks go straight to it.
 function openReport(ev,share){
@@ -441,7 +441,7 @@ function openReport(ev,share){
   if(Date.now()-t<216e5)return;
   const u=ev.currentTarget.href,w=window.open(share,'_blank');if(!w)return;
   ev.preventDefault();
-  setTimeout(()=>{try{w.location.href=u;localStorage.setItem('odShare',Date.now())}catch{}},3000);
+  setTimeout(()=>{try{w.location.href=u;localStorage.setItem('odShare',Date.now())}catch{}},4000);
 }
 function report(e){
   REP=REP||fetch('report_links.json').then(r=>r.json());
