@@ -1,0 +1,77 @@
+"""Link each scored government to its report in the shared OneDrive folder.
+
+  python scripts/links.py ARCHIVE [--minutes N] [--again]
+
+ARCHIVE is the folder that holds "General Purpose". Writes report_links.json, which the map page uses for its
+"View the financial report" button. A file is linked only if at least two of the government's published figures
+appear in it, so a renamed or misfiled report is not linked. Links already checked are kept while the file still
+exists; --again checks everything. Run it after weekly.py and after any renaming. Needs pdftotext."""
+import sys,os
+if not sys.flags.utf8_mode:
+    import subprocess; sys.exit(subprocess.call([sys.executable,'-X','utf8',*sys.argv]))
+import argparse,json,re,subprocess,time,collections as C
+from multiprocessing import Pool
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import weekly as w
+SKIP={'e0','e1','hv0','hv1','ev0','ev1','coll','psrc','Employment start','Employment end','ZHVI start','ZHVI end','Gov-wide revenues','Total long-term liabilities'}
+def text(p,a=None,b=None):
+    try: return subprocess.run([w.PDF,'-layout','-enc','UTF-8',*(['-f',str(a),'-l',str(b)] if a else []),p,'-'],capture_output=True,timeout=120).stdout.decode('utf-8','ignore')
+    except Exception: return ''
+def hits(t,vals):
+    s=set(re.findall(r'\d{1,3}(?:,\d{3})+',t)); n=0
+    for v in vals:
+        f={f'{v:,}',f'{v-1:,}'}
+        if v>=10**6 and v%1000==0: f.add(f'{v//1000:,}')
+        n+=bool(f&s)
+    return n
+def check(job):
+    """returns (id, file, how) for the first candidate that holds the government's figures"""
+    i,root,vals,pages,named,cands=job; scan=None; need=min(2,len(vals))
+    for f in cands:
+        p=os.path.join(root,f)
+        if pages and pages[1]-pages[0]<=14 and need and hits(text(p,*pages),vals)>=need: return i,f,'figures'
+        t=text(p)
+        if need and hits(t,vals)>=need: return i,f,'figures'
+        if len(re.sub(r'\s','',t))<3000 and f==named: scan=f
+    return (i,scan,'scan') if scan else (i,None,'no match' if cands else 'no file')
+def unit(f):
+    """Census units a file name could mean, read the same way as weekly.py"""
+    st=f[:2]; f1=re.sub(r'\s*\(Report \d+\)|(?<=2025) \(\d\) 2025(?=\.pdf)','',f); s,n=w.clean(f1); q=re.match(r'^(.+?) \(([^)]*?(?:County|Parish|Region))\)',f1[3:]); m=re.match(r'^(.*\b(?:township|town|city|village)\b),\s*(.+ county)$',n,re.I)
+    return w.find(st,q[1],q[2]) if q else w.find(s,m[1],m[2]) if m else w.find(s,n)
+def main():
+    ap=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument('archive'); ap.add_argument('--minutes',type=float,default=600); ap.add_argument('--again',action='store_true'); ap.add_argument('--jobs',type=int,default=max(1,(os.cpu_count() or 2)-1)); a=ap.parse_args()
+    if not w.PDF: sys.exit('pdftotext was not found. See WEEKLY.md')
+    t0=time.time(); E=w.rj('entities.json'); P=w.D('report_links.json'); old=json.load(open(P,encoding='utf-8')) if os.path.exists(P) else {}
+    cp=w.D('data','link_check.json'); done=json.load(open(cp,encoding='utf-8')) if os.path.exists(cp) and not a.again else {}
+    root=os.path.join(a.archive,'General Purpose'); F={st:[f for f in os.listdir(os.path.join(root,st)) if f.lower().endswith('.pdf')] for st in sorted(os.listdir(root)) if os.path.isdir(os.path.join(root,st))}
+    BY=C.defaultdict(list)
+    for st,L in F.items():
+        for f in sorted(L,key=lambda f:(len(f),f)):
+            if w.BAD.search(f[3:]): continue
+            for u in unit(f)[:12]: BY[u['pid']].append(f)
+    jobs=[]
+    for e in E:
+        have=set(F.get(e['st'],[])); r=done.get(f"{e['st']}|{e['name']}")
+        if r and r[0] and r[0] in have: continue
+        m=re.search(r'\b'+e['st']+r' [^/;:]*?\.pdf',str(e['notes'])+' '+str(e['pages'])); named=m[0] if m else None
+        z=w.find(e['st'],e['name'],e['region'])[:1]; base=re.sub(r' \(.*','',e['name'])
+        c=[named,f"{e['st']} {e['name']} 2025.pdf",f"{e['st']} {base} 2025.pdf",f"{e['st']} {base} ({e['region']}) 2025.pdf",f"{e['st']} {base} County 2025.pdf",f"{e['st']} City of {base} 2025.pdf"]+(BY[z[0]['pid']] if z else [])
+        c=[f for f in dict.fromkeys(c) if f in have][:8]
+        if r and r[1]==len(c) and not r[0]: continue
+        v=sorted({abs(round(x)) for k,x in e['inp'].items() if k not in SKIP and isinstance(x,(int,float)) and abs(x)>=1000})
+        g=[int(x) for x in re.findall(r'\d+',re.sub(r'LTL.*','',str(e['pages'] or '')))] ; g=(min(g),max(g)) if g and min(g)>0 else None
+        jobs.append((e['id'],os.path.join(root,e['st']),v,g,named,c))
+    print('to check:',len(jobs),flush=True); n=0
+    def save():
+        with open(cp,'w',encoding='utf-8',newline='\n') as o: json.dump(done,o,ensure_ascii=False,separators=(',',':'))
+        links={k:r[0] for k,r in done.items() if r[0]}
+        with open(P,'w',encoding='utf-8',newline='\n') as o: o.write(json.dumps(dict(sorted(links.items())),ensure_ascii=False,separators=(',\n',':'))+'\n')
+        return len(links)
+    L={j[0]:len(j[5]) for j in jobs}
+    with Pool(a.jobs) as pool:
+        for i,f,how in pool.imap_unordered(check,jobs,4):
+            done[f"{E[i]['st']}|{E[i]['name']}"]=[f,L[i],how]; n+=1
+            if time.time()-t0>a.minutes*60: pool.terminate(); break
+    k={f"{e['st']}|{e['name']}" for e in E}; done={x:r for x,r in done.items() if x in k and not(r[0] and r[0] not in F.get(x[:2],[]))}
+    t=save(); print('checked',n,'of',len(jobs),'| linked',t,'of',len(E),'|',dict(C.Counter(r[2] for r in done.values())))
+if __name__=='__main__': main()
