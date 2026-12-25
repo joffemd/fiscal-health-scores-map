@@ -441,11 +441,11 @@ function openReport(ev,share){
   if(Date.now()-t<216e5)return;
   const u=ev.currentTarget.href,w=window.open(share,'_blank');if(!w)return;
   ev.preventDefault();
-  // on that first visit OneDrive decodes the address twice, so & # + are encoded twice
+  // OneDrive cuts a file name at & unless its first page has finished loading, so those names wait longer
   // reading the new tab's address fails once OneDrive has loaded in it; only then is the share recorded
-  const t0=Date.now(),go=()=>{try{w.location.href=u.replace(/%(26|23|2B)/g,'%25$1');localStorage.setItem('odShare',Date.now())}catch{}},
+  const t0=Date.now(),go=()=>{try{w.location.href=u;localStorage.setItem('odShare',Date.now())}catch{}},
     iv=setInterval(()=>{let there=false;try{void w.location.href}catch{there=true}
-      if(w.closed)clearInterval(iv);else if(there||Date.now()-t0>2e4){clearInterval(iv);setTimeout(go,1500)}},250);
+      if(w.closed)clearInterval(iv);else if(there||Date.now()-t0>2e4){clearInterval(iv);setTimeout(go,/%2[36B]/.test(u)?9000:1500)}},250);
 }
 function report(e){
   REP=REP||fetch('report_links.json').then(r=>r.json());
