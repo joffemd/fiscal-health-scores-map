@@ -31,8 +31,10 @@ def ocr(p,pages,vals,need):
     P=text(p).split('\f'); N=len(P)-1; o=''; L=range(1,N+1)
     if pages and pages[1]-pages[0]<=24 and pages[1]<=N: L=range(pages[0],pages[1]+1)
     L=[i for i in L if len(re.findall(r'\d,\d{3}\b',P[i-1]))<6][:30]
+    t0=time.time()
     with tempfile.TemporaryDirectory() as d:
         for i in L:
+            if time.time()-t0>70: break
             try:
                 subprocess.run([PPM,'-gray','-r','150','-singlefile','-f',str(i),'-l',str(i),p,os.path.join(d,'p')],capture_output=True,timeout=60)
                 o+=subprocess.run([TESS,os.path.join(d,'p.pgm'),'-','--psm','6'],capture_output=True,timeout=60,env={**os.environ,'OMP_THREAD_LIMIT':'1'}).stdout.decode('utf-8','ignore')
@@ -49,7 +51,7 @@ def check(job):
         if need and hits(t,vals)>=need: return i,f,'figures'
         if len(re.sub(r'\s','',t))<3000 and f==named: scan=f
     if TESS and PPM and need:
-        for f in cands[:2]:
+        for f in cands[:1]:
             if ocr(os.path.join(root,f),pages,vals,need): return i,f,'figures (OCR)'
     return (i,scan,'scan') if scan else (i,None,'no match' if cands else 'no file')
 NOT=re.compile(r'school|college|hospital|medical|library|housing|water|sewer|fire|metro dist|university|district',re.I)
@@ -82,6 +84,7 @@ def main():
         v=sorted({abs(round(x)) for k,x in e['inp'].items() if k not in SKIP and isinstance(x,(int,float)) and abs(x)>=1000})
         g=[int(x) for x in re.findall(r'\d+',re.sub(r'LTL.*','',str(e['pages'] or '')))] ; g=(min(g),max(g)) if g and min(g)>0 else None
         jobs.append((e['id'],os.path.join(root,e['st']),v,g,named,c))
+    jobs.sort(key=lambda j:len(j[5])>0)   # governments without a candidate file finish at once
     print('to check:',len(jobs),flush=True); n=0
     def save():
         with open(cp,'w',encoding='utf-8',newline='\n') as o: json.dump(done,o,ensure_ascii=False,separators=(',',':'))
@@ -90,9 +93,9 @@ def main():
         return len(links)
     L={j[0]:len(j[5]) for j in jobs}
     with Pool(a.jobs) as pool:
-        for i,f,how in pool.imap_unordered(check,jobs,2):
+        for i,f,how in pool.imap_unordered(check,jobs,1):
             done[f"{E[i]['st']}|{E[i]['name']}"]=[f,L[i],how]; n+=1
-            if n%20==0: save()
+            if n%5==0: save()
             if time.time()-t0>a.minutes*60: break
         if n<len(jobs): pool.terminate()
     k={f"{e['st']}|{e['name']}" for e in E}; done={x:r for x,r in done.items() if x in k and not(r[0] and r[0] not in F.get(x[:2],[]))}
