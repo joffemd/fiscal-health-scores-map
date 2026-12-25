@@ -14,6 +14,9 @@ import argparse,json,re,shutil,subprocess,tempfile,time,collections as C
 from multiprocessing import Pool
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import weekly as w
+# The view-only OneDrive share of the General Purpose folder, and that folder's path. If the share is replaced, change SHARE and run again.
+SHARE='https://1drv.ms/f/c/d5650a072ef63a6f/IgCszl9i9TSYTJmS3BA-mRmvAcyzALAaCxGXmOjIaQnNMUs?e=9nBh4W'
+FOLDER='/personal/d5650a072ef63a6f/Documents/ACFR_2025/General Purpose'
 SKIP={'e0','e1','hv0','hv1','ev0','ev1','coll','psrc','Employment start','Employment end','ZHVI start','ZHVI end','Gov-wide revenues','Total long-term liabilities'}
 def text(p,a=None,b=None):
     try: return subprocess.run([w.PDF,'-layout','-enc','UTF-8',*(['-f',str(a),'-l',str(b)] if a else []),p,'-'],capture_output=True,timeout=120).stdout.decode('utf-8','ignore')
@@ -63,7 +66,7 @@ def unit(f):
 def main():
     ap=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument('archive'); ap.add_argument('--minutes',type=float,default=600); ap.add_argument('--again',action='store_true'); ap.add_argument('--jobs',type=int,default=max(1,(os.cpu_count() or 2)-1)); a=ap.parse_args()
     if not w.PDF: sys.exit('pdftotext was not found. See WEEKLY.md')
-    t0=time.time(); E=w.rj('entities.json'); P=w.D('report_links.json'); old=json.load(open(P,encoding='utf-8')) if os.path.exists(P) else {}
+    t0=time.time(); E=w.rj('entities.json'); P=w.D('report_links.json')
     cp=w.D('data','link_check.json'); done=json.load(open(cp,encoding='utf-8')) if os.path.exists(cp) and not a.again else {}
     root=os.path.join(a.archive,'General Purpose'); F={st:[f for f in os.listdir(os.path.join(root,st)) if f.lower().endswith('.pdf')] for st in sorted(os.listdir(root)) if os.path.isdir(os.path.join(root,st))}
     BY=C.defaultdict(list)
@@ -89,7 +92,7 @@ def main():
     def save():
         with open(cp,'w',encoding='utf-8',newline='\n') as o: json.dump(done,o,ensure_ascii=False,separators=(',',':'))
         links={k:r[0] for k,r in done.items() if r[0]}
-        with open(P,'w',encoding='utf-8',newline='\n') as o: o.write(json.dumps(dict(sorted(links.items())),ensure_ascii=False,separators=(',\n',':'))+'\n')
+        with open(P,'w',encoding='utf-8',newline='\n') as o: o.write(json.dumps({'share':SHARE,'folder':FOLDER,'files':dict(sorted(links.items()))},ensure_ascii=False,separators=(',\n',':'))+'\n')
         return len(links)
     L={j[0]:len(j[5]) for j in jobs}
     with Pool(a.jobs) as pool:
