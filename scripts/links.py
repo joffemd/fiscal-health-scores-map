@@ -4,13 +4,14 @@
 
 ARCHIVE is the folder that holds "General Purpose". Writes report_links.json, which the map page uses for its
 "View the financial report" button. A file is linked only if at least two of the government's published figures
-appear in it, so a renamed or misfiled report is not linked. Links already checked are kept while the file still
+appear in it, so a renamed or misfiled report is not linked. data/reports_needed.csv lists the governments without a link.
+Links already checked are kept while the file still
 exists; --again checks everything. Run it after weekly.py and after any renaming. Needs pdftotext; uses tesseract and pdftoppm for
 scanned pages if they are installed."""
 import sys,os
 if not sys.flags.utf8_mode:
     import subprocess; sys.exit(subprocess.call([sys.executable,'-X','utf8',*sys.argv]))
-import argparse,json,re,shutil,subprocess,tempfile,time,collections as C
+import argparse,csv,json,re,shutil,subprocess,tempfile,time,collections as C
 from multiprocessing import Pool
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import weekly as w
@@ -90,6 +91,11 @@ def main():
     jobs.sort(key=lambda j:len(j[5])>0)   # governments without a candidate file finish at once
     print('to check:',len(jobs),flush=True); n=0
     def save():
+        with open(w.D('data','reports_needed.csv'),'w',encoding='utf-8-sig',newline='') as o:
+            q=csv.writer(o); q.writerow(['State','Government','Type','Population','Problem'])
+            for e in sorted(E,key=lambda e:-(e['pop'] or 0)):
+                r=done.get(f"{e['st']}|{e['name']}")
+                if r and not r[0]: q.writerow([e['st'],e['name'],e['cat'],e['pop'],'No matching file in General Purpose' if r[2]=='no file' else 'The file found does not contain the published figures: wrong report, partial report, or unreadable scan'])
         with open(cp,'w',encoding='utf-8',newline='\n') as o: json.dump(done,o,ensure_ascii=False,separators=(',',':'))
         links={k:r[0] for k,r in done.items() if r[0]}
         with open(P,'w',encoding='utf-8',newline='\n') as o: o.write(json.dumps({'share':SHARE,'folder':FOLDER,'files':dict(sorted(links.items()))},ensure_ascii=False,separators=(',\n',':'))+'\n')
