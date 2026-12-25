@@ -26,15 +26,19 @@ def hits(t,vals):
         n+=bool(f&s)
     return n
 TESS=shutil.which('tesseract'); PPM=shutil.which('pdftoppm')
-def ocr(p,a,b):
-    """text of pages a to b read from page images, for reports whose text layer is missing or garbled"""
-    o=[]
+def ocr(p,pages,vals,need):
+    """for reports whose text layer is missing or garbled: read page images one at a time until enough figures are found"""
+    P=text(p).split('\f'); N=len(P)-1; o=''; L=range(1,N+1)
+    if pages and pages[1]-pages[0]<=24 and pages[1]<=N: L=range(pages[0],pages[1]+1)
+    L=[i for i in L if len(re.findall(r'\d,\d{3}\b',P[i-1]))<6][:30]
     with tempfile.TemporaryDirectory() as d:
-        try:
-            subprocess.run([PPM,'-gray','-r','170','-f',str(a),'-l',str(b),p,os.path.join(d,'p')],capture_output=True,timeout=300)
-            for f in sorted(os.listdir(d)): o.append(subprocess.run([TESS,os.path.join(d,f),'-','--psm','6'],capture_output=True,timeout=120,env={**os.environ,'OMP_THREAD_LIMIT':'1'}).stdout.decode('utf-8','ignore'))
-        except Exception: pass
-    return re.sub(r'(?<=\d)[,.] ?(?=\d{3}\b)',',','\n'.join(o))
+        for i in L:
+            try:
+                subprocess.run([PPM,'-gray','-r','150','-singlefile','-f',str(i),'-l',str(i),p,os.path.join(d,'p')],capture_output=True,timeout=60)
+                o+=subprocess.run([TESS,os.path.join(d,'p.pgm'),'-','--psm','6'],capture_output=True,timeout=60,env={**os.environ,'OMP_THREAD_LIMIT':'1'}).stdout.decode('utf-8','ignore')
+            except Exception: continue
+            if hits(re.sub(r'(?<=\d)[,.] ?(?=\d{3}\b)',',',o),vals)>=need: return True
+    return False
 def check(job):
     """returns (id, file, how) for the first candidate that holds the government's figures"""
     i,root,vals,pages,named,cands=job; scan=None; need=min(2,len(vals))
@@ -45,10 +49,8 @@ def check(job):
         if need and hits(t,vals)>=need: return i,f,'figures'
         if len(re.sub(r'\s','',t))<3000 and f==named: scan=f
     if TESS and PPM and need:
-        for f in cands[:4]:
-            p=os.path.join(root,f); n=text(p).count('\f')
-            a,b=(pages if pages and pages[1]-pages[0]<=24 and pages[1]<=n+1 else (1,min(n,60)))
-            if hits(ocr(p,a,b),vals)>=need: return i,f,'figures (OCR)'
+        for f in cands[:2]:
+            if ocr(os.path.join(root,f),pages,vals,need): return i,f,'figures (OCR)'
     return (i,scan,'scan') if scan else (i,None,'no match' if cands else 'no file')
 NOT=re.compile(r'school|college|hospital|medical|library|housing|water|sewer|fire|metro dist|university|district',re.I)
 def sq(x): return re.sub(r'\W','',x.lower())
@@ -88,9 +90,11 @@ def main():
         return len(links)
     L={j[0]:len(j[5]) for j in jobs}
     with Pool(a.jobs) as pool:
-        for i,f,how in pool.imap_unordered(check,jobs,4):
+        for i,f,how in pool.imap_unordered(check,jobs,2):
             done[f"{E[i]['st']}|{E[i]['name']}"]=[f,L[i],how]; n+=1
-            if time.time()-t0>a.minutes*60: pool.terminate(); break
+            if n%20==0: save()
+            if time.time()-t0>a.minutes*60: break
+        if n<len(jobs): pool.terminate()
     k={f"{e['st']}|{e['name']}" for e in E}; done={x:r for x,r in done.items() if x in k and not(r[0] and r[0] not in F.get(x[:2],[]))}
     t=save(); print('checked',n,'of',len(jobs),'| linked',t,'of',len(E),'|',dict(C.Counter(r[2] for r in done.values())))
 if __name__=='__main__': main()
