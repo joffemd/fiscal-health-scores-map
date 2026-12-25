@@ -2,19 +2,14 @@
 TX,Denton County,County,1045120,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 DC,District of Columbia,Big City,693645,No matching file in General Purpose
 PA,Bucks County,County,650131,No matching file in General Purpose
-OR,Washington County,County,611272,No matching file in General Purpose
 OH,Lorain County,County,322030,No matching file in General Purpose
 TX,Midland County,County,183587,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 CA,Pomona,Big City,147966,No matching file in General Purpose
-MN,Carver County,County,112628,No matching file in General Purpose
 MD,Wicomico County,County,106329,No matching file in General Purpose
 AL,Lauderdale County,County,97502,No matching file in General Purpose
-CA,Chino,Small City,94010,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 NH,Nashua,Small City,91851,No matching file in General Purpose
-CA,Folsom,Small City,88091,No matching file in General Purpose
 CA,Livermore,Small City,84867,No matching file in General Purpose
 CA,Lakewood,Small City,78494,No matching file in General Purpose
-CA,Pittsburg,Small City,77131,No matching file in General Purpose
 AZ,Maricopa,Small City,76654,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 CA,Eastvale,Small City,70751,No matching file in General Purpose
 CA,Dublin,Small City,70544,No matching file in General Purpose
@@ -28,7 +23,6 @@ MN,Eden Prairie,Small City,62905,No matching file in General Purpose
 CA,Montebello,Small City,60617,No matching file in General Purpose
 MA,Weymouth,Small City,60159,No matching file in General Purpose
 CA,Beaumont,Small City,59502,No matching file in General Purpose
-CA,Petaluma,Small City,59393,No matching file in General Purpose
 CA,Santee,Small City,59104,No matching file in General Purpose
 TX,Burnet County,County,55722,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 TX,Fulshear,Small City,54629,No matching file in General Purpose
@@ -39,34 +33,26 @@ CA,Aliso Viejo,Small City,50457,No matching file in General Purpose
 CA,Glendora,Small City,50101,No matching file in General Purpose
 AL,Dale County,County,50067,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 CA,Poway,Small City,49435,No matching file in General Purpose
-CA,Azusa,Small City,48383,No matching file in General Purpose
 AR,Greene County,County,46928,No matching file in General Purpose
 CA,Cerritos,Small City,46851,No matching file in General Purpose
 CA,Morgan Hill,Small City,45952,No matching file in General Purpose
 OH,Strongsville,Small City,45768,No matching file in General Purpose
 CA,Rohnert Park,Small City,44894,No matching file in General Purpose
-CA,San Bruno,Small City,42035,No matching file in General Purpose
 PA,State College,Small City,41228,No matching file in General Purpose
 NJ,Kearny,Small City,40866,No matching file in General Purpose
-CA,Lathrop,Small City,40860,No matching file in General Purpose
 TX,Hurst,Small City,39500,No matching file in General Purpose
 SC,Newberry County,County,39203,No matching file in General Purpose
 TX,Hopkins County,County,38784,No matching file in General Purpose
 AR,Independence County,County,38345,No matching file in General Purpose
-CA,Pacifica,Small City,37056,No matching file in General Purpose
 NY,Brighton,Small City,36618,No matching file in General Purpose
 CA,Claremont,Small City,36139,No matching file in General Purpose
 TX,Greenville,Small City,34355,No matching file in General Purpose
 NH,Rochester,Small City,33598,No matching file in General Purpose
 TX,Sachse,Small City,33008,No matching file in General Purpose
 CA,Dana Point,Small City,32585,No matching file in General Purpose
-TX,Southlake,Small City,31500,No matching file in General Purpose
 GA,Monroe County,County,31437,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
-TX,Converse,Small City,31400,No matching file in General Purpose
-TX,Howard County,County,30833,No matching file in General Purpose
 CA,Laguna Hills,Small City,30378,No matching file in General Purpose
 AR,Carroll County,County,28968,No matching file in General Purpose
-NY,Newburgh,Small City,28181,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 OR,Tualatin,Small City,28036,No matching file in General Purpose
 MN,Elk River,Small City,27606,No matching file in General Purpose
 WI,Neenah,Small City,27502,No matching file in General Purpose
@@ -84,13 +70,11 @@ WI,Mequon,Small City,25329,No matching file in General Purpose
 CA,Loma Linda,Small City,25197,No matching file in General Purpose
 TX,Ennis,Small City,24753,No matching file in General Purpose
 MA,Acton,Small City,24539,No matching file in General Purpose
-CA,Selma,Small City,24505,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
+CA,Selma,Small City,24505,No matching file in General Purpose
 CA,Maywood,Small City,23838,No matching file in General Purpose
 CA,Millbrae,Small City,23321,No matching file in General Purpose
 OH,Trotwood,Small City,23073,No matching file in General Purpose
 CA,Marina,Small City,23047,No matching file in General Purpose
-CA,Shafter,Small City,22754,No matching file in General Purpose
-TX,Boerne,Small City,22712,No matching file in General Purpose
 CA,Corcoran,Small City,22627,No matching file in General Purpose
 WI,Middleton,Small City,22566,No matching file in General Purpose
 MN,New Brighton,Small City,22374,No matching file in General Purpose
@@ -101,7 +85,6 @@ CA,Yucca Valley,Small City,21858,No matching file in General Purpose
 WI,Pleasant Prairie,Small City,21802,No matching file in General Purpose
 OH,South Euclid,Small City,21363,No matching file in General Purpose
 MN,Northfield,Small City,21316,No matching file in General Purpose
-TX,Murphy,Small City,21109,No matching file in General Purpose
 CA,Greenfield,Small City,21042,No matching file in General Purpose
 MO,Arnold,Small City,21036,No matching file in General Purpose
 TX,Angleton,Small City,20979,No matching file in General Purpose
@@ -125,7 +108,6 @@ TX,Plainview,Small City,19429,No matching file in General Purpose
 MA,Ashland,Small City,19391,No matching file in General Purpose
 CA,Chowchilla,Small City,19191,No matching file in General Purpose
 AR,Hempstead County,County,19105,No matching file in General Purpose
-TX,Lakeway,Small City,19056,No matching file in General Purpose
 WI,Wisconsin Rapids,Small City,18675,No matching file in General Purpose
 CA,Pinole,Small City,18663,No matching file in General Purpose
 KY,Murray,Small City,18567,No matching file in General Purpose
@@ -144,7 +126,6 @@ MN,Hugo,Small City,16765,No matching file in General Purpose
 PA,Hanover,Small City,16728,No matching file in General Purpose
 CA,Moraga,Small City,16698,No matching file in General Purpose
 NE,La Vista,Small City,16543,No matching file in General Purpose
-TX,Pampa,Small City,16487,No matching file in General Purpose
 WI,Waunakee,Small City,16363,No matching file in General Purpose
 CA,Ripon,Small City,16252,No matching file in General Purpose
 AR,Cross County,County,16194,No matching file in General Purpose
@@ -193,7 +174,6 @@ TX,El Campo,Small City,12176,No matching file in General Purpose
 CA,San Marino,Small City,12105,No matching file in General Purpose
 WI,Oregon,Small City,11895,No matching file in General Purpose
 TX,Borger,Small City,11892,No matching file in General Purpose
-CA,Los Alamitos,Small City,11846,No matching file in General Purpose
 WI,Little Chute,Small City,11761,No matching file in General Purpose
 TX,Fair Oaks Ranch,Small City,11744,No matching file in General Purpose
 AR,Little River County,County,11626,No matching file in General Purpose
@@ -251,7 +231,6 @@ WV,Charles Town,Small City,8869,"The file found does not contain the published f
 WI,Plymouth,Small City,8854,No matching file in General Purpose
 TX,Aubrey,Small City,8843,No matching file in General Purpose
 TX,Aransas Pass,Small City,8742,No matching file in General Purpose
-WI,Sheboygan Falls,Small City,8656,No matching file in General Purpose
 WI,Monona,Small City,8616,No matching file in General Purpose
 TX,Richland Hills,Small City,8546,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 TX,Bee Cave,Small City,8510,No matching file in General Purpose
@@ -279,7 +258,6 @@ MT,Laurel,Small City,7251,No matching file in General Purpose
 TX,Gonzales,Small City,7238,No matching file in General Purpose
 TX,Lindale,Small City,7227,No matching file in General Purpose
 TX,Van Alstyne,Small City,7220,No matching file in General Purpose
-CA,Sausalito,Small City,7075,No matching file in General Purpose
 TX,Mabank,Small City,7021,No matching file in General Purpose
 MN,Stewartville,Small City,6919,No matching file in General Purpose
 AZ,Litchfield Park,Small City,6863,No matching file in General Purpose
@@ -288,7 +266,7 @@ TX,Willow Park,Small City,6851,No matching file in General Purpose
 WI,Lawrence,Small City,6849,No matching file in General Purpose
 IL,Saline Township,Township,6842,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 MA,Merrimac,Small City,6810,No matching file in General Purpose
-MN,Carver,Small City,6810,No matching file in General Purpose
+MN,Carver,Small City,6810,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 MN,Byron,Small City,6809,No matching file in General Purpose
 MN,Zimmerman,Small City,6772,No matching file in General Purpose
 TX,Pilot Point,Small City,6771,No matching file in General Purpose
@@ -357,7 +335,6 @@ ND,Pierce County,County,3853,No matching file in General Purpose
 SC,Mullins,Small City,3846,No matching file in General Purpose
 WI,North Hudson,Small City,3819,No matching file in General Purpose
 MN,Norwood Young America,Small City,3774,No matching file in General Purpose
-NY,Elmira Heights,Small City,3764,No matching file in General Purpose
 MT,Sweet Grass County,County,3757,No matching file in General Purpose
 AK,Valdez,Small City,3715,No matching file in General Purpose
 DE,Lewes,Small City,3702,No matching file in General Purpose
@@ -376,7 +353,6 @@ MN,Jackson,Small City,3252,"The file found does not contain the published figure
 MT,Libby,Small City,3235,No matching file in General Purpose
 TX,Early,Small City,3174,No matching file in General Purpose
 NE,Central City,Small City,3145,No matching file in General Purpose
-MN,Staples,Small City,3075,No matching file in General Purpose
 MN,Lexington,Small City,3062,No matching file in General Purpose
 TX,Presidio,Small City,3047,No matching file in General Purpose
 WI,Oconto Falls,Small City,3024,No matching file in General Purpose
@@ -384,7 +360,6 @@ SD,Winner,Small City,2962,"The file found does not contain the published figures
 OR,Sisters,Small City,2957,No matching file in General Purpose
 WI,Paddock Lake,Small City,2949,No matching file in General Purpose
 WI,Amery,Small City,2934,No matching file in General Purpose
-MD,Emmitsburg,Small City,2920,No matching file in General Purpose
 WI,Denmark,Small City,2892,No matching file in General Purpose
 MN,Albany,Small City,2874,No matching file in General Purpose
 WI,Mondovi,Small City,2870,No matching file in General Purpose
@@ -394,7 +369,6 @@ MN,Barnesville,Small City,2765,No matching file in General Purpose
 TX,Westworth Village,Small City,2717,No matching file in General Purpose
 MN,Granite Falls,Small City,2678,No matching file in General Purpose
 MN,Foley,Small City,2666,No matching file in General Purpose
-KS,Gove County,County,2658,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 WI,New Lisbon,Small City,2586,No matching file in General Purpose
 MN,Mayer,Small City,2534,No matching file in General Purpose
 MN,Sandstone,Small City,2466,No matching file in General Purpose
@@ -437,7 +411,6 @@ WI,Thorp,Small City,1769,No matching file in General Purpose
 MO,Richland,Small City,1729,No matching file in General Purpose
 WI,Cambridge,Small City,1691,No matching file in General Purpose
 CA,Hidden Hills,Small City,1689,No matching file in General Purpose
-NY,Dundee,Small City,1682,No matching file in General Purpose
 WI,Whitehall,Small City,1618,No matching file in General Purpose
 WI,Orfordville,Small City,1598,No matching file in General Purpose
 WI,West Baraboo,Small City,1586,No matching file in General Purpose
@@ -468,7 +441,6 @@ MN,East Gull Lake,Small City,1147,No matching file in General Purpose
 WI,Crivitz,Small City,1118,No matching file in General Purpose
 MT,Prairie County,County,1112,No matching file in General Purpose
 MN,Spicer,Small City,1099,No matching file in General Purpose
-NC,Alamance,Small City,1043,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 MT,White Sulphur Springs,Small City,1021,No matching file in General Purpose
 WI,Dresser,Small City,937,No matching file in General Purpose
 VT,Woodstock,Small City,927,No matching file in General Purpose
@@ -479,7 +451,6 @@ MT,Treasure County,County,739,No matching file in General Purpose
 MN,Westbrook,Small City,734,No matching file in General Purpose
 MN,Welcome,Small City,695,No matching file in General Purpose
 SD,Canistota,Small City,643,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
-KS,Mound City,Small City,640,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 TX,Buffalo Gap,Small City,633,No matching file in General Purpose
 NE,Dorchester,Small City,621,No matching file in General Purpose
 MN,Hamburg,Small City,548,No matching file in General Purpose
@@ -488,14 +459,9 @@ MT,Belt,Small City,515,No matching file in General Purpose
 TX,Gordon,Small City,495,No matching file in General Purpose
 MN,Kiester,Small City,487,No matching file in General Purpose
 NE,Nelson,Small City,458,No matching file in General Purpose
-NC,Ansonville,Small City,441,No matching file in General Purpose
 MT,Stanford,Small City,418,No matching file in General Purpose
 NE,Decatur,Small City,411,No matching file in General Purpose
-SD,Leola,Small City,406,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
-SD,Herreid,Small City,405,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 MN,Herman,Small City,386,No matching file in General Purpose
 IL,Crooked Creek Township,Township,365,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
-SD,Roscoe,Small City,279,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 MT,Virginia City,Small City,252,No matching file in General Purpose
 OR,Paisley,Small City,247,No matching file in General Purpose
-SD,Pickstown,Small City,230,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
