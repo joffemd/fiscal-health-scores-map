@@ -22,7 +22,7 @@ def text(p,a=None,b=None):
     try: return subprocess.run([w.PDF,'-layout','-enc','UTF-8',*(['-f',str(a),'-l',str(b)] if a else []),p,'-'],capture_output=True,timeout=120).stdout.decode('utf-8','ignore')
     except Exception: return ''
 def hits(t,vals):
-    s={re.sub(r'[., ]',',',x) for p in (r'\d{1,3}(?:,\d{3})+',r'\d{1,3}(?:[.,]\d{3})+',r'(?<![\d ] )(?<!\d)\d{1,3}(?: \d{3})+(?!\d)') for x in re.findall(p,t)}; n=0   # some reports print 351 318 39 or 13.464,949
+    s={re.sub(r'[., ]',',',x) for p in (r'\d{1,3}(?:,\d{3})+',r'\d{1,3}(?:[.,]\d{3})+',r'(?<!\d)(?<!\d )\d{1,3}(?: \d{3})+(?!\d)') for x in re.findall(p,t)}; n=0   # some reports print 351 318 39 or 13.464,949
     for v in vals:
         f={f'{v:,}',f'{v-1:,}'}
         if v>=10**6 and v%1000==0: f.add(f'{v//1000:,}')
