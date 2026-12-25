@@ -160,3 +160,7 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **Added.** `scripts/weekly.py` and `WEEKLY.md`. The script reuses the readers in `scripts/extract` and holds a report for review unless every figure ties to a statement total.
 - **Test.** 220 governments already on the map were picked at random and their reports were read again. The script accepted 178 and held the rest. Of the 178, 172 matched the published figures, 5 had small differences, and 1 (Talladega County, AL) differed by more than a point. The published figures mostly came from the same readers, so this is not an independent check.
 - **Corrected.** That test and a reread of similar Alabama reports showed that warrants payable, which are long-term debt in Alabama, had been missed for two counties. St. Clair County's long-term liabilities went from $35.1 million to $67.2 million and its score from 76.8 to 68.9. Talladega County's went from $17.6 million to $30.9 million and its score from 98.5 to 96.6.
+
+## Links to the reports
+
+A government's page has a "View the financial report (PDF)" button when its report is in the project's shared OneDrive folder. `scripts/links.py` picks the file and links it only if at least two of the published figures for that government appear in it (read by text recognition when the PDF is a scan). A few scans that could not be read are linked by file name alone. On December 25, 2026, 7,714 of 8,361 governments had a link. The result of the check for every government is in `data/link_check.json`.

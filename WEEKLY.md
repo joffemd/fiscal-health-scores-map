@@ -25,9 +25,15 @@ These instructions are for Claude Code running on Marc's Windows laptop, after t
    - more than 10 governments would come off the late filers list
 4. Save: the same command with `--save`. It updates `entities.json`, the workbook, the counts in `index.html` and `README.md`, `late-filers.json` and `data/reports_seen.csv`. If it prints STOPPED, or fails, undo with `git checkout -- .` and tell Marc.
 5. Read the reports marked LATE FILER in the review list by hand, then the largest others, up to about 15 a week. See the next section.
-6. Check the page: run `python -m http.server 8000`, open http://localhost:8000 and http://localhost:8000/late-filers.html, and confirm that the map loads and the new governments can be found by search.
-7. Commit everything, including `weekly_report.md`, and push to `main`. If the push is refused because someone else pushed first, do not merge data files by hand: run `git fetch` and `git reset --hard origin/main`, then start again at step 3.
-8. Give Marc a short summary: how many were scored, who came off the late list, and which late filers still need a look.
+6. Update the links to the reports:
+
+       python scripts/links.py "C:\Users\joffe\OneDrive\ACFR_2025"
+
+   This finds the file for each new government, drops links to files that were moved or renamed, and writes `report_links.json` and `data/link_check.json`. A file is linked only if at least two of the government's figures appear in it. It takes a few minutes; `tesseract` and `pdftoppm` are optional and only help with scanned reports. If a file was replaced under the same name, use `--again` once to recheck everything (30 minutes or more). Tell Marc if the number linked falls by more than 50.
+   Do not move or rename files in `General Purpose` after this step, because the links use the file names.
+7. Check the page: run `python -m http.server 8000`, open http://localhost:8000 and http://localhost:8000/late-filers.html, and confirm that the map loads and the new governments can be found by search and show a "View the financial report" button.
+8. Commit everything, including `weekly_report.md`, and push to `main`. If the push is refused because someone else pushed first, do not merge data files by hand: run `git fetch` and `git reset --hard origin/main`, then start again at step 3.
+9. Give Marc a short summary: how many were scored, who came off the late list, and which late filers still need a look.
 
 Never change files in the archive as part of this update. The claude.ai copy of the map is not updated by this process; Marc can ask Claude to sync it. The picture shown when the site is shared (`social-card.png`) is not redrawn either, so its count can lag.
 

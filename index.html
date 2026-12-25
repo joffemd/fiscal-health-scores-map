@@ -194,6 +194,10 @@ dl+h3{margin-top:22px}
 .ex p{margin:0}.ex p+p{margin-top:8px}
 dd.ex{grid-column:1/-1;text-align:start;font-weight:400;margin:2px 0 8px}
 .neg{color:light-dark(#b3261e,#ff9b90)}
+.rep{margin:12px 0 0}
+.rep a{display:inline-block;padding:9px 16px;border:2px solid currentColor;border-radius:999px;color:inherit;font-weight:700;font-size:15px;text-decoration:none}
+.rep small{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.rep a:hover{text-decoration:underline}
 .gist{grid-column:1/-1;margin:0;max-width:70ch;font-size:17px}
 .key{color:var(--mute);font-size:14px;margin:0 0 8px}
 .notes{margin-top:20px}
@@ -426,6 +430,25 @@ function gist(pc,AB){
   const p=x=>x===1000?'full points':x===0?'no points':Math.min(99,Math.max(1,Math.round(x/10)))+'% of possible points';
   return `<strong>Strongest:</strong> ${pick(hi)} (${p(hi)}). <strong>${lo<700?'Weakest':'Lowest'}:</strong> ${pick(lo)} (${p(lo)}).`;
 }
+let REP;   // report_links.json: which file in the shared OneDrive folder holds each government's report
+const repURL=(d,f)=>{const u=encodeURIComponent,dir=d.folder+'/'+f.slice(0,2);
+  return `https://onedrive.live.com/?redeem=${btoa(d.share).replace(/=+$/,'')}&id=${u(dir+'/'+f)}&parent=${u(dir)}&listurl=${u(d.folder.split('/').slice(0,4).join('/'))}`};
+// OneDrive opens a file by direct address only after the browser has visited the shared folder once.
+// So the first click opens the share, then sends the same tab to the file. Later clicks go straight to it.
+function openReport(ev,share){
+  if(ev.button||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;
+  let t=0;try{t=+localStorage.getItem('odShare')||0}catch{}
+  if(Date.now()-t<216e5)return;
+  const u=ev.currentTarget.href,w=window.open(share,'_blank');if(!w)return;
+  ev.preventDefault();
+  setTimeout(()=>{try{w.location.href=u;localStorage.setItem('odShare',Date.now())}catch{}},3000);
+}
+function report(e){
+  REP=REP||fetch('report_links.json').then(r=>r.json());
+  REP.then(d=>{const f=d.files[e.st+'|'+e.name],p=$('rep');if(!f||!p||location.hash!=='#e-'+e.id)return;
+    p.innerHTML=`<a href="${esc(repURL(d,f))}" target="_blank" rel="noopener">View the financial report (PDF)</a><small>Opens in OneDrive. If you see a folder or an error instead, close it and try again.</small>`;p.hidden=false;
+    p.firstChild.onclick=ev=>openReport(ev,d.share)}).catch(()=>{REP=null});
+}
 function detail(e){
   const b=band(e.score),I=e.inp,PP=PA[e.alt]||P,AB=ABA[e.alt]||ABOUT,pc=PP.map((p,i)=>(e.pts[i]??0)/p.w);
   const rows=PP.map((p,i)=>{
@@ -438,7 +461,7 @@ function detail(e){
   const dl=a=>'<dl>'+a.map(([k,v])=>{const t=TERMS[k],id='t'+k.replace(/\W/g,'');return `<dt>${k}${t?info(k,id):''}</dt><dd${String(v)[0]==='−'?' class="neg"':''}>${esc(v)}</dd>${t?`<dd class="ex" id="${id}" hidden>${t}</dd>`:''}`}).join('')+'</dl>';
   $('dbody').innerHTML=`
     <div class="dhead"><div><h2>${esc(e.name)}</h2>
-      <div class="meta">${esc(e.st)} · ${esc(e.cat)}${e.pop?' · population '+e.pop.toLocaleString('en-US'):''} · fiscal year ended ${esc(e.fye)}</div></div>
+      <div class="meta">${esc(e.st)} · ${esc(e.cat)}${e.pop?' · population '+e.pop.toLocaleString('en-US'):''} · fiscal year ended ${esc(e.fye)}</div><p class="rep" id="rep" hidden></p></div>
       <div class="big ${b}" style="background:${COL[b]}"><div><b>${e.score.toFixed(1)}</b><span>${BANDNAME[b]}</span></div></div><p class="gist">${gist(pc,AB)}</p></div>
     ${e.alt?`<div class="altbox" role="note"><strong>${ALT[e.alt].h}</strong><p>${ALT[e.alt].t} <a href="#method" style="color:inherit">How it works</a></p></div>`:''}
     <div class="grid2">
@@ -464,6 +487,7 @@ function detail(e){
     <div class="card notes"><h3>Source notes</h3>
       ${e.pages?`<p><strong>${e.alt?'Report':'ACFR'} pages used:</strong> ${esc(e.pages)}</p>`:''}
       <p>${esc(e.notes||'Financial data from the supplied California extraction file.')}</p></div>`;
+  report(e);
 }
 
 function route(){
