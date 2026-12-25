@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Fiscal Health Scores</title>
+<meta name="claude:search" content="About page for the Fiscal Health Scores map, written by Marc Joffe. A short plain text page on the 2017 report behind the 0 to 100 scoring method, its test on past data, the use of AI tools and the separate system for governments that do not use GAAP.">
+<meta name="description" content="Why Marc Joffe built the Fiscal Health Scores map, where the scoring method came from, and how AI tools were used.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fiscalhealth.publicsectorcredit.org/about.html">
+<meta property="og:title" content="About Fiscal Health Scores">
+<meta property="og:description" content="Why Marc Joffe built the Fiscal Health Scores map, where the scoring method came from, and how AI tools were used.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@marcjoffe">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#070f26);--panel:light-dark(#fff,#0f1b3d);--ink:light-dark(#121826,#eef1f8);--mute:light-dark(#5a6478,#a7b0c6);--line:light-dark(#dde1ea,#24315a);--band:#0b1f4b;--acc:#e0115f;--land:light-dark(#e6e9f0,#17244a);--border:light-dark(#fff,#0f1b3d);--g:#1a9850;--y:#f2b705;--r:#d73027}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff}
+header a{color:#fff;display:inline-block;padding:10px 0;margin:0 24px 8px 0;font-weight:600}
+h1{font-size:clamp(30px,4.2vw,46px)}
+header p{color:#c9d3ee;margin:.7em 0 0}
+main p{max-width:68ch;margin:0 0 1.1em;font-size:18px}
+main a{color:inherit;overflow-wrap:anywhere}
+</style>
+<header class="band"><div class="wrap">
+<a href="https://fiscalhealth.publicsectorcredit.org/">← Fiscal health map</a>
+<h1>About this site</h1>
+<p>By Marc Joffe</p>
+</div></header>
+<main class="band"><div class="wrap">
+<p>This project implements an idea I proposed in a 2017 UC Berkeley report entitled <a href="https://belonging.berkeley.edu/doubly-bound-cost-credit-ratings">Doubly Bound: The Cost of Credit Ratings</a>. Because general purpose local governments very rarely default on their municipal bonds, their credit ratings are generally too conservative. These harsh ratings, and the fees paid to obtain them, can impose substantial costs on cities and counties. I suggested an alternative: a fiscal health score on a 0 to 100 scale, based on accounting and economic data, with any score above 70 equating to a AAA rating.</p>
+<p>I tested the five-metric model I proposed against data from 2007 through 2012 and found that it generally gave low scores to the cities that defaulted or went bankrupt during and after the Great Recession.</p>
+<p>I later updated the system and <a href="https://www.yankeeinstitute.org/2021/12/06/warning-signs-2021-update/#full-report">applied it to Connecticut’s cities and towns for the Yankee Institute</a>.</p>
+<p>This approach is parsimonious, requiring only seven figures from financial statements and four from external sources. Even so, locating government financial reports and extracting the required data was costly when scaling to a large number of entities.</p>
+<p>That appears to have changed with improvements to AI tools, and I have made heavy use of Claude, Grok, and Gemini to produce this website. It remains to be seen whether the error rate from this automated approach will be acceptable, so I encourage you to double-check the data and calculations before relying on the scores published here.</p>
+<p>The system proposed in the Berkeley report assumed that governments publish financial statements under generally accepted accounting principles (GAAP). Many local governments in several states do not follow GAAP, so I asked Claude to develop <a href="https://fiscalhealth.publicsectorcredit.org/#method">an alternate scoring system</a> for those filers.</p>
+<p>As the quality of AI tools improves and our understanding of how to use them evolves, I expect to use them to further refine the scoring systems on this site. Ultimately, AI tools should be able to evaluate qualitative inputs, adjust the ratio-based entity scores, and produce scores for individual bond issues.</p>
+<p>Thanks for using the site. Please send your feedback to me at <a href="mailto:marc@publicsectorcredit.org?subject=Fiscal%20Health%20Scores%20feedback">marc@publicsectorcredit.org</a>.</p>
+</div></main>
+</body>
+</html>

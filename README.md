@@ -7,6 +7,7 @@ An interactive map of FY2025 fiscal health scores for 8361 US cities, counties a
 ## Files
 
 - `index.html` – the whole app (HTML, CSS and JavaScript; loads D3 7.8.5 and topojson 3.0.2 from cdnjs).
+- `about.html` – About page, written by Marc Joffe and linked from the map.
 - `late-filers.html` and `late-filers.json` – "Suspected Late Filers": cities and counties of 50,000 or more residents with no FY2025 audit found, first compiled on Dec. 24, 2026 (67 governments). `scripts/weekly.py` takes a government off the list when its 2025 report turns up.
 - `scripts/weekly.py` – the weekly update: reads new reports in the archive, scores those whose figures all tie out, and updates the late filers list. See `WEEKLY.md`.
 - `data/reference_unscored.json.gz`, `data/county_jobs.csv` – home values, map positions, populations and county employment that `weekly.py` uses for governments not yet on the map.
