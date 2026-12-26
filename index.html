@@ -219,7 +219,7 @@ footer .wrap{padding-bottom:64px}
 <footer class="band">
   <div class="wrap">
     <p><strong>Demonstration project:</strong> inputs have not been fully checked and should not be relied upon. Questions or corrections: <a href="mailto:marc@publicsectorcredit.org" style="color:inherit">marc@publicsectorcredit.org</a>.</p>
-    <p>Method: five metrics scored linearly between a zero-point and a full-point value and capped (Warning Signs method): unrestricted net position / expenses (20), long-term liabilities / revenues (30), General Fund committed + assigned + unassigned balance / GF expenditures (30), one-year home value change (10) and one-year county employment change (10). The 965 governments that do not report under GAAP are scored on <a href="#method" style="color:inherit">four different indicators</a>.</p>
+    <p>Method: five metrics scored linearly between a zero-point and a full-point value and capped (Warning Signs method): unrestricted net position / expenses (20), long-term liabilities / revenues (30), General Fund committed + assigned + unassigned balance / GF expenditures (30), one-year home value change (10) and one-year employment change (10). The 965 governments that do not report under GAAP are scored on <a href="#method" style="color:inherit">four different indicators</a>.</p>
     <p>Sources: annual financial reports of cities, towns, villages, boroughs, counties, parishes and townships for fiscal years ending in 2025 (California entities from the supplied extraction file; others hand- or script-extracted from acfrs.reason.org, plus a supplied fiscal-health-inputs.csv for the CSV additions), Zillow Home Value Index, and BLS Local Area Unemployment Statistics. Kansas and New Jersey: 2025 regulatory-basis reports, and New Jersey Division of Taxation equalized valuations for 2022 and 2025. Other non-GAAP states: 2025 cash-basis or regulatory reports and, where noted, state retirement system reports. Puerto Rico: municipio financial statements for the year ended June 30, 2025, and the FHFA house price index for the whole island, because Zillow does not cover it. Six municipios (Cataño, Cayey, Guayama, Salinas, Toa Alta and Vega Baja) do not report a pension liability; we estimate it from their retiree benefit payments, and their pages say so. Big cities are those with a 2024 Census population of 100,000 or more. The smaller-cities sample was extracted more lightly than the large-city sample, and CSV figures are used as supplied, except that for 233 CSV entities lacking long-term liabilities those were extracted by script from the ACFR's Statement of Net Position and not individually reviewed.</p>
   <p id="center">This site is a project of the <a href="https://projects.propublica.org/nonprofits/organizations/465149449" style="color:inherit">Center for Municipal Finance</a>, a 501(c)(3) nonprofit in Walnut Creek, California.</p>
   </div>
@@ -234,7 +234,7 @@ const P=[
  {name:'Long-term liabilities / revenues',w:30,min:2.5,max:0.5,fmt:'x'},
  {name:'GF reserves / GF expenditures',w:30,min:0.02,max:0.32,fmt:'pct'},
  {name:'Home value change',w:10,min:-0.07,max:0.03,fmt:'pct'},
- {name:'County employment change',w:10,min:-0.1,max:0,fmt:'pct'}];
+ {name:'Employment change',w:10,min:-0.1,max:0,fmt:'pct'}];
 const PA={
  KS:[{name:'Liabilities / total receipts',w:40,min:2.5,max:0.1,fmt:'x'},{name:'General Fund cash / General Fund spending',w:40,min:0.02,max:0.4,fmt:'pct'},P[3],P[4]],
  CB:[{name:'Liabilities / total revenue',w:40,min:2.5,max:0.1,fmt:'x'},{name:'General Fund balance / General Fund spending',w:40,min:0.02,max:0.4,fmt:'pct'},P[3],P[4]],
@@ -256,8 +256,8 @@ const ABOUT=[
   'What it measures: the change in the typical home value over the year that ended in the last month of the fiscal year, from the Zillow Home Value Index. If Zillow has no figure for a place, we use its county. Zillow does not cover Puerto Rico, so all municipios use one island-wide index from the Federal Housing Finance Agency.',
   'Why it matters: property taxes are a main source of local revenue, and home values show where the tax base is heading.',
   'Reading it: a gain of 3% or more earns full points. A sharp drop can mean weaker tax revenue in later years. This indicator describes the local economy, not how the government is managed.']},
- {s:'county employment',t:[
-  'What it measures: the change in the number of employed residents in the county over the same 12 months, from the Bureau of Labor Statistics.',
+ {s:'employment',t:[
+  'What it measures: the change in the number of employed residents over the same 12 months, from the Bureau of Labor Statistics. It is measured in the municipality itself where the Bureau publishes that, otherwise in its county.',
   'Why it matters: more people working supports sales and income tax revenue and lowers demand for assistance.',
   'Reading it: steady or growing employment earns full points. For a city or township, this is the figure for its whole county.']}];
 const ABA={
@@ -508,7 +508,7 @@ function route(){
 $('samples').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;sample=t.dataset.s;for(const x of $('samples').children)x.setAttribute('aria-pressed',x===t);refresh()});
 $('bands').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;on[t.dataset.b]=!on[t.dataset.b];t.setAttribute('aria-pressed',on[t.dataset.b]);refresh()});
 $('altchip').addEventListener('click',ev=>{alt=!alt;ev.currentTarget.setAttribute('aria-pressed',alt);refresh()});
-$('mrows').innerHTML=[['Liabilities compared with revenue',PA.KS[0]],['Fund balance compared with spending',PA.KS[1]],['Home value change, one year (all states but New Jersey)',PA.KS[2]],['Taxable property value change, 2022 to 2025 (New Jersey only)',PA.NJ[2]],['County employment change, one year',PA.KS[3]]].map(([n,p])=>`<tr style="cursor:default"><td>${n}</td><td class="n">${p.w}</td><td class="n">${fmtR(p.min,p.fmt)}</td><td class="n">${fmtR(p.max,p.fmt)}</td></tr>`).join('');
+$('mrows').innerHTML=[['Liabilities compared with revenue',PA.KS[0]],['Fund balance compared with spending',PA.KS[1]],['Home value change, one year (all states but New Jersey)',PA.KS[2]],['Taxable property value change, 2022 to 2025 (New Jersey only)',PA.NJ[2]],['Employment change, one year',PA.KS[3]]].map(([n,p])=>`<tr style="cursor:default"><td>${n}</td><td class="n">${p.w}</td><td class="n">${fmtR(p.min,p.fmt)}</td><td class="n">${fmtR(p.max,p.fmt)}</td></tr>`).join('');
 $('sort').addEventListener('change',ev=>{so=+ev.target.value;list()});
 $('heads').addEventListener('click',ev=>{const t=ev.target.closest('th');if(!t)return;const k=t.dataset.k;so=SORTS.findIndex(s=>s[0]===k&&s[1]===(SORTS[so][0]===k?-SORTS[so][1]:k==='pop'?-1:1));list()});
 $('dbody').addEventListener('click',ev=>{const t=ev.target.closest('.i');if(!t)return;const o=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o);$(t.getAttribute('aria-controls')).hidden=!o});
