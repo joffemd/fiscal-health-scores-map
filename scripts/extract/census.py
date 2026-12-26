@@ -14,9 +14,18 @@ for u in U:
     k=nz(u['base']); BY[(u['st'],k,u['t'])].append(u)
     k2=nz(re.sub(r'\s+(CITY|TOWN|VILLAGE|BOROUGH|TOWNSHIP)$','',u['base'],flags=re.I))
     if k2!=k: BY[(u['st'],k2,u['t']+'x')].append(u)
+# file names that differ from the Census name: combined city-county governments and odd spellings
+ALIAS=[('GA',r'athens.*clarke','ATHENS-CLARKE COUNTY'),('KS',r'wyandotte county and kansas','WYANDOTTE COUNTY AND KANSAS CITY'),('KY',r'louisville.*jefferson','LOUISVILLE-JEFFERSON COUNTY'),
+ ('HI',r'honolulu','HONOLULU'),('LA',r'east baton rouge|^baton rouge','BATON ROUGE-EAST BATON ROUGE'),('LA',r'lafayette.*(consolidated|city-parish)|city-parish of lafayette','LAFAYETTE'),('LA',r'terrebonne','TERREBONNE'),
+ ('TN',r'lynchburg.*moore|^moore county','LYNCHBURG-MOORE COUNTY'),('TN',r'nashville','NASHVILLE-DAVIDSON COUNTY'),('TN',r'hartsville|trousdale','HARTSVILLE-TROUSDALE COUNTY'),('MT',r'butte.*silver','BUTTE-SILVER BOW'),
+ ('CO',r'county of broomfield','BROOMFIELD'),('CO',r'county of denver','DENVER'),('CO',r'^creede','CITY OF CREEDE'),('CO',r'^ca.on city','CANON'),('NC',r'cajahs? mountain','CAJAH MOUNTAIN'),('MI',r'grosse pointe shores','VILLAGE OF GROSSE POINTE SHORES'),
+ ('FL',r'^islamorada','ISLAMORADA'),('IL',r'city of galesburg township','GALESBURG CITY')]
 def find(st,name,county=None,want=None):
     """returns list of census units. want: 'c' county, 'm' municipality, 't' township"""
-    n=name.strip(); n=re.sub(r'\b(consolidated government|unified government|metropolitan government|metro government|urban county government|urban county)\b','',n,flags=re.I).strip(' ,-')
+    n=re.sub(r'^the (city|town|village) of ','',name.strip(),flags=re.I); n=re.sub(r'\s+(plt|plantation)$','',n,flags=re.I) if st=='ME' else n
+    for q,rx,base in ALIAS:
+        if q==st and re.search(rx,n,re.I): return [u for u in U if u['st']==st and u['base']==base]
+    n=re.sub(r'\b(consolidated government|unified government|metropolitan government|metro government|urban county government|urban county)\b','',n,flags=re.I).strip(' ,-')
     cty=re.search(r'\b(county|parish|borough)\b',n,re.I) if (re.search(r'\b(county|parish)\b',n,re.I) or st=='AK') else None
     tw=re.search(r'\b(charter\s+)?(township|twp)\b',n,re.I)
     b=nz(re.sub(r'\b(county|parish|(charter )?township|twp)\b','',n,flags=re.I) if cty or tw else n)

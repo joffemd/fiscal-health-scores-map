@@ -16,7 +16,8 @@ HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(
 def tool(name,*places):
     p=shutil.which(name)
     return p or next((q for q in places if os.path.exists(q)),None)
-PDF=os.environ.get('PDFTOTEXT') or tool('pdftotext',r'C:\poppler\poppler-26.09.0\Library\bin\pdftotext.exe',r'C:\Program Files\poppler\Library\bin\pdftotext.exe')
+POP=[q for q in (r'C:\poppler\poppler-26.09.0\Library\bin\pdftotext.exe',r'C:\Program Files\poppler\Library\bin\pdftotext.exe') if os.path.exists(q)]
+PDF=os.environ.get('PDFTOTEXT') or (POP+[None])[0] or tool('pdftotext')  # Poppler first: the pdftotext that comes with Git loses the columns
 OFFICE=tool('soffice',r'C:\Program Files\LibreOffice\program\soffice.exe',r'C:\Program Files (x86)\LibreOffice\program\soffice.exe')
 if PDF: os.environ['PDFTOTEXT']=PDF
 from filenames import BAD,clean
@@ -24,9 +25,9 @@ from census import U,find,STN,REPO
 from identify import ident,altok
 import run_archive as ra
 REPO=os.path.normpath(REPO); D=lambda *a: os.path.join(REPO,*a)
-K=('unp','exp','rev','ltl','gfx','asg','una')
-LABEL=dict(unp='unrestricted net position',exp='expenses',rev='revenues',ltl='long-term liabilities',gfx='General Fund expenditures',asg='General Fund assigned',una='General Fund unassigned')
-INP=dict(unp='Unrestricted net position',exp='Gov-wide expenses',rev='Gov-wide revenues',ltl='Total long-term liabilities',gfx='GF expenditures',asg='GF assigned',una='GF unassigned')
+K=('unp','exp','rev','ltl','gfx','asg','una','com')
+LABEL=dict(unp='unrestricted net position',exp='expenses',rev='revenues',ltl='long-term liabilities',gfx='General Fund expenditures',asg='General Fund assigned',una='General Fund unassigned',com='General Fund committed')
+INP=dict(unp='Unrestricted net position',exp='Gov-wide expenses',rev='Gov-wide revenues',ltl='Total long-term liabilities',gfx='GF expenditures',asg='GF assigned',una='GF unassigned',com='GF committed')
 MO=['','January','February','March','April','May','June','July','August','September','October','November','December']
 UP={u['pid']:u for u in U}; USED=set()
 TODAY=datetime.date.today(); NICE=f'{MO[TODAY.month]} {TODAY.day}, {TODAY.year}'
@@ -40,28 +41,38 @@ def tied(r):
     for k in K:
         if ok.get(k) and v.get(k) is not None: o[k]=v[k]
     a=altok(r)
+    if a and any(re.match(r'\W*total\s+(general|taxes|rev|assets|net\b|component|liab)',l,re.I) and f'{round(a[0]):,}' in l for l in r.get('so') or []): a=None   # total general revenues is not an expense total
     if a and not('exp' in o and 'rev' in o): o['exp'],o['rev']=a[0],a[0]+a[1]
     L=r.get('L'); o.pop('ltl',None)
-    if isinstance(L,dict) and L['tie'] and L['al']: o['ltl']=L['nar']
+    if isinstance(L,dict) and L['tie'] and L['al']: o['ltl']=L['ltl']
     return o
 def judge(r):
-    """returns (values, problems). A figure is used only if it ties to a statement total, and never if the two readers disagree."""
-    a=tied(r); b={k:x for k,x in (r.get('B') or {}).items() if k in K and x is not None}; v={}; bad=[]
+    """returns (values, problems). A figure is used only if it ties to a statement total, and never if two tied readings disagree.
+    The third reader (third.py) checks more arithmetic than the other two, so it settles a figure the second one reads differently."""
+    a=tied(r); b={k:x for k,x in (r.get('B') or {}).items() if k in K and x is not None}; v={}; bad=[]; t={k:x for k,x in ((r.get('T') or {}).get('v') or {}).items() if k in K}
+    same=lambda x,y: x is None or abs(x-y)<=2
     for k in K:
-        x,y=a.get(k),b.get(k)
+        x,y,w=a.get(k),b.get(k),t.get(k)
+        if w is not None:
+            for q in (x,y):
+                if q is not None and abs(q)==1000*abs(w) and w: w=q   # one reading missed 'in thousands'
+            if same(x,w) or x*1000==w: v[k]=w
+            else: bad.append(f'two readings of {LABEL[k]} differ ({x:,.0f} and {w:,.0f})')
+            continue
         if x is not None and y is not None and abs(x-y)>2: bad.append(f'two readings of {LABEL[k]} differ ({x:,.0f} and {y:,.0f})')
         z=x if x is not None else y
         if z is None: bad.append(f'{LABEL[k]} did not tie to a statement total')
         else: v[k]=z
     if isinstance(r.get('L'),dict) and any(k in 'LB' and re.match(r'total (current|liabil)',l,re.I) for k,l,_ in r['L'].get('cls') or []): bad.append('current liabilities could not be split from long-term liabilities')
-    if r['s'].startswith('mode'): bad.append('the statement layout is unusual')
+    if r['s'].startswith('mode') and not('unp' in t and 'exp' in t): bad.append('the statement layout is unusual')
     q=r.get('part') or {}; near=lambda k,name: v.get(k) is not None and any(abs(x*m-v[k])<=2*m for x in q.get(name) or [] for m in (1,1000))
-    if near('exp','mda') or q.get('biz') and near('exp','gov'): bad.append('expenses may leave out business-type activities')
-    if near('gfx','bud'): bad.append('General Fund expenditures may be a budget figure')
+    if 'exp' in t: pass
+    elif near('exp','mda') or q.get('biz') and near('exp','gov'): bad.append('expenses may leave out business-type activities')
+    if near('gfx','bud') and 'gfx' not in t: bad.append('General Fund expenditures may be a budget figure')
     if not bad:
         if min(v['exp'],v['gfx'],v['rev'])<=0: bad.append('a total that must be above zero is not')
         elif not .4<v['rev']/v['exp']<2.5: bad.append('revenues and expenses are far apart')
-        elif v['ltl']/v['rev']>5 or v['ltl']<0 or abs(v['unp'])/v['exp']>8 or (v['asg']+v['una'])/v['gfx']>10 or v['exp']<v['gfx']*.5: bad.append('a ratio is far outside the usual range')
+        elif v['ltl']/v['rev']>5 or v['ltl']<0 or abs(v['unp'])/v['exp']>8 or (v['asg']+v['una']+v['com'])/v['gfx']>10 or v['exp']<v['gfx']*.5: bad.append('a ratio is far outside the usual range')
     return v,bad
 def read(a):
     try: return ra.one(a)
@@ -80,7 +91,15 @@ def reference():
     j=json.loads(gzip.open(D('data','reference_unscored.json.gz')).read().decode())
     for g in j['governments']:                      # the Census list leaves out a "City" that is part of these names
         if (g['st'],g['name']) in (('TX','Gun Barrel'),('CA','Sand')): g['name']+=' City'
-    return {g['pid']:g for g in j['governments']},{(a,b):x for a,b,x in j['counties']}
+    CO={(a,b):x for a,b,x in j['counties']}; Z={}
+    for e in rj('entities.json'): Z.setdefault((e['st'],e['region']),[]).append((e['lat'],e['lon']))
+    for k,c in CO.items():                          # Connecticut's planning regions have no position of their own
+        if not c.get('loc') and len(Z.get(k,()))>2: c['loc']=[round(sum(p[i] for p in Z[k])/len(Z[k]),4) for i in (0,1)]
+    return {g['pid']:g for g in j['governments']},CO
+def named(st,f):
+    """(name, possible Census governments) for a file name"""
+    f1=re.sub(r'\s*\(Report \d+\)|(?<=2025) \(\d\) 2025(?=\.pdf)','',f); s,n=clean(f1); q=re.match(r'^(.+?) \(([^)]+? (?:County|Parish|Region))\)',f1[3:]); m=re.match(r'^(.*\b(?:township|town|city|village)\b),\s*(.+ county)$',n,re.I); h=find(st,q.group(1),q.group(2)) if q else find(s,m.group(1),m.group(2)) if m else find(s,n)
+    return n,h
 def jobs(need):
     """county employment for (fips, month), from data/county_jobs.csv, then the BLS public API"""
     p=D('data','county_jobs.csv'); J={(x['fips'],int(x['month'])):(int(x['jobs_2024']),int(x['jobs_2025'])) for x in csv.DictReader(open(p,encoding='utf-8'))}
@@ -102,7 +121,7 @@ def jobs(need):
 # ---------- scoring ----------
 PRM=[(20,-.2,1),(30,2.5,.5),(30,.02,.32),(10,-.07,.03),(10,-.1,0)]
 def score(v,hv,em):
-    rt=[v['unp']/v['exp'],v['ltl']/v['rev'],(v['asg']+v['una'])/v['gfx'],hv[1]/hv[0]-1,em[1]/em[0]-1]
+    rt=[v['unp']/v['exp'],v['ltl']/v['rev'],(v['asg']+v['una']+(v.get('com') or 0))/v['gfx'],hv[1]/hv[0]-1,em[1]/em[0]-1]
     pt=[min(max(0,(q-lo)/((hi-lo)/w)),w) for q,(w,lo,hi) in zip(rt,PRM)]
     return rt,pt,round(sum(pt),1)
 def prepare(rows,G,CO):
@@ -130,7 +149,7 @@ def add(rows):
     for r in sorted(rows,key=lambda r:(r['g']['st'],r['g']['name'])):
         g=r['g']
         if (g['st'],g['name'].lower()) in have: print('already on the map:',g['st'],g['name']); continue
-        have.add((g['st'],g['name'].lower())); k+=1; v={q:round(r['v'][q]) for q in K}; m,d,_=r['fye']; mon=f'{MO[m][:3]} 2024 to {MO[m][:3]} 2025'; hand=r.get('hand')
+        have.add((g['st'],g['name'].lower())); k+=1; v={q:None if r['v'].get(q) is None else round(r['v'][q]) for q in K}; m,d,_=r['fye']; mon=f'{MO[m][:3]} 2024 to {MO[m][:3]} 2025'; hand=r.get('hand')
         z={INP[q]:v[q] for q in K}|{'ZHVI start':r['hv'][0],'ZHVI end':r['hv'][1],'Employment start':r['em'][0],'Employment end':r['em'][1]}
         val={'State':g['st'],'Entity':g['name'],'Type':g['type'],'Population':g['pop'],'Employment region':g['region'],'Fiscal year end':f'{MO[m]} {d}, 2025','FYE month':f'2025-{m:02d}','Change months':mon,'LTL method':'snp_line_items_direct' if hand else 'snp_line_items_recheck','Source ACFR file':r['file'],'ACFR pages used':r['pages'],'Home value source':r['src']}|z
         for h,q in val.items(): ws.cell(k,H[h]).value=q
@@ -171,7 +190,7 @@ def recalc(X,E):
 def counts(n0,E):
     n=len(E); c=C.Counter(e['cat'] for e in E); h=open(D('index.html'),encoding='utf-8').read().replace(f'{n0:,}',f'{n:,}'); open(D('index.html'),'w',encoding='utf-8',newline='\n').write(h)
     r=open(D('README.md'),encoding='utf-8').read()
-    r=re.sub(r'scores for \d+ US cities, counties and townships \(\d+ Big Cities, \d+ Small Cities, \d+ Counties and \d+ Townships\)',f"scores for {n} US cities, counties and townships ({c['Big City']} Big Cities, {c['Small City']} Small Cities, {c['County']} Counties and {c['Township']} Townships)",r); open(D('README.md'),'w',encoding='utf-8',newline='\n').write(r)
+    r=re.sub(r'scores for \d+ US cities, towns, villages, boroughs, counties, parishes and townships \(\d+ Big Cities, \d+ Small Cities, \d+ Counties and \d+ Townships\)',f"scores for {n} US cities, towns, villages, boroughs, counties, parishes and townships ({c['Big City']} Big Cities, {c['Small City']} Small Cities, {c['County']} Counties and {c['Township']} Townships)",r); open(D('README.md'),'w',encoding='utf-8',newline='\n').write(r)
 
 # ---------- late filers ----------
 def latepid(x):
@@ -223,7 +242,7 @@ def main():
                 p=os.path.join(root,st,f); size=str(os.path.getsize(p))
                 if (st,size) in old and not a.again: c['seen before']+=1; continue
                 if BAD.search(f[3:]): c['special-purpose']+=1; continue
-                f1=re.sub(r'\s*\(Report \d+\)|(?<=2025) \(\d\) 2025(?=\.pdf)','',f); s,n=clean(f1); q=re.match(r'^(.+?) \(([^)]+? (?:County|Parish|Region))\)',f1[3:]); m=re.match(r'^(.*\b(?:township|town|city|village)\b),\s*(.+ county)$',n,re.I); h=find(st,q.group(1),q.group(2)) if q else find(s,m.group(1),m.group(2)) if m else find(s,n)
+                n,h=named(st,f)
                 if f in USED or h and all(u['pid'] in done for u in h): c['already on the map']+=1; continue
                 L.append(((p,st,n,[u['pid'] for u in h if u['pid'] not in done][:12]),size))
         L=L[:a.limit]; print(dict(c),'files to read:',len(L),flush=True); size={os.path.basename(x[0][0])+x[0][1]:x[1] for x in L}; R=[]
