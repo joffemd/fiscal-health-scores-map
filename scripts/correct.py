@@ -5,6 +5,7 @@
 FILE is JSON: {"fix":[{"st":"GA","name":"Monroe County","file":"GA Monroe County 2025.pdf","page":"8, 9, 10, 12","basis":"why",
 "fye":"2025-12-31","unp":0,...}], "remove":[{"st":"OH","name":"Lorain County","why":"reason"}]}
 A fix gives only the figures that change (keys as in WEEKLY.md). Give "fye" only if the fiscal year end changes. Scores are recalculated
+"notes" in a fix, or among the values of "other", replaces the source notes shown on the public page.
 "other" and "reviews" come from the reviewer page: "other" gives any input under its entities.json name ("values"), for every scoring system,
 and "reviews" marks governments that a person has checked. Scores are recalculated
 with weekly.py's formula, each change is listed on the Corrections sheet, and the row of a removed government is left blank."""
@@ -27,6 +28,11 @@ def rescore(e):
 def main():
     a=[x for x in sys.argv[1:] if x!='--save']; save='--save' in sys.argv; Q=json.load(open(a[0],encoding='utf-8')); E=w.rj('entities.json'); n0=len(E); X=w.D('data','FY2025_Fiscal_Health_Scores.xlsx'); wb=openpyxl.load_workbook(X)
     G,CO=w.reference(); day=w.NICE; cor=wb['Corrections']; aud=wb['Audit']
+    def note(e,s,r,H,x):
+        """replace the source notes, on the map and in the workbook; the old text goes to the Corrections sheet"""
+        old=e['notes']; e['notes']=x; h=next((h for h in ('Extraction notes','Notes') if h in H),None)
+        if h: s.cell(r,H[h]).value=x
+        return ('Source notes',old,x)
     def ent(q):
         z=[e for e in E if e['st']==q['st'] and e['name']==q['name'] and q.get('region',e['region'])==e['region']]; assert len(z)==1,('not one match',q,len(z)); return z[0]
     def row(e):
@@ -53,21 +59,25 @@ def main():
         assert len(rt)==len(e['ratio'])==5 and len(pt)==len(e['pts'])==5; e['ratio'],e['pts'],e['score']=rt,pt,sc
         for k in H:
             if k and k.startswith('LTL: ') and 'ltl' in q: s.cell(r,H[k]).value=None
+        N=[note(e,s,r,H,q['notes'])] if q.get('notes') else []
         e['notes']=(str(e['notes'] or '')+f" Corrected {day} from {q['file']}: {', '.join(c[0] for c in ch)}.").strip()
         if q.get('page'): e['pages']=q['page']
-        for k,x,y in ch: cor.append([e['st'],e['name'],s.title,r,k,x,y,old,sc,q['file'],q.get('page'),f"{q['basis']} ({day})"])
+        for k,x,y in ch+N: cor.append([e['st'],e['name'],s.title,r,k,x,y,old,sc,q['file'],q.get('page'),f"{q['basis']} ({day})"])
         aud.append([e['st'],e['name'],s.title,r,'Corrected',', '.join(c[0] for c in ch),None,old,sc]); print('corrected',e['st'],e['name'],old,'->',sc,ch)
     for q in Q.get('other',[]):
         e=ent(q); s,r,H=row(e); old=e['score']; ch=[]; assert (e.get('alt') or 'GAAP')==q['scoring'],('scoring system',q)
         for k,x in q['values'].items():
+            if k=='notes': continue
             if k=='pages': ch.append(('Report pages',e.get('pages'),x)); e['pages']=x; h=next((h for h in ('ACFR pages used','Report pages used') if h in H),None)
             else: assert k in e['inp'],('no such input',k); ch.append((k,e['inp'][k],x)); e['inp'][k]=x; h=COL[e['alt']][k] if e.get('alt') else k
             if h: s.cell(r,H[h]).value='Not disclosed' if x is None else x
-        e['ratio'],e['pts'],e['score']=rescore(e); sc=e['score']; e['notes']=(str(e['notes'] or '')+f" Corrected {day}: {', '.join(c[0] for c in ch)}.").strip()
-        for k,x,y in ch: cor.append([e['st'],e['name'],s.title,r,k,x,y,old,sc,q.get('file'),q.get('page'),f"{q['basis']} ({day})"])
-        print('corrected',e['st'],e['name'],old,'->',sc,ch)
+        e['ratio'],e['pts'],e['score']=rescore(e); sc=e['score']; N=[note(e,s,r,H,q['values']['notes'])] if q['values'].get('notes') else []
+        if ch: e['notes']=(str(e['notes'] or '')+f" Corrected {day}: {', '.join(c[0] for c in ch)}.").strip()
+        for k,x,y in ch+N: cor.append([e['st'],e['name'],s.title,r,k,x,y,old,sc,q.get('file'),q.get('page'),f"{q['basis']} ({day})"])
+        print('corrected',e['st'],e['name'],old,'->',sc,ch+N)
     for k in sorted({x['key'] for x in Q.get('reviews',[]) if not x.get('undone')}):
         z=[e for e in E if e['st']+'|'+e['name']==k]
+        if len(z)==1 and 'Reviewed by a person' in str(z[0]['notes']): continue      # an approved review stays in every later download
         if len(z)==1: z[0]['notes']=re.sub(r'\s*No figure was checked by a person\.','',str(z[0]['notes'] or ''))+f' Reviewed by a person {day}.'; print('reviewed',k)
         else: print('review not placed, name not unique on the map:',k)
     for q in Q.get('remove',[]):

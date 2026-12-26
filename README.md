@@ -240,6 +240,12 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **New rule.** Where BLS publishes employment for the municipality, that is used instead of the figure for its county. BLS covers places of about 25,000 people or more and all New England towns.
 - **Effect.** 2,189 governments now use their own employment. 143 scores changed, 72 up and 71 down, and no color changed. The largest changes are Cyr, ME (97.2 to 95.0), Beaver Cove, ME (98.6 to 96.9), Kingsbury, ME (98.4 to 100.0) and Bowerbank, ME (93.3 to 94.7). Most scores do not move because employment grew in both the municipality and its county, which earns full points either way.
 
+### December 26, 2026: source notes
+
+- **Outdated notes.** Notes for New York, NY, Wilmington, DE, Billings, MT, Albuquerque, NM, Casper, WY and Homer Township, IL were written before committed General Fund balances counted, and now say that they do. No score changed. New York still gets no points for this indicator, because its committed balance is 1.8% of spending and points begin at 2%.
+- **Corrected.** Paradise Township, IL now counts its committed balance of $7,231. Its score stays at 100.
+- **Reviewers.** Source notes can be edited on the reviewer page. `scripts/correct.py` applies the approved text and keeps the old text on the Corrections sheet.
+
 ## Links to the reports
 
 A government's page has a "View the financial report (PDF)" button when its report is in the project's shared OneDrive folder. `scripts/links.py` picks the file and links it only if at least two of the published figures for that government appear in it (read by text recognition when the PDF is a scan). A few scans that could not be read are linked by file name alone. On December 25, 2026, all 8,854 governments had a link. The result of the check for every government is in `data/link_check.json`, and `data/reports_needed.csv` lists the governments without a link.

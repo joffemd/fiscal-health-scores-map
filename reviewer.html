@@ -41,8 +41,9 @@ main{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:18px;padding
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px}
 .field{display:grid;grid-template-columns:1fr 170px;gap:10px;align-items:center;margin-bottom:6px}
 .field input{text-align:end;font-variant-numeric:tabular-nums}
-.field.chg input{background:var(--chg)}
-.field.err input{border-color:var(--bad)}
+.field.full{grid-template-columns:1fr;margin-top:16px}
+.field.chg input,.field.chg textarea{background:var(--chg)}
+.field.err input,.field.err textarea{border-color:var(--bad)}
 .was{grid-column:1/-1;font-size:13px;color:var(--mute);text-align:end;margin-top:-4px}
 table{border-collapse:collapse;width:100%}
 td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
@@ -109,8 +110,11 @@ let E=[],REP={files:{}},BY={},open=[],ticks=new Set();
 function index(){BY={};for(const r of Store.all())(BY[r.key]??=[]).push(r)}
 const live=e=>(BY[key(e)]||[]).filter(r=>r.state!=='undone');
 const sig=e=>live(e).map(r=>r.id).join();
+const TX={pages:'Report pages',notes:'Source notes'},tidy=s=>String(s??'').replace(/\s*No figure was checked by a person\./,'').trim();
+// notes grow when a correction is published, so an edit still applies if text was only added after the part it replaced
+const noteNow=(cur,[a,b])=>{const c=tidy(cur),o=tidy(a),n=tidy(b);return c===o?b:o&&c.startsWith(o)&&!c.startsWith(n)?n+c.slice(o.length):null};
 // a saved change counts only while the figure it replaced is still in use, so it stops counting once it is published
-function now(e,L=live(e)){const I={...e.inp},v={};let pages=e.pages??null;for(const r of L)for(const[k,c]of Object.entries(r.changes)){if((k==='pages'?pages:I[k]??null)!==(c[0]??null))continue;v[k]=c[1];if(k==='pages')pages=c[1];else I[k]=c[1]}return{I,pages,v,...calc(e.alt,I)}}
+function now(e,L=live(e)){const I={...e.inp},v={};let pages=e.pages??null,notes=e.notes??null;for(const r of L)for(const[k,c]of Object.entries(r.changes)){if(k==='notes'){const t=noteNow(notes,c);if(t!==null)notes=v.notes=t;continue}if((k==='pages'?pages:I[k]??null)!==(c[0]??null))continue;v[k]=c[1];if(k==='pages')pages=c[1];else I[k]=c[1]}return{I,pages,notes,v,...calc(e.alt,I)}}
 const shares=(a,b)=>Object.keys(a.changes).some(k=>k in b.changes);
 function parse(s){let t=s.replace(/[$,\s]/g,'').replace(/−/g,'-');if(!t)return null;if(/^\(.*\)$/.test(t))t='-'+t.slice(1,-1);return /^-?\d*\.?\d+$/.test(t)?+t:NaN}
 function shown(){
@@ -130,35 +134,35 @@ function card(e){
   <div class="two"><div><h3>Scoring inputs</h3><br>${fields(e).map(([k,l])=>`<div class="field"><label for="f${e.id}-${esc(k)}">${l}</label><input id="f${e.id}-${esc(k)}" data-k="${esc(k)}" inputmode="decimal" value="${nf(c.I[k])}"><div class="was" hidden></div></div>`).join('')}
     <div class="field"><label for="p${e.id}">Report pages used</label><input id="p${e.id}" data-k="pages" value="${esc(c.pages)}"><div class="was" hidden></div></div></div>
    <div><h3>Score</h3><table><thead><tr><th>Indicator</th><th class="n">Value</th><th class="n">Points</th></tr></thead><tbody data-rows>${rows(c)}</tbody></table>
-    <p class="mute"><strong>Source notes:</strong> ${esc(e.notes||'None')}</p></div></div>
-  <label for="c${e.id}">Comment (required for a change)</label><textarea id="c${e.id}" rows="3" placeholder="Why you made the change, and where the figure is in the report"></textarea>
+    <div class="field full"><label for="n${e.id}">Source notes (shown on the public page)</label><textarea id="n${e.id}" data-k="notes" rows="9">${esc(c.notes)}</textarea><div class="was" hidden></div></div></div></div>
+  <label for="c${e.id}">Comment (required for a change)</label><textarea id="c${e.id}" data-c rows="3" placeholder="Why you made the change, and where the figure is in the report"></textarea>
   <div class="msg" role="alert"></div><div class="bar"><button class="main" data-save disabled>Save change</button><button data-ok>Checked, no change needed</button><button data-reset disabled>Discard edits</button></div>
-  ${H.length?`<h3>History</h3><ul class="hist">${H.map(r=>`<li><div class="${r.state==='undone'?'un':''}"><strong>${esc(r.who)}</strong>, ${new Date(r.at).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})}: ${Object.keys(r.changes).length?Object.entries(r.changes).map(([k,[a,b]])=>`${k==='pages'?'Pages':esc(LAB[e.alt||'GAAP'][k]||k)} from ${k==='pages'?esc(a??'blank'):nf(a)||'blank'} to ${k==='pages'?esc(b):nf(b)||'blank'}`).join('; ')+`. Score ${r.from.toFixed(1)} to ${r.to.toFixed(1)}.`:'Checked, no change.'} ${esc(r.comment)}</div>${r.state==='undone'?`<span class="mute">Undone by ${esc(r.by)}</span>`:`${r.state==='pending'?'<span class="tag">waiting for approval</span> ':r.state==='approved'?`<span class="mute">Approved by ${esc(r.by)}</span> `:''}${r.state==='pending'&&ME.approver?`<button data-approve="${r.id}">Approve</button> `:''}${ME.approver||r.uid===ME.uid&&r.state!=='approved'?`<button data-undo="${r.id}">Undo</button>`:''}`}</li>`).join('')}</ul>`:''}</article>`}
+  ${H.length?`<h3>History</h3><ul class="hist">${H.map(r=>`<li><div class="${r.state==='undone'?'un':''}"><strong>${esc(r.who)}</strong>, ${new Date(r.at).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})}: ${Object.keys(r.changes).length?Object.entries(r.changes).map(([k,[a,b]])=>`${k==='notes'?`Source notes now “${esc(b)}”`:`${esc(TX[k]||LAB[e.alt||'GAAP'][k]||k)} from ${k==='pages'?esc(a??'blank'):nf(a)||'blank'} to ${k==='pages'?esc(b):nf(b)||'blank'}`}`).join('; ')+`. Score ${r.from.toFixed(1)} to ${r.to.toFixed(1)}.`:'Checked, no change.'} ${esc(r.comment)}</div>${r.state==='undone'?`<span class="mute">Undone by ${esc(r.by)}</span>`:`${r.state==='pending'?'<span class="tag">waiting for approval</span> ':r.state==='approved'?`<span class="mute">Approved by ${esc(r.by)}</span> `:''}${r.state==='pending'&&ME.approver?`<button data-approve="${r.id}">Approve</button> `:''}${ME.approver||r.uid===ME.uid&&r.state!=='approved'?`<button data-undo="${r.id}">Undo</button>`:''}`}</li>`).join('')}</ul>`:''}</article>`}
 function draw(){index();$('cards').innerHTML=open.length?open.map(i=>card(E[i])).join(''):'<div class="card"><h2>Pick a government to review</h2><p>Choose a name on the left to open one, or tick several and choose <strong>Open ticked</strong>.</p></div>';list()}
 function read(a){
   const e=E[a.dataset.id],c=now(e),I={...c.I},ch={};let bad='';
   for(const x of a.querySelectorAll('[data-k]')){const k=x.dataset.k,F=x.closest('.field'),w=F.querySelector('.was');let v,err='';
-    if(k==='pages')v=x.value.trim()||null;else{v=x.value===nf(c.I[k])?c.I[k]:parse(x.value);const l=LAB[e.alt||'GAAP'][k];if(Number.isNaN(v))err=l+' is not a number.';else if(v==null&&!BLANK.includes(k))err=l+' cannot be blank.';else if(DEN.includes(k)&&v<=0)err=l+' must be more than zero.';else I[k]=v}
-    const old=k==='pages'?c.pages??null:c.I[k]??null,d=!err&&v!==old;if(d)ch[k]=[old,v];if(err)bad=bad||err;F.classList.toggle('chg',d);F.classList.toggle('err',!!err);w.hidden=!d;w.textContent=d?'was '+(k==='pages'?old??'blank':nf(old)||'blank'):''}
+    if(TX[k]){v=x.value.trim()||null;if(x.value===x.defaultValue)v=c[k]??null;else if(k==='notes'&&!v)err='Source notes cannot be blank.'}else{v=x.value===nf(c.I[k])?c.I[k]:parse(x.value);const l=LAB[e.alt||'GAAP'][k];if(Number.isNaN(v))err=l+' is not a number.';else if(v==null&&!BLANK.includes(k))err=l+' cannot be blank.';else if(DEN.includes(k)&&v<=0)err=l+' must be more than zero.';else I[k]=v}
+    const old=TX[k]?c[k]??null:c.I[k]??null,d=!err&&v!==old;if(d)ch[k]=[old,v];if(err)bad=bad||err;F.classList.toggle('chg',d);F.classList.toggle('err',!!err);w.hidden=!d;w.textContent=!d?'':k==='notes'?'changed':'was '+(k==='pages'?old??'blank':nf(old)||'blank')}
   return{e,c,I,ch,bad,n:calc(e.alt,I)}}
 function live2(a){const r=read(a),any=Object.keys(r.ch).length>0;a.querySelector('.msg').textContent=r.bad;if(!r.bad){a.querySelector('[data-new]').textContent=r.n.s.toFixed(1);a.querySelector('[data-rows]').innerHTML=rows(r.n)}
   a.querySelector('[data-save]').disabled=!any||!!r.bad;a.querySelector('[data-reset]').disabled=!any&&!r.bad;a.querySelector('[data-ok]').disabled=any||!!r.bad;return r}
 // compares the boxes with what the card first showed, so another person's save does not look like an edit
-const typed=a=>[...a.querySelectorAll('input[data-k],textarea')].some(x=>x.value!==x.defaultValue);
+const typed=a=>[...a.querySelectorAll('[data-k],[data-c]')].some(x=>x.value!==x.defaultValue);
 const dirty=()=>[...document.querySelectorAll('.card[data-id]')].some(typed);
 const go=ids=>{if(dirty()&&!confirm('You have edits that are not saved. Leave them?'))return;open=ids;draw();$('cards').scrollIntoView({block:'start'})};
 const FAIL='That was not saved. Check your connection and try again. If it keeps happening, your access may have changed.';
 // the card may have been drawn again while a save was under way
 const fail=(a)=>{const c=document.querySelector(`.card[data-id="${a.dataset.id}"]`);if(c){for(const b of c.querySelectorAll('button'))b.disabled=false;live2(c);c.querySelector('.msg').textContent=FAIL}};
 async function save(a,ok){
-  const r=live2(a),m=a.querySelector('.msg'),t=a.querySelector('textarea');
+  const r=live2(a),m=a.querySelector('.msg'),t=a.querySelector('[data-c]');
   if(r.bad)return;if(a.dataset.sig!==sig(r.e)){m.textContent='Someone else just saved a review of this government. Discard your edits to see it, then enter yours again.';a.querySelector('[data-reset]').disabled=false;return}
   if(!ok&&!t.value.trim()){m.textContent='Add a comment that explains the change.';t.focus();return}
   const B=[...a.querySelectorAll('button')];B.forEach(b=>b.disabled=true);
   try{await Store.add({key:key(r.e),changes:ok?{}:r.ch,comment:t.value.trim(),from:r.c.s,to:ok?r.c.s:r.n.s,state:ok?'checked':'pending'});one(a)}catch{fail(a)}}
 async function mark(a,id,state){
   const r=read(a),m=a.querySelector('.msg'),L=live(r.e),i=L.findIndex(x=>x.id===id);if(i<0)return;
-  if((r.bad||Object.keys(r.ch).length||a.querySelector('textarea').value.trim())&&!confirm('You have edits that are not saved. Leave them?'))return;
+  if((r.bad||Object.keys(r.ch).length||a.querySelector('[data-c]').value.trim())&&!confirm('You have edits that are not saved. Leave them?'))return;
   if(state==='undone'&&L.slice(i+1).some(x=>shares(x,L[i]))){m.textContent='A later review changed the same figure. Undo that one first.';return}
   if(state==='approved'&&L.slice(0,i).some(x=>x.state==='pending'&&shares(x,L[i]))){m.textContent='An earlier review changed the same figure. Approve or undo that one first.';return}
   try{await Store.set(id,state);one(a)}catch{fail(a)}}
@@ -176,8 +180,8 @@ $('export').onclick=()=>{const b=new Blob([JSON.stringify(exported(),null,1)],{t
 const SHORT={'Unrestricted net position':'unp','Gov-wide expenses':'exp','Gov-wide revenues':'rev','Total long-term liabilities':'ltl','GF expenditures':'gfx','GF committed':'com','GF assigned':'asg','GF unassigned':'una'};
 // "fix" is what scripts/correct.py reads. Changes it cannot apply yet are listed under "other".
 function exported(){const fix=[],other=[];index();for(const e of E){const L=live(e).filter(r=>r.state==='approved');if(!L.length)continue;const v=now(e,L).v,ks=Object.keys(v);if(!ks.length)continue;
-  const o={st:e.st,name:e.name,region:e.region,file:REP.files[key(e)]||'',basis:L.filter(r=>ks.some(k=>k in r.changes)).map(r=>`${r.who}: ${r.comment}`).join(' | ')};if(v.pages)o.page=v.pages;
-  if(!e.alt&&ks.every(k=>k==='pages'||SHORT[k])&&ks.some(k=>SHORT[k]))fix.push({...o,...Object.fromEntries(ks.filter(k=>SHORT[k]).map(k=>[SHORT[k],v[k]]))});else other.push({...o,scoring:e.alt||'GAAP',values:v})}
+  const o={st:e.st,name:e.name,region:e.region,file:REP.files[key(e)]||'',basis:L.filter(r=>ks.some(k=>k in r.changes)).map(r=>`${r.who}: ${r.comment}`).join(' | ')};if(v.pages)o.page=v.pages;if(v.notes)o.notes=v.notes;
+  if(!e.alt&&ks.every(k=>TX[k]||SHORT[k])&&ks.some(k=>SHORT[k]))fix.push({...o,...Object.fromEntries(ks.filter(k=>SHORT[k]).map(k=>[SHORT[k],v[k]]))});else other.push({...o,scoring:e.alt||'GAAP',values:v})}
   return{fix,other,reviews:RV.filter(r=>r.state==='approved'||r.state==='checked').map(({uid,...r})=>r)}}
 const repURL=(d,f)=>{const u=encodeURIComponent,dir=d.folder+'/'+f.slice(0,2);return `https://onedrive.live.com/?redeem=${btoa(d.share).replace(/=+$/,'')}&id=${u(dir+'/'+f)}&parent=${u(dir)}&listurl=${u(d.folder.split('/').slice(0,4).join('/'))}&migratedtospo=true&ga=1`};
 function openReport(ev,share){
