@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 9402 US cities, towns, villages, boroughs, counties, parishes and townships (337 Big Cities, 5976 Small Cities, 1783 Counties and 1306 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 9483 US cities, towns, villages, boroughs, counties, parishes and townships (337 Big Cities, 6047 Small Cities, 1786 Counties and 1313 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -210,6 +210,11 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 
 - **Added.** 40 more governments: 39 cities, towns and villages and 1 county (Des Moines County, IA), the most in Maine, Utah and North Carolina. Their total long-term liabilities could not be proven before. A new reading takes every line of the liabilities section and counts only if the lines add up to total liabilities. The lines were then looked over by hand, which corrected 16 of the 40. The map now shows 9,402 governments.
 - **Corrected.** The same reading confirmed the published long-term liabilities of 4,510 governments and found 7 totals that left out a landfill, leave, pension or claims line: Catron County, NM (81.8 to 80.6), Wellington, UT (52.6 to 51.2), Independence, MO (45.6 to 44.8), New Castle County, DE (59.3 to 59.1), and Estelline, SD, New Trier Township, IL and Normal Township, IL, whose scores did not change.
+
+### December 26, 2026: reports that lacked one item
+
+- **Added.** 81 more governments: 71 cities, towns and villages, 4 counties and 6 townships, the most in Louisiana, Tennessee and North Carolina. All but one figure had already been proven for each. The missing one was taken from the statement page and accepted only if it tied to the lines around it, for example expenses and the change in net position giving revenues. Every other figure was compared with its page again, which corrected 16 of the 81, plus two more after `scripts/columns.py` was run. The map now shows 9,483 governments: 8,346 scored by the standard method and 1,137 by the alternative one.
+- **Subtraction.** Two General Fund figures come from subtraction because the scan is unreadable: the unassigned balances of Palmer Lake, CO and Westbrook, ME.
 
 ## Links to the reports
 
