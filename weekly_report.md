@@ -476,7 +476,7 @@ Saved.
 - Falkland, NC: 96.6 (population 48; NC Falkland 2025.pdf)
 - Hassell, NC: 89.2 (population 47; NC Hassell 2025.pdf)
 
-## Read by hand (21)
+## Read by hand (24)
 
 - La Mirada, CA: 97.4 (population 46,367; CA La Mirada 2025.pdf)
 - La Puente, CA: 88.9 (population 36,670; CA La Puente 2025.pdf)
@@ -499,6 +499,9 @@ Saved.
 - Hornbeak, TN: 95.3 (population 505; TN Hornbeak 2025.pdf)
 - Sand City, CA: 95.9 (population 328; CA Sand City 2025.pdf)
 - Industry, CA: 66.8 (population 256; CA Industry 2025.pdf)
+- Cherokee County, AL: 66.5 (population 26,138; AL Cherokee County 2025.pdf)
+- Marengo County, AL: 49.5 (population 18,512; AL Marengo County 2025.pdf)
+- Pike County, AL: 66.9 (population 33,124; AL Pike County 2025.pdf)
 
 ## Corrected (3)
 
