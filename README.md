@@ -259,7 +259,7 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 
 ### December 26, 2026: first weekly recheck, and 11 larger cash-basis governments
 
-- **Weekly recheck.** The Clearinghouse and 27 of 28 state and other sources were checked again. Illinois was still running. The new reports gave 7 new governments, all in Alabama.
+- **Weekly recheck.** All 28 sources, the Clearinghouse and the state sites, were checked again. The new reports gave 7 new governments, all in Alabama.
 - **Added on the cash-basis method.** 11 governments with more than 10,000 people, from Lincoln County, SD (75,244) to Spencer, IA (11,418). The figures were read from the statements and notes. Debt, pension and leave figures come from the notes, because cash-basis statements leave them out.
 - **Still waiting.** Pettis County, MO, Grundy and Wayne Counties and Mokena, IL, Robertson County, TX and Carroll, IA have complete figures but no county employment yet. De Witt County, IL has no home value.
 
