@@ -25,9 +25,10 @@ def check(a):
         if n<2: t+=text(p,'-f','17'); n=words(t)
         if n>=2: return k,'opinion'
         x=re.sub(r'\s+',' ',t)
-        if len(x)>5000 and len(UN.findall(x))>=5 or re.search('have compiled the accompanying',x,re.I): return k,'label'
+        says=re.search(r"independent\s+auditor",x,re.I)      # then "unaudited" is only about the supplementary tables
+        if not says and len(x)>5000 and len(UN.findall(x))>=5 or re.search('have compiled the accompanying',x,re.I): return k,'label'
         blank=sum(len(re.findall('[A-Za-z]{3,}',q))<15 for q in pages[1:])   # pictures, and fonts that come out as symbols
-        return k,'look' if len(x)<5000 or blank or n or re.search(r'\ufffd{3}|\x03',x) else 'none'
+        return k,'look' if len(x)<5000 or blank or n or says or re.search(r'\ufffd{3}|\x03',x) else 'none'
     except Exception as e: return k,'look'
 def main():
     ap=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument('archive'); ap.add_argument('--save',action='store_true'); ap.add_argument('--minutes',type=float,default=600); ap.add_argument('--jobs',type=int,default=max(1,(os.cpu_count() or 2)-1)); a=ap.parse_args()

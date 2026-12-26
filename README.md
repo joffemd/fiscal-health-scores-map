@@ -166,7 +166,7 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **Added.** 492 governments: 471 by `scripts/weekly.py` and 21 read by hand, because the script could not tie every figure in those reports. The map now shows 8,851.
 - **Corrected.** Claremont, CA (its unrestricted net position is a deficit; 74.1 to 70.5), Sequatchie County, TN (revenues; the score is unchanged at 82.4) and Monroe County, GA (the earlier figures came from another entity's report; 52.7 to 82.7).
 - **Removed.** Lorain County, OH, because no FY2025 report for it was found.
-- **Unaudited data.** Reports without an auditor's opinion are scored, and the government's page and the list say that the score is based on unaudited data. `scripts/opinions.py` looks for the opinion in each linked report and records the result in `data/opinion_check.json`.
+- **Unaudited data.** Reports without an auditor's opinion are scored, and the government's page and the list say that the score is based on unaudited data. `scripts/opinions.py` looks for the opinion in each linked report and records the result in `data/opinion_check.json`. Twenty governments have the note: 18 in Arkansas, where the state's report labels the statements unaudited, plus Palm Bay, FL and Libby, MT, whose reports have no auditor's opinion.
 - **Not scored.** Milan, TN transferred out its utilities, which leaves negative revenues. In the Natchitoches, LA report, the printed unrestricted net position appears to include the city's capital assets.
 - **Late filers.** Methuen, MA and Grady County, OK came off the list. Grady County reports on a regulatory basis and is not scored.
 
