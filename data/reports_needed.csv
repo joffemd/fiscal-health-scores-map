@@ -2,7 +2,6 @@
 TX,Denton County,County,1045120,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 PA,Bucks County,County,650131,No matching file in General Purpose
 OH,Lorain County,County,322030,No matching file in General Purpose
-MD,Wicomico County,County,106329,No matching file in General Purpose
 AL,Lauderdale County,County,97502,No matching file in General Purpose
 NH,Nashua,Small City,91851,No matching file in General Purpose
 CA,Livermore,Small City,84867,No matching file in General Purpose
@@ -96,7 +95,6 @@ NE,Lexington,Small City,11205,No matching file in General Purpose
 CA,Hillsborough,Small City,11171,No matching file in General Purpose
 GA,Bacon County,County,11045,No matching file in General Purpose
 MT,Richland County,County,11028,No matching file in General Purpose
-TX,Clute,Small City,10893,No matching file in General Purpose
 WI,New Richmond,Small City,10879,No matching file in General Purpose
 CA,Piedmont,Small City,10816,No matching file in General Purpose
 MA,Hanson,Small City,10719,No matching file in General Purpose
@@ -118,7 +116,6 @@ WI,Altoona,Small City,9302,No matching file in General Purpose
 MT,Whitefish,Small City,9256,No matching file in General Purpose
 OH,Shelby,Small City,9238,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 NE,Gretna,Small City,9207,No matching file in General Purpose
-TX,Joshua,Small City,9146,No matching file in General Purpose
 AR,Beebe,Small City,9092,No matching file in General Purpose
 WI,Delavan,Small City,9055,No matching file in General Purpose
 WV,Charles Town,Small City,8869,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
@@ -229,7 +226,6 @@ ND,Eddy County,County,2309,No matching file in General Purpose
 MN,Excelsior,Small City,2296,No matching file in General Purpose
 AL,East Brewton,Small City,2251,No matching file in General Purpose
 MN,Howard Lake,Small City,2247,No matching file in General Purpose
-MN,Waverly,Small City,2241,No matching file in General Purpose
 TX,Canadian,Small City,2169,No matching file in General Purpose
 IL,Burgess Township,Township,2143,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 WI,Redgranite,Small City,2123,No matching file in General Purpose
