@@ -263,6 +263,11 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **Added on the cash-basis method.** 11 governments with more than 10,000 people, from Lincoln County, SD (75,244) to Spencer, IA (11,418). The figures were read from the statements and notes. Debt, pension and leave figures come from the notes, because cash-basis statements leave them out.
 - **Still waiting.** Pettis County, MO, Grundy and Wayne Counties and Mokena, IL, Robertson County, TX and Carroll, IA have complete figures but no county employment yet. De Witt County, IL has no home value.
 
+### December 26, 2026: late filers list checked
+
+- **Taken off.** McCracken and Scott Counties, KY. The state auditor posted both 2025 audits on December 1, on a search page that the collector did not read. It now reads that page, which gave 8 more Kentucky county audits. These counties report on the state's regulatory basis, so they are not on the map yet.
+- **Reworded.** Augusta-Richmond County, GA and Penobscot County, ME are past the federal date, but their state deadlines run to the end of the year.
+
 ## Links to the reports
 
 A government's page has a "View the financial report (PDF)" button when its report is in the project's shared OneDrive folder. `scripts/links.py` picks the file and links it only if at least two of the published figures for that government appear in it (read by text recognition when the PDF is a scan). A few scans that could not be read are linked by file name alone. On December 25, 2026, all 8,854 governments had a link. The result of the check for every government is in `data/link_check.json`, and `data/reports_needed.csv` lists the governments without a link.
