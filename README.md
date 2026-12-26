@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 9362 US cities, towns, villages, boroughs, counties, parishes and townships (337 Big Cities, 5937 Small Cities, 1782 Counties and 1306 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 9402 US cities, towns, villages, boroughs, counties, parishes and townships (337 Big Cities, 5976 Small Cities, 1783 Counties and 1306 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -205,6 +205,11 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **Added.** 90 more governments: 79 cities, towns and villages, 4 counties and 7 townships, the most in North Carolina, Tennessee, Illinois and Colorado. Each had figures proven in one reading of its report and missing in another, or a statement of activities that could not be read before. Every figure was compared with the statement page before the government was added, which corrected 22 of the 90. The map now shows 9,362 governments.
 - **Revenues and expenses.** `scripts/activities.py` reads the total rows of the statement of activities by itself and compares them with the published figures. For 5,142 of the 8,225 standard-method governments the statement proves them right, and for the rest the text could not be read well enough for this check. 13 governments were corrected: a component unit was included (for example Sweetwater County, WY, 95.6 to 87.0, Clay County, WV, 53.5 to 46.2, and Beverly, WV, 59.5 to 91.4) or business-type activities were left out (Westfield, IN, 61.5 to 72.2, and Newton, MA, 47.6 to 52.8).
 - **Not settled.** Published revenues usually include special and extraordinary items, such as hurricane losses or the transfer of a utility. Pittsboro, NC, Mountain House, CA and a few others are scored without them. Leaving them out everywhere would change about 20 scores, the most in Rutherford County, NC (about 5 points).
+
+### December 26, 2026: long-term liabilities read line by line
+
+- **Added.** 40 more governments: 39 cities, towns and villages and 1 county (Des Moines County, IA), the most in Maine, Utah and North Carolina. Their total long-term liabilities could not be proven before. A new reading takes every line of the liabilities section and counts only if the lines add up to total liabilities. The lines were then looked over by hand, which corrected 16 of the 40. The map now shows 9,402 governments.
+- **Corrected.** The same reading confirmed the published long-term liabilities of 4,510 governments and found 7 totals that left out a landfill, leave, pension or claims line: Catron County, NM (81.8 to 80.6), Wellington, UT (52.6 to 51.2), Independence, MO (45.6 to 44.8), New Castle County, DE (59.3 to 59.1), and Estelline, SD, New Trier Township, IL and Normal Township, IL, whose scores did not change.
 
 ## Links to the reports
 
