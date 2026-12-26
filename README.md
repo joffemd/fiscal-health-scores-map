@@ -11,6 +11,7 @@ An interactive map of FY2025 fiscal health scores for 9609 US cities, towns, vil
 - `late-filers.html` and `late-filers.json` – "Suspected Late Filers": cities and counties of 50,000 or more residents with no FY2025 audit found, first compiled on Dec. 24, 2026 (67 governments). `scripts/weekly.py` takes a government off the list when its 2025 report turns up.
 - `scripts/weekly.py` – the weekly update: reads new reports in the archive, scores those whose figures all tie out, and updates the late filers list. See `WEEKLY.md`.
 - `data/local_jobs.json` – employment of the municipalities that BLS covers (about 25,000 people or more, and all New England towns), downloaded and applied by `scripts/employment.py`.
+- `reviewer.html` – sign-in page where approved reviewers change scoring inputs and comment on them. Reviews are kept in Firebase, not in this repository, and `firestore.rules` is the copy of its access rules. An approver downloads the approved changes, and `scripts/correct.py` applies them.
 - `data/reference_unscored.json.gz`, `data/county_jobs.csv` – home values, map positions, populations and county employment that `weekly.py` uses for governments not yet on the map.
 - `entities.json` – one record per government: location, inputs, ratios, points, score and source notes.
 - `states.json` – US state boundaries (us-atlas 3.0.1, `states-10m.json`).

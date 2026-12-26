@@ -1,0 +1,43 @@
+rules_version = '2';
+// Access rules for the Score Reviewer (reviewer.html).
+// Paste this whole file in the Firebase console: Firestore Database, Rules, Publish.
+// A person is a reviewer only if the project owner has added a document for them in "reviewers"
+// (document ID = the person's User UID; fields: name, a string, and approver, true or false).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function me() { return get(/databases/$(database)/documents/reviewers/$(request.auth.uid)).data; }
+    function reviewer() { return request.auth != null && exists(/databases/$(database)/documents/reviewers/$(request.auth.uid)); }
+    function approver() { return reviewer() && me().get('approver', false) == true; }
+
+    // People can read only their own entry. Nobody can change the list from the web page.
+    match /reviewers/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /reviews/{id} {
+      allow read: if reviewer();
+      // The name and the time come from the service, not from what the page says.
+      allow create: if reviewer()
+        && request.resource.data.keys().hasOnly(['key','uid','who','at','changes','comment','from','to','state'])
+        && request.resource.data.keys().hasAll(['key','uid','who','at','changes','comment','from','to','state'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.who == me().name
+        && request.resource.data.at == request.time
+        && request.resource.data.key is string && request.resource.data.key.size() < 200
+        && request.resource.data.changes is map && request.resource.data.changes.size() <= 20
+        && request.resource.data.comment is string && request.resource.data.comment.size() <= 5000
+        && request.resource.data.from is number && request.resource.data.to is number
+        && (request.resource.data.changes.size() == 0
+            ? request.resource.data.state == 'checked'
+            : request.resource.data.state == 'pending' && request.resource.data.comment.size() > 0);
+      // Saved reviews are never edited or deleted. Only their state can change.
+      allow update: if reviewer()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state','by','byAt'])
+        && request.resource.data.by == me().name
+        && request.resource.data.byAt == request.time
+        && ((request.resource.data.state == 'approved' && resource.data.state == 'pending' && approver())
+          || (request.resource.data.state == 'undone' && resource.data.state != 'undone'
+              && (approver() || (resource.data.uid == request.auth.uid && resource.data.state != 'approved'))));
+    }
+  }
+}
