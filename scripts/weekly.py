@@ -90,7 +90,7 @@ def is_audit(r,why): return bool(r.get('aud') and fye(r) and r.get('pg',0)>=25 a
 def reference():
     j=json.loads(gzip.open(D('data','reference_unscored.json.gz')).read().decode())
     for g in j['governments']:                      # the Census list leaves out a "City" that is part of these names
-        if (g['st'],g['name']) in (('TX','Gun Barrel'),('CA','Sand')): g['name']+=' City'
+        if (g['st'],g['name']) in (('TX','Gun Barrel'),('CA','Sand'),('OH','Grove')): g['name']+=' City'
     CO={(a,b):x for a,b,x in j['counties']}; Z={}
     for e in rj('entities.json'): Z.setdefault((e['st'],e['region']),[]).append((e['lat'],e['lon']))
     for k,c in CO.items():                          # Connecticut's planning regions have no position of their own

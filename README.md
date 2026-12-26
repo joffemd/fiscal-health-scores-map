@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 9708 US cities, towns, villages, boroughs, counties, parishes and townships (337 Big Cities, 6192 Small Cities, 1804 Counties and 1375 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 9759 US cities, towns, villages, boroughs, counties, parishes and townships (338 Big Cities, 6229 Small Cities, 1816 Counties and 1376 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -250,6 +250,12 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 
 - **Added.** 99 governments, scored by the cash-basis method, whose figures were ready except for county employment: small cities, villages and townships in Illinois (64), Oklahoma (15), Missouri (11) and Iowa (8), and Belmont, WV. Each report was checked again for its accounting basis, debt and pension liability before it was added, and the debt of Waurika and Mountain Park, OK, Lathrop, MO and Hutsonville, IL was corrected.
 - **Still waiting.** Dewitt Township, IL has no home value.
+
+### December 26, 2026: 51 larger governments read by hand
+
+- **Added.** 51 governments with more than 10,000 people whose reports the script could not read, from North Hempstead, NY (237,692) to Jesup, GA (10,235). The figures were read from the statements. Each was accepted only if the General Fund balance lines add to the fund total and the long-term debt includes the part due within one year.
+- **Names.** Grove City, OH is now shown with its full name; the Census list calls it Grove. The town and village of Harrison, NY share one report, which is used for the village.
+- **Still waiting.** Glynn, Emanuel and Tattnall Counties, GA, Enterprise, AL, Festus, MO and O'Brien County, IA have complete figures but no county employment or home value yet. Russellville, AL is left out because the net position lines in its report do not add to the total.
 
 ## Links to the reports
 
