@@ -6,22 +6,22 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="FY2025 fiscal health scores for 9,163 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
+<meta name="description" content="FY2025 fiscal health scores for 9,199 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fiscalhealth.publicsectorcredit.org/">
 <meta property="og:title" content="Fiscal Health Scores for US Local Governments">
-<meta property="og:description" content="FY2025 fiscal health scores for 9,163 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
+<meta property="og:description" content="FY2025 fiscal health scores for 9,199 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
 <meta property="og:image" content="https://fiscalhealth.publicsectorcredit.org/social-card.png?v=7773">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="US map with green, yellow and red dots showing fiscal health scores for 9,163 cities, towns, villages, boroughs, counties, parishes and townships">
+<meta property="og:image:alt" content="US map with green, yellow and red dots showing fiscal health scores for 9,199 cities, towns, villages, boroughs, counties, parishes and townships">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@marcjoffe">
 <meta name="twitter:title" content="Fiscal Health Scores for US Local Governments">
-<meta name="twitter:description" content="FY2025 fiscal health scores for 9,163 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
+<meta name="twitter:description" content="FY2025 fiscal health scores for 9,199 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
 <meta name="twitter:image" content="https://fiscalhealth.publicsectorcredit.org/social-card.png?v=7773">
 <title>Fiscal Health Scores for US Local Governments</title>
-<meta name="claude:search" content="An interactive US map of FY2025 fiscal health scores for 9,163 cities, towns, villages, boroughs, counties, parishes and townships, with each government shown as a green, yellow or red dot by score. Hover a dot for its name and score, filter by category (big city, small city, county, township) or score band, search by name, and click through to a detail page that breaks the score into its metrics and lists the underlying financial and economic data. Also a municipal fiscal stress map, scorecard and drill-down dashboard.">
+<meta name="claude:search" content="An interactive US map of FY2025 fiscal health scores for 9,199 cities, towns, villages, boroughs, counties, parishes and townships, with each government shown as a green, yellow or red dot by score. Hover a dot for its name and score, filter by category (big city, small city, county, township) or score band, search by name, and click through to a detail page that breaks the score into its metrics and lists the underlying financial and economic data. Also a municipal fiscal stress map, scorecard and drill-down dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +59,7 @@ header p{color:#c9d3ee;max-width:70ch;margin:.6em 0 0}
 <header class="band">
   <div class="wrap">
     <h1 id="headline">Fiscal Health Scores for US Local Governments</h1>
-    <p id="dek">FY2025 fiscal health scores for 9,163 US cities, towns, villages, boroughs, counties, parishes and townships, built from each government's annual financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.</p>
+    <p id="dek">FY2025 fiscal health scores for 9,199 US cities, towns, villages, boroughs, counties, parishes and townships, built from each government's annual financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.</p>
     <div class="demo" role="note"><strong>Demonstration project.</strong> The inputs behind these scores have not been fully checked and should not be relied upon.</div>
     <div class="kpis" id="kpis"></div>
     <p><a id="latelink" href="https://fiscalhealth.publicsectorcredit.org/late-filers.html" style="color:#fff;display:inline-block;padding:10px 0;font-weight:600">Suspected Late Filers: cities and counties with no 2025 audit found →</a><br><a id="aboutlink" href="https://fiscalhealth.publicsectorcredit.org/about.html" style="color:#fff;display:inline-block;padding:10px 0;font-weight:600">About this site →</a></p>
@@ -150,7 +150,7 @@ th[aria-sort=descending] button::after{content:" ↓"}
     </section>
     <section id="method">
       <h2>Some governments use a different scoring system</h2>
-      <p>Some states let local governments report on a cash basis, or on rules set by the state, instead of GAAP. The statements in those reports leave out debts and pensions, so two of our five indicators cannot be computed. We score 965 of these governments with four indicators, drawing debts and pensions from the notes: 333 in Kansas, 86 in New Jersey and 546 in 19 other states.</p>
+      <p>Some states let local governments report on a cash basis, or on rules set by the state, instead of GAAP. The statements in those reports leave out debts and pensions, so two of our five indicators cannot be computed. We score 1,137 of these governments with four indicators, drawing debts and pensions from the notes: 333 in Kansas, 86 in New Jersey and 546 in 19 other states.</p>
       <div class="scroll"><table class="stack"><thead><tr><th>Indicator</th><th class="n">Points</th><th class="n">No points at</th><th class="n">Full points at</th></tr></thead><tbody id="mrows"></tbody></table></div>
       <p>We set the scales by applying this system to the 6,643 governments scored under GAAP when the method was set. The results average 77.8, against 77.2 for the published scores, and 88% of governments get the same color. The color cutoffs are the same everywhere.</p>
       <p><strong>Read these scores with care.</strong> Compare a government with others in its own state before comparing it with the rest of the map. Kansas reports do not disclose retiree health liabilities, and their receipts include transfers and borrowed money, so Kansas scores may run high. New Jersey audits do disclose retiree health liabilities, and those are often large, so New Jersey scores run low. Governments in these states that report under GAAP, such as Wichita and Kearny, keep the standard score.</p>
@@ -219,7 +219,7 @@ footer .wrap{padding-bottom:64px}
 <footer class="band">
   <div class="wrap">
     <p><strong>Demonstration project:</strong> inputs have not been fully checked and should not be relied upon. Questions or corrections: <a href="mailto:marc@publicsectorcredit.org" style="color:inherit">marc@publicsectorcredit.org</a>.</p>
-    <p>Method: five metrics scored linearly between a zero-point and a full-point value and capped (Warning Signs method): unrestricted net position / expenses (20), long-term liabilities / revenues (30), General Fund committed + assigned + unassigned balance / GF expenditures (30), one-year home value change (10) and one-year employment change (10). The 965 governments that do not report under GAAP are scored on <a href="#method" style="color:inherit">four different indicators</a>.</p>
+    <p>Method: five metrics scored linearly between a zero-point and a full-point value and capped (Warning Signs method): unrestricted net position / expenses (20), long-term liabilities / revenues (30), General Fund committed + assigned + unassigned balance / GF expenditures (30), one-year home value change (10) and one-year employment change (10). The 1,137 governments that do not report under GAAP are scored on <a href="#method" style="color:inherit">four different indicators</a>.</p>
     <p>Sources: annual financial reports of cities, towns, villages, boroughs, counties, parishes and townships for fiscal years ending in 2025 (California entities from the supplied extraction file; others hand- or script-extracted from acfrs.reason.org, plus a supplied fiscal-health-inputs.csv for the CSV additions), Zillow Home Value Index, and BLS Local Area Unemployment Statistics. Kansas and New Jersey: 2025 regulatory-basis reports, and New Jersey Division of Taxation equalized valuations for 2022 and 2025. Other non-GAAP states: 2025 cash-basis or regulatory reports and, where noted, state retirement system reports. Puerto Rico: municipio financial statements for the year ended June 30, 2025, and the FHFA house price index for the whole island, because Zillow does not cover it. Six municipios (Cataño, Cayey, Guayama, Salinas, Toa Alta and Vega Baja) do not report a pension liability; we estimate it from their retiree benefit payments, and their pages say so. Big cities are those with a 2024 Census population of 100,000 or more. The smaller-cities sample was extracted more lightly than the large-city sample, and CSV figures are used as supplied, except that for 233 CSV entities lacking long-term liabilities those were extracted by script from the ACFR's Statement of Net Position and not individually reviewed.</p>
   <p id="center">This site is a project of the <a href="https://projects.propublica.org/nonprofits/organizations/465149449" style="color:inherit">Center for Municipal Finance</a>, a 501(c)(3) nonprofit in Walnut Creek, California.</p>
   </div>

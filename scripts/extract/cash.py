@@ -12,7 +12,7 @@ EXP=r'total (expenditures?|disbursements|cash disbursements|expenses)'
 END=r'(total )?(fund (balances?|equity)|cash( and (cash equivalents|investments))?( basis)?( fund)?( balances?)?|balances?|net position|total fund balances?).*(end\b|ending|april 30|june 30|december 31|march 31|september 30)|ending|end of (the )?(fiscal )?year|total fund balance$'
 def lines(pg,i,n=2): return [l for p in pg[i:i+n] for l in p.split('\n')]
 BALROW=re.compile(r"(beginning |ending |total |cash basis |net )*(fund ?balances?|fund equity|cash ?balances?|cash|balances?|net position|cash and investments?|cash and cash equivalents)\b|begin|end(ing)? (of|bal)")
-def oper(pg):
+def oper(pg,scanned=False):
     """governmental funds operating statement, General Fund first. The first column must tie: revenue - expenditures = excess, and beginning + change = ending"""
     for i,p in enumerate(pg):
         L=[l for l in p.split('\n') if l.strip()]; h=' '.join(L[:16]); t=' '.join(L[:5]); k=next((j for j,l in enumerate(L) if re.match(REV,lab(l)) and vals(l)),None)
@@ -35,7 +35,9 @@ def oper(pg):
                 if BALROW.match(q): BR.append(v)
         if not(R and X) or X[0][0]<=0: continue
         if sum(1 for z in (R,X,*W) for q in z if q[0] and q[0]%1000==0)>.8*sum(1 for z in (R,X,*W) for q in z if q[0]): continue   # rounded figures are not the statement
-        c=X[0][1]; g=lambda z,t=9: near(z,c,t) if z else None; r0=g(R)
+        c=X[0][1]
+        if scanned and sum(1 for l in lines(pg,i,2) for v in [vals(l)] if len(v)>1 and v[0][1]<c-9)>2: continue   # the General Fund column was not recognized in this row
+        g=lambda z,t=9: near(z,c,t) if z else None; r0=g(R)
         if r0 is None: continue
         if scale(p)!=1: continue   # these reports are small; a page in thousands is the discussion, not the statement
         d=r0-X[0][0]; w0=[g(v) for v in W]
@@ -71,7 +73,7 @@ def bal(pg,end):
 DEBT=re.compile(r'bonds? payable|notes? payable|loans? payable|general obligation|revenue bonds?|installment (contract|note|loan|purchase)|capital lease|lease (liabilit|payable|purchase)|long-?term debt|promissory|debt certificates?|principal|line of credit|financ(ed|ing) (purchase|agreement|lease)|loan (from|agreement|with)|mortgage|sbita|right.to.use',re.I)
 def debt(pg,start):
     """roll-forward tables of long-term debt"""
-    T=[]; hint=0
+    T=[]; hint=0; loose=[]
     for i in range(start,len(pg)):
         p=pg[i]; L=p.split('\n')
         for n,l in enumerate(L):
@@ -79,11 +81,16 @@ def debt(pg,start):
             if DEBT.search(l) and not re.search(r'no (long|debt|outstanding|bond)|did not have|does not have|not have any|not recorded|not reported|policy|restricted for',' '.join(L[max(0,n-1):n+2]),re.I):
                 near_=' '.join(L[max(0,n-2):n+3])
                 if re.search(r'\$\s?[1-9]|(?<![\d,])[1-9]\d{0,2},\d{3}',near_) and not re.search(r'debt (limit|margin|capacity)|legal (debt|limit)|assessed val|equalized|governmental securities|insured|federal deposit|treasury|agency',near_,re.I): hint+=1
+            if len(v)==3 and re.search(r'\btotals?\b',q) and re.search('govern|business|proprietary|enterprise',q) or len(v)==4 and re.search(r'\btotals?\b',q) and re.search('govern|business|proprietary|enterprise',q) and v[3]<v[2] and abs(v[0]+v[1]-abs(v[2])-v[3])>2:   # the additions or the reductions column is empty
+                z=v[2] if min(abs(v[0]-abs(v[1])-v[2]),abs(v[0]+v[1]-v[2]))<=2 else None
+                if z is not None: v=[v[0],0,v[0]-z,z] if v[0]>=z else [v[0],z-v[0],0,z]
             if len(v)<4 or not re.search(r'begin|balance|july 1|january 1|may 1|april 1|october 1',' '.join(L[max(0,n-25):n+1]),re.I) or not re.search(r'addition|issue|increase|proceeds|new|borrow',' '.join(L[max(0,n-25):n]),re.I) or not re.search(DEBT,' '.join(L[max(0,n-25):n+1])): continue
             if re.search(r'capital asset|depreciat|pension|building|vehicle|equipment(?!.*(loan|note|lease))',' '.join(L[max(0,n-12):n+1]),re.I) and not re.search(DEBT,l) and not re.match('total',q): continue
             b=v[0]; ok=None
             if len(v)>=4 and abs(b+v[1]-abs(v[2])-v[3])<=2: ok=v[3]
             if ok is not None: T.append((i+1,n,bool(re.search(r'\btotals?\b',q)),q,b,ok))
+            elif re.search(r'\btotals?\b',q) and re.search('govern|business|proprietary|enterprise',q): loose.append((i+1,n,q))
+    if T and any(abs(l[0]-t[0])<=1 for l in loose for t in T): return None,'a second total does not tie',[t[0] for t in T]
     if not T: return (0,'none',[]) if not hint else (None,'hint %d'%hint,[])
     # grand totals first, otherwise totals of separate tables, otherwise single rows
     tot=[t for t in T if t[2]]; rows=[t for t in T if not t[2]]
@@ -225,11 +232,86 @@ def wide(pg):
                 drop+=0 if len(it[-m])>1 and it[-m][-1]==-it[-m][-2] else it[-m][-1]
         if ok: return dict(rev=pr+G[-1]-drop,page=i+1,drop=drop,cost=E,facing=True)
     return None
-def run(x):
-    pg=x.split('\f'); o=dict(v={},why=[]); a=oper(pg)
+CELL=re.compile(r'(?<=\s\s)\S(?:\S| (?=\S))*'); FIX=str.maketrans('OoIl|','00111')
+WORD=((r'ex(?!c)[a-z.\-]*','expenditures'),(r'd[il1]s[a-z.\-]*','disbursements'),(r'rev[a-z.\-]*','revenues'),(r'rec(?!on)[a-z.\-]*','receipts'))
+def similar(printed,needed):
+    """the same digits but for one lost, added or changed, or only the last group was read"""
+    a,b=str(abs(int(printed))),str(abs(int(needed)))
+    if needed<=0: return False
+    if len(b)>len(a) and len(a)>=3 and b.endswith(a): return True
+    if len(a)==len(b): return sum(x!=y for x,y in zip(a,b))<=1
+    if abs(len(a)-len(b))!=1: return False
+    l,k=(a,b) if len(a)>len(b) else (b,a); return any(l[:i]+l[i+1:]==k for i in range(len(l)))
+DATE=re.compile(r'((?:january|february|march|april|may|june|july|august|september|october|november|december)\b)[ ,.]{0,4}[\dIlOoi]{1,2}(?!\d|,\d{3})(?:[ ,.]{1,4}(?:20|2\(\))\d\d)?(?!\d|,\d{3})',re.I)
+def scan(x):
+    """text recognition: figures without a comma, with a period for a comma or with a lost parenthesis, and misspelled totals. Positions are kept"""
+    def num(m):
+        s=m.group(); t=re.sub(r'^[\$_sS=.\- ]+(?=[\dOoIl(])','',s).translate(FIX)
+        if re.search(r'[A-Za-z]',t) or not re.search(r'\d',t): return s
+        d=re.sub(r'\D','',t); neg='(' in t or t.endswith(')')
+        if re.fullmatch(r'\(?\d{1,3}(?:[ .,]\s?\d{3})+\)?',t) or re.fullmatch(r'\(?\d{4,7}\)?',t) and not 1985<=int(d)<=2040 or neg and re.fullmatch(r'\(?\d{1,3}\)?',t): return (f'({int(d):,})' if neg else f'{int(d):,}').rjust(len(s))
+        return s
+    o=[]
+    for l in x.split('\n'):
+        l=DATE.sub(lambda m:m.group(1).ljust(len(m.group())),l)
+        for a,b in WORD: l=re.sub(r'(?i)^(\s*)tota[l1i][\s_]{1,3}'+a,lambda m:m.group(1)+'Total '+b,l)
+        o.append(CELL.sub(num,l) if re.search(r'\d',l) else l)
+    return '\n'.join(o)
+def oper_scan(pg):
+    """like oper for scanned pages, where a figure or two of the General Fund column may be misread. A missing figure is derived only when the rest of the column proves it:
+    revenue - expenditures = excess, and beginning + change = ending. "soft" means the ending balance is not printed legibly and the balance sheet has to show it"""
+    for i,p in enumerate(pg):
+        L=[l for l in p.split('\n') if l.strip()]; h=' '.join(L[:16]); t=' '.join(L[:5]); k=next((j for j,l in enumerate(L) if re.match(REV,lab(l)) and vals(l)),None)
+        if k is None or re.search(OUT.replace('|non-?major',''),t,re.I) or re.search(r'budget|fiduciary|proprietary|\bactual\b|variance|financial analysis|percent|discussion',h,re.I) or re.search('reconcil',t,re.I) or not re.search(r'\bgeneral\b|\btown\b|corporate',h,re.I) or scale(p)!=1: continue
+        R=X=None; W=[]; BR=[]; loan=ds=False; al=[]
+        for l in lines(pg,i,2):
+            q=lab(l); v=vals(l)
+            if X and v and re.match(REV,q): break
+            if not v: continue
+            nz_=any(abs(z[0])>=100 for z in v)
+            if nz_ and not R and re.search(r'proceeds|loan|borrow|debt issue',q): loan=True
+            if nz_ and re.search(r'princip|debt service|interest expense|interest on|loan pay|lease pay|note pay|debt pay|proceeds from (loan|note|debt|borrow)|loan proceeds',q): ds=True
+            if re.match(REV,q) and not X: R=R or v
+            elif re.match(EXP,q): X=X or v
+            elif X:
+                W.append(v)
+                if BALROW.match(q): BR.append((q,v))
+            al.append(v)
+        if not(R and X) or len(R)<2 and len(X)<2: continue
+        c=min(z[0][1] for z in (R,X,*[b for _,b in BR])) if BR else min(R[0][1],X[0][1]); first=[z[0][1] for z in al if len(z)>1]
+        if sum(a<c-9 for a in first)>2: continue
+        g=lambda z: near(z,c+3,9); r,e=g(R),g(X); w=[g(v) for v in W]; b=[g(v) for _,v in BR]
+        near2=lambda x,y: x is not None and y is not None and abs(x-y)<=2; CH=r'change|increase|decrease|excess|deficien|over \(?under|differ'
+        Q=[(lab(l),g(vals(l))) for l in lines(pg,i,2) if vals(l)]; n0=next((n for n,(q,_) in enumerate(Q) if re.match(EXP,q)),0); Q=Q[n0+1:]
+        kb=next((n for n,(q,x) in enumerate(Q) if BALROW.match(q) and not re.search(CH,q)),None)
+        if kb is None: continue
+        ke=next((n for n in range(kb+1,min(len(Q),kb+5)) if BALROW.match(Q[n][0]) and not re.search(CH+'|adjust|restate',Q[n][0])),None)
+        beg=Q[kb][1]; end=Q[ke][1] if ke is not None else None; adj=sum(x or 0 for q,x in Q[kb+1:ke or kb+1] if re.search('adjust|restate|prior',q)); pre=[(q,x) for q,x in Q[:kb] if x is not None]
+        d=pre[0][1] if pre else None; chg=pre[-1][1] if pre and (len(pre)==1 or re.search(CH,pre[-1][0])) else None
+        oth=[x for q,x in pre[1:-1]]; e2=near2(chg,d) and not any(oth) or d is not None and chg is not None and (any(near2(d+x,chg) for x in oth) or bool(oth) and near2(d+sum(oth),chg)); e3=beg is not None and chg is not None and near2(beg+chg+adj,end); soft=False; how=''
+        if r is not None and e is not None and e2 and e3 and not near2(r-e,d):   # one of the two totals is misread: it must be nearly the figure the column calls for
+            r1,e1=e+d,r-d; A=similar(r,r1); B_=similar(e,e1)
+            if A!=B_: r,e=(r1,e) if A else (r,e1)
+        if r is not None and e is not None and e>0:
+            dd=r-e
+            if beg is not None and end is not None and (e3 and (near2(dd,d) or e2 and near2(dd,chg)) or not oth and near2(beg+dd+adj,end)): how='all'
+            elif near2(dd,d) and e2 and (beg is None)!=(end is None): end=beg+chg+adj if end is None else end; soft=True; how='one balance missing'
+        elif (r is None)!=(e is None) and e2 and e3: e,r=(r-d,r) if e is None else (e,e+d); how='derived from the rest of the column'
+        if not how or not e or e<=0: continue
+        n=[x[0] for x in R]; one=len(n)==1; tot=n[-1] if one or abs(sum(n[:-1])-n[-1])<=2 else n[-2] if len(n)>2 and abs(sum(n[:-2])-n[-2])<=2 else None
+        if tot is None:   # the total column proves itself
+            z=X[-1]; dd=n[-1]-z[0]
+            if abs(R[-1][1]-z[1])<=9 and any(abs(near(v,z[1],9)-dd)<=2 for v in W[:3] if near(v,z[1],9) is not None): tot=n[-1]
+        return dict(gfx=e,end=end,gov=tot,one=one,loan=loan,ds=ds,page=i+1,sc=1,soft=soft,how=how)
+    return None
+def run(x,scanned=False):
+    if scanned: x=scan(x)
+    pg=x.split('\f'); o=dict(v={},why=[]); a=oper(pg,scanned) or (scanned and oper_scan(pg) or None)
     if not a: o['why'].append('operating statement'); return o
-    sc=a['sc']; o['v']['gfx']=a['gfx']*sc; b=bal(pg,a['end'])
-    if b: o['v']['fb']=b['fb']*sc; o['parts']=b['parts']
+    sc=a['sc']; b=bal(pg,a['end']); o['oper']=a.get('how')
+    if a.get('soft') and not b: o['why'].append('ending balance not confirmed by the balance sheet'); return o
+    o['v']['gfx']=a['gfx']*sc
+    if b and not (scanned and b['fb']==0): o['v']['fb']=b['fb']*sc; o['parts']=b['parts']   # a blank cell in a scan reads as zero
     else: o['why'].append('fund balance classes')
     prop=any(re.search(r'proprietary fund|enterprise fund|business.type',head(p,8),re.I) and len(re.findall(r'\d,\d{3}',p))>8 for p in pg); s=soa(pg)
     loan=lambda i: any(re.search(r'proceeds|loan|borrow|debt issue|bond',lab(l)) and not re.search('sale of|princip|interest|payment|service',lab(l)) and any(abs(v[0])>=100 for v in vals(l)) for l in pg[i-1].split('\n'))

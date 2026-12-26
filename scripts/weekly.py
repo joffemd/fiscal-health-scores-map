@@ -187,9 +187,11 @@ def recalc(X,E):
         print(f'workbook rows {n}, map {len(E)}, differences {bad}')
         if bad or n!=len(E): sys.exit('STOPPED: the workbook and the map do not agree. Undo with: git checkout -- data')
         shutil.copy(p,X)
+ALT=re.compile(r'(We score |The |cannot be computed\. )[\d,]+(?= (?:of these governments with four|governments that do not report|governments are scored on four))')
 def counts(n0,E):
-    n=len(E); c=C.Counter(e['cat'] for e in E); h=open(D('index.html'),encoding='utf-8').read().replace(f'{n0:,}',f'{n:,}'); open(D('index.html'),'w',encoding='utf-8',newline='\n').write(h)
-    r=open(D('README.md'),encoding='utf-8').read()
+    n=len(E); c=C.Counter(e['cat'] for e in E); k=sum(bool(e.get('alt')) for e in E); alt=lambda t: ALT.sub(lambda m:f'{m.group(1)}{k:,}',t)
+    h=alt(open(D('index.html'),encoding='utf-8').read().replace(f'{n0:,}',f'{n:,}')); open(D('index.html'),'w',encoding='utf-8',newline='\n').write(h)
+    r=alt(open(D('README.md'),encoding='utf-8').read())
     r=re.sub(r'scores for \d+ US cities, towns, villages, boroughs, counties, parishes and townships \(\d+ Big Cities, \d+ Small Cities, \d+ Counties and \d+ Townships\)',f"scores for {n} US cities, towns, villages, boroughs, counties, parishes and townships ({c['Big City']} Big Cities, {c['Small City']} Small Cities, {c['County']} Counties and {c['Township']} Townships)",r); open(D('README.md'),'w',encoding='utf-8',newline='\n').write(r)
 
 # ---------- late filers ----------
