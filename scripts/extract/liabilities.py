@@ -127,11 +127,11 @@ def solve(L,want=None,al=False,force=None):
         if k in 'LB': nar+=v
         if k=='C': cl+=v
     return dict(T=Ttot,ban=sum(v for k,_,v in cls if k=='B'),tie=tie,nar=nar,clm=cl,cls=cls,col=cc,ncol=len(vals),edge=tl[cc][0],T0=vals)
-POL=re.compile(r'pollut|remediat|asset retire|environmental|grant/settle',re.I)
+POL=re.compile(r'pollut|remediat|asset retire|environmental',re.I)
 LF=re.compile(r'landfill|closure',re.I)
-VEND=re.compile(r'(accounts?|vouchers?|warrants?|contracts?|invoices|trade|vendor)\b.{0,25}claims|claims.{0,6}(and|&|/).{0,12}(accounts|vouchers|warrants|contracts|accrued)|insurance (withh|premium|deduct)|prepaid|tax|refund|deposit|due (to|from) |unearned|payroll|accrued exp|accrued liab|health insurance payable|escrow|interest|settlements? (payable )?to|cost settlement|cost report',re.I)
+VEND=re.compile(r'grant/settle|(accounts?|vouchers?|warrants?|contracts?|invoices|trade|vendor)\b.{0,25}claims|claims.{0,6}(and|&|/).{0,12}(accounts|vouchers|warrants|contracts|accrued)|insurance (withh|premium|deduct)|prepaid|tax|refund|deposit|due (to|from) |unearned|payroll|accrued exp|accrued liab|health insurance payable|escrow|interest|settlements? (payable )?to|cost settlement|cost report',re.I)
 def other(z):
-    """sort the claim-type lines of solve(): claims and landfill closure count as long-term liabilities, pollution cleanup and vendor claims do not.
+    """sort the claim-type lines of solve(): claims, landfill closure, pollution cleanup and asset retirement count as long-term liabilities, vendor claims do not.
     A plain "claims payable" line is money owed to vendors when the statement has no accounts payable line."""
     ap=any(re.search(r'accounts?.{0,12}pay|^payables|vouchers|accrued (liab|exp)|warrants',l,re.I) for k,l,v in z['cls'] if k!='C'); o=dict(claims=0,landfill=0,pollution=0,vendor=0)
     for c,l,v in z['cls']:
@@ -141,8 +141,8 @@ def other(z):
         o[t]+=v
     return o
 def total(z):
-    """long-term liabilities: bonds, loans, leases, pensions, OPEB, compensated absences, claims and landfill closure, with current portions"""
-    o=other(z); return z['nar']+o['claims']+o['landfill']
+    """long-term liabilities: bonds, loans, leases, pensions, OPEB, compensated absences, claims, landfill closure, pollution cleanup and asset retirement, with current portions"""
+    o=other(z); return z['nar']+o['claims']+o['landfill']+o['pollution']
 def snp(t,exp=None):
     c=[]
     for i,p in enumerate(t):
