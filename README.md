@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 9272 US cities, towns, villages, boroughs, counties, parishes and townships (337 Big Cities, 5858 Small Cities, 1778 Counties and 1299 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 9362 US cities, towns, villages, boroughs, counties, parishes and townships (337 Big Cities, 5937 Small Cities, 1782 Counties and 1306 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -198,6 +198,12 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **How they were read.** The statement pages were read by text recognition twice, the second time with the ruled lines removed from the image. `scripts/extract/cash.py` has a mode for scans, which refuses a figure that does not fit its statement. A figure on which the two readings disagree was not used. Every debt, pension and General Fund balance in the cash-basis set was compared with a second place in the report or read from the page.
 - **Wrong column.** Reading the scans showed a kind of error that the earlier checks could miss: a figure that covers governmental activities only, or that takes in a component unit such as a school board. `scripts/columns.py` now looks for it. All 8,135 standard-method governments were checked and 16 were corrected, among them Dinwiddie County, VA (84.2 to 89.2), Cankton, LA (55.7 to 65.5) and Burnt Prairie, IL (77.0 to 67.2).
 - **Balances stored as zero.** Every General Fund balance stored as zero was compared with its page. Five were wrong and were corrected: Rockwell, NC (57.7 to 87.7), De Beque, CO (69.7 to 99.7), Carmi Township, IL (57.0 to 87.0), Homer Township, IL (55.1 to 95.1) and Faith, SD (48.0 to 57.0). Cuba, NM, Opa-locka, FL and Presidio, TX really are zero.
+
+### December 26, 2026: reports finished by combining readings, and a check of revenues and expenses
+
+- **Added.** 90 more governments: 79 cities, towns and villages, 4 counties and 7 townships, the most in North Carolina, Tennessee, Illinois and Colorado. Each had figures proven in one reading of its report and missing in another, or a statement of activities that could not be read before. Every figure was compared with the statement page before the government was added, which corrected 22 of the 90. The map now shows 9,362 governments.
+- **Revenues and expenses.** `scripts/activities.py` reads the total rows of the statement of activities by itself and compares them with the published figures. For 5,142 of the 8,225 standard-method governments the statement proves them right, and for the rest the text could not be read well enough for this check. 13 governments were corrected: a component unit was included (for example Sweetwater County, WY, 95.6 to 87.0, Clay County, WV, 53.5 to 46.2, and Beverly, WV, 59.5 to 91.4) or business-type activities were left out (Westfield, IN, 61.5 to 72.2, and Newton, MA, 47.6 to 52.8).
+- **Not settled.** Published revenues usually include special and extraordinary items, such as hurricane losses or the transfer of a utility. Pittsboro, NC, Mountain House, CA and a few others are scored without them. Leaving them out everywhere would change about 20 scores, the most in Rutherford County, NC (about 5 points).
 
 ## Links to the reports
 
