@@ -13,7 +13,12 @@ These instructions are for Claude Code running on Marc's Windows laptop, after t
 
 ## Steps
 
-1. Wait for the download and renaming job to finish. Do not run while files are still being moved.
+1. Recheck the Federal Audit Clearinghouse and the state repositories for reports that arrived since last week. In PowerShell:
+
+       cd C:\acfr_pipeline_v8
+       .venv\Scripts\python.exe -X utf8 -m acfr_collector run --skip WEB
+
+   It downloads only reports the archive does not have, names them and files them. `--skip WEB` leaves out the web search. It can take several hours, because a few state sites are slow; let it finish. Never run two at once. The report is `local_state\logs\<latest run>\report.html`. If a state failed, go on with the rest and name that state in the summary.
 2. Get the latest version: `git checkout main`, then `git pull`. Stop and tell Marc if there are local changes you did not make.
 3. Look first, changing nothing:
 
@@ -32,7 +37,13 @@ These instructions are for Claude Code running on Marc's Windows laptop, after t
 
    This finds the file for each new government, drops links to files that were moved or renamed, and writes `report_links.json`, `data/link_check.json` and `data/reports_needed.csv`, the list of scored governments whose report still has to be found or replaced. A file is linked only if at least two of the government's figures appear in it. It takes a few minutes; `tesseract` and `pdftoppm` are optional and only help with scanned reports. If a file was replaced under the same name, use `--again` once to recheck everything (30 minutes or more). Tell Marc if the number linked falls by more than 50.
    Do not move or rename files in `General Purpose` after this step, because the links use the file names.
-7. Check the page: run `python -m http.server 8000`, open http://localhost:8000 and http://localhost:8000/late-filers.html, and confirm that the map loads and the new governments can be found by search and show a "View the financial report" button.
+7. Check the numbers, after step 6, because the checks skip a report that has no link yet. Set `REPORT_OCR` to `C:\acfr_pipeline_v8\ocr_cache;C:\acfr_pipeline_v8\ocrb_cache;C:\acfr_pipeline_v8\patch_cache;C:\acfr_pipeline_v8\text_cache` before step 6, so that scanned reports can be linked. The text folders are `text_cache`, `patch_cache`, `ocr_cache`, `ocrb_cache` and `patchb_cache` in `C:\acfr_pipeline_v8`, in that order.
+   - `python scripts/savetext.py ARCHIVE TEXT_FOLDERS` saves the text of the new reports. Run it first; the others can then run at the same time.
+   - `python scripts/columns.py TEXT_FOLDERS` and `python scripts/activities.py TEXT_FOLDERS`. On December 26, 2026 they listed 20 and 30 governments, all known. Look up any new name in its report and correct or remove it before publishing.
+   - `python scripts/opinions.py ARCHIVE --save --jobs 4` finds reports without an audit opinion. Read the ones it lists as "look".
+   - `powershell -File scripts\recalc.ps1 IN.xlsx OUT.xlsx` calculates the workbook in Excel, and `python scripts/verify.py OUT.xlsx` compares every score. It must report no differences. Then copy OUT.xlsx over `data\FY2025_Fiscal_Health_Scores.xlsx`.
+
+   Then check the page: run `python -m http.server 8000`, open http://localhost:8000 and http://localhost:8000/late-filers.html, and confirm that the map loads and the new governments can be found by search and show a "View the financial report" button.
 8. Commit everything, including `weekly_report.md`, and push to `main`. If the push is refused because someone else pushed first, do not merge data files by hand: run `git fetch` and `git reset --hard origin/main`, then start again at step 3.
 9. Give Marc a short summary: how many were scored, who came off the late list, and which late filers still need a look.
 
