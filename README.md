@@ -231,7 +231,7 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 
 ### December 26, 2026: 85 governments that waited for county employment
 
-- **Added.** 85 governments whose figures were ready except for county employment. Every figure was compared with the labels in the report, doubtful ones were read on the page, and ten governments were corrected before they were added. Five of those had figures that left out a fund type or a liability: Sparland, Standard and McNabb, IL, Seymour, MO and Hartsville-Trousdale County, TN.
+- **Added.** 85 governments whose figures were ready except for county employment. Every figure was compared with the labels in the report, doubtful ones were read on the page, and eleven governments were corrected before they were published. Five of those had figures that left out a fund type or a liability: Sparland, Standard and McNabb, IL, Seymour, MO and Hartsville-Trousdale County, TN.
 - **Still waiting.** Ten have an October fiscal year end: Hinesville, GA, Evergreen Park, IL, Raytown, Raymore, Webb City and Platte City, MO, and Plaquemine, Lafayette, New Iberia and Franklinton, LA. BLS published no local employment for October 2025 because of the federal shutdown, so the one-year change cannot be calculated. Philip, SD, Angoon, AK and Circleville, UT have no Zillow home value.
 
 ### December 26, 2026: employment of the municipality itself
