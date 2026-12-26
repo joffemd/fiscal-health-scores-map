@@ -60,11 +60,11 @@ If the report follows GAAP, take these figures from it and put them in a JSON fi
 | `unp` | Unrestricted net position, total primary government |
 | `exp` | Total expenses, total primary government, Statement of Activities |
 | `rev` | Expenses plus the change in net position, total primary government |
-| `ltl` | Bonds, notes, loans, leases, subscriptions, compensated absences, net pension liability, OPEB, claims (self-insurance, workers' compensation, judgments) and landfill closure and post-closure costs, including the part due within one year. Bond anticipation notes count. |
+| `ltl` | Bonds, notes, loans, leases, subscriptions, compensated absences, net pension liability, OPEB, claims (self-insurance, workers' compensation, judgments), landfill closure and post-closure costs, asset retirement obligations and pollution cleanup (remediation), including the part due within one year. Bond anticipation notes count. |
 | `gfx` | General Fund total expenditures, governmental funds statement |
 | `com`, `asg`, `una` | General Fund committed, assigned and unassigned fund balance |
 
-Leave out of `ltl`: money owed to vendors (some reports call it claims payable), pollution cleanup and asset retirement costs shown on their own line, deposits, retainage, unearned revenue, accrued interest, and short-term borrowing for cash flow such as tax anticipation notes. Take figures from the primary government column, never from component units or the prior year.
+Leave out of `ltl`: money owed to vendors (some reports call it claims payable), deferred outflows for asset retirement (they are not a liability), deposits, retainage, unearned revenue, accrued interest, and short-term borrowing for cash flow such as tax anticipation notes. Take figures from the primary government column, never from component units or the prior year.
 
 Before saving, confirm that total liabilities equal the sum of the liability lines, that opening net position plus the change (and any restatement) equals closing net position, and that the fund balance lines add to the General Fund total. If a figure does not tie, leave the government in review.
 

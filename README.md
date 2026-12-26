@@ -40,7 +40,7 @@ Five metrics, each scored linearly between a zero-point and a full-point value a
 
 Financial data come from each government's ACFR for a fiscal year ending in 2025 (California from a supplied extraction file; others extracted from reports posted at acfrs.reason.org or the `ACFR_2025/General Purpose` archive). The smaller-cities sample was extracted by script and spot-reviewed, a lighter check than the large-city sample. The 93 "CSV additions" (`Additional Entities`) use financial inputs as supplied in `fiscal-health-inputs.csv` (cities and counties with every required field, a reported long-term liability total and a fiscal year ending in 2025); where that file overlapped hand-extracted entities its figures matched, except that its long-term liabilities ran about 5 to 8 percent lower. A further 233 CSV entities lacked a long-term liability total; for those, the 2025 ACFR was pulled from the acfrs.reason.org archive and long-term liabilities were computed by script as Statement of Net Position total liabilities less short-term payables (sheet `LTL Extracted`).
 
-**Long-term liabilities** are bonds, loans, leases, pensions, retiree health care (OPEB), unused employee leave, claims (self-insurance, workers' compensation and judgments) and landfill closure and post-closure costs, including the part due within a year. Tax and revenue anticipation notes, accounts payable, deposits and unearned revenue are left out.
+**Long-term liabilities** are bonds, loans, leases, pensions, retiree health care (OPEB), unused employee leave, claims (self-insurance, workers' compensation and judgments), landfill closure and post-closure costs, asset retirement obligations and pollution cleanup, including the part due within a year. Tax and revenue anticipation notes, accounts payable, deposits and unearned revenue are left out.
 
 **General Fund reserves** are the committed, assigned and unassigned balances. Nonspendable and restricted balances are left out.
 
@@ -219,6 +219,14 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 
 - **Added.** 41 more governments: 38 cities, towns and villages, 2 counties and 1 township. Every other figure was already proven, and the liabilities were added up line by line from the statement of net position. The largest are Pawtucket, RI (34.0) and Kannapolis, NC (59.6). The map now shows 9,524 governments: 8,387 scored by the standard method and 1,137 by the alternative one.
 - **Pawtucket.** Its $40 million of bond anticipation notes is counted as long-term debt, because bonds are meant to replace it.
+
+### December 26, 2026: asset retirement and pollution cleanup costs
+
+- **New rule.** Asset retirement obligations and pollution cleanup (remediation) now count as long-term liabilities for every government scored by the standard method, including the part due within a year. Before, they counted only where a report had already combined them with other long-term liabilities. Deferred outflows for asset retirement and money restricted for opioid remediation are not liabilities and are left out.
+- **Corrected.** Every report was searched for these costs, and 120 published totals left them out. Each amount was read from the statement of net position or its note, and the published total was rebuilt from the statement lines to make sure that the cost was not already in it. Eight totals also differed in other lines and were replaced by the sum of the statement lines: Austin, TX, Tucson, AZ, Cincinnati, OH, Riverside, CA, Riverside County, CA, Cambridge, MA, Morgan City, LA and Anacortes, WA.
+- **Claims and landfills.** The same check found 13 totals that left out a claims or landfill line that the rule already covered, such as Columbia County, FL (79.9 to 78.5) and Santa Barbara County, CA (74.9 to 74.4). They were corrected too.
+- **Effect.** 90 scores changed and all of them fell, most by less than one point. The largest changes are Burlington, IL (63.9 to 50.6), Peoria, IL (51.1 to 46.4), Grand Haven, MI (84.3 to 80.7), Dalton, GA (90.2 to 87.5) and North Chicago, IL (57.1 to 54.4). Peoria moved from yellow to red and Silvis, IL from green to yellow.
+- **Not proven.** For 1,282 of the 7,664 totals tested, the lines of the statement could not be read well enough to prove the total this way. Those with a cleanup or retirement line were checked by hand.
 
 ## Links to the reports
 
