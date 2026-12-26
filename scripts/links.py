@@ -7,11 +7,11 @@ ARCHIVE is the folder that holds "General Purpose". Writes report_links.json, wh
 appear in it, so a renamed or misfiled report is not linked. data/reports_needed.csv lists the governments without a link.
 Links already checked are kept while the file still
 exists; --again checks everything. Run it after weekly.py and after any renaming. Needs pdftotext; uses tesseract and pdftoppm for
-scanned pages if they are installed."""
+scanned pages if they are installed. REPORT_OCR can name folders (separated by ;) of text recognized earlier."""
 import sys,os
 if not sys.flags.utf8_mode:
     import subprocess; sys.exit(subprocess.call([sys.executable,'-X','utf8',*sys.argv]))
-import argparse,csv,json,re,shutil,subprocess,tempfile,time,collections as C
+import argparse,csv,gzip,json,re,shutil,subprocess,tempfile,time,collections as C
 from multiprocessing import Pool
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import weekly as w
@@ -54,6 +54,10 @@ def check(job):
         t=text(p)
         if need and hits(t,vals)>=need: return i,f,'figures'
         if len(re.sub(r'\s','',t))<3000 and f==named: scan=f
+    for d in filter(None,os.environ.get('REPORT_OCR','').split(';')):      # text recognized earlier, one NAME.txt.gz a report
+        for f in cands:
+            q=os.path.join(d,os.path.basename(f)[:-4]+'.txt.gz')
+            if need and os.path.exists(q) and hits(re.sub(r'(?<=\d) ?[,.] ?(?=\d{3}\b)',',',gzip.open(q,'rt',encoding='utf8').read()),vals)>=need: return i,f,'figures (OCR)'
     if TESS and PPM and need:
         for f in cands[:1]:
             if ocr(os.path.join(root,f),pages,vals,need): return i,f,'figures (OCR)'

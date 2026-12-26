@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 8854 US cities, counties and townships (337 Big Cities, 5536 Small Cities, 1773 Counties and 1208 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 9163 US cities, towns, villages, boroughs, counties, parishes and townships (337 Big Cities, 5820 Small Cities, 1778 Counties and 1228 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -182,6 +182,14 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **Cash-basis governments.** Committed balances were added for 41. Kansas and New Jersey scores do not change, because their fund balance figure already covers the whole available balance.
 - **Effect.** 1,506 scores changed: 939 rose and 568 fell by any amount. The median standard score went from 81.6 to 82.1. Green went from 6,212 to 6,347, yellow from 1,925 to 1,871 and red from 717 to 636. Assigned or unassigned balances were corrected for 28 governments.
 - **Check.** 70 committed balances were compared with the reports again, 45 of them the largest score increases, and all matched. Every score was recomputed in the workbook and equals the map. The changes are on the workbook sheet `Changes Dec 26 2026`.
+
+### December 26, 2026: more governments, and a recheck of the standard scores
+
+- **Added.** 309 governments whose FY2025 reports were in the archive but could not be read before: 210 with GAAP statements (`FY2025 New Entities`) and 99 on a cash or modified cash basis (`Other States Alt Method`). They are 284 cities, towns, villages and boroughs, 20 townships and 5 counties and parishes; the most are in Illinois (67), Maine (60), Iowa (30), North Carolina (22) and Connecticut (21). The map now shows 9,163 governments.
+- **How they were read.** A third reader (`scripts/extract/third.py`) returns a figure only if it fits the arithmetic of its statement: net position lines add to the total, revenues less expenses give the change in net position, and fund balance lines add to the General Fund total. Scanned or garbled pages were read by text recognition and had to pass the same checks. The accounting basis comes from the auditor's opinion (`scripts/extract/run_archive.py`). Cash-basis figures were read by `scripts/extract/cash.py` or by hand, and a report that shows a pension plan but no pension liability was not scored.
+- **Recheck.** The third reader was run on all 7,748 standard-method governments with a report. 74 governments were corrected (sheet `Corrections`). In about half of them the total of general revenues had been taken as total expenses, or business-type activities were left out or counted twice. 31 scores changed; the largest changes are Cody, WY (77.8 to 94.4), Douglas County, NV (82.7 to 68.4) and Beaver, UT (58.3 to 70.9). The rule that caused the error is fixed.
+- **Connecticut.** Planning regions have no map position in the reference data, so a town without its own position is placed at the average position of the region's other governments and marked approximate.
+- **Not scored yet.** The remaining reports in the folders wait for a figure that ties to its statement, county employment, home values or a pension liability.
 
 ## Links to the reports
 
