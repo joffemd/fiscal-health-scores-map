@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 9483 US cities, towns, villages, boroughs, counties, parishes and townships (337 Big Cities, 6047 Small Cities, 1786 Counties and 1313 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 9524 US cities, towns, villages, boroughs, counties, parishes and townships (337 Big Cities, 6085 Small Cities, 1787 Counties and 1315 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -214,6 +214,11 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 
 - **Added.** 81 more governments: 71 cities, towns and villages, 4 counties and 6 townships, the most in Louisiana, Tennessee and North Carolina. All but one figure had already been proven for each. The missing one was taken from the statement page and accepted only if it tied to the lines around it, for example expenses and the change in net position giving revenues. Every other figure was compared with its page again, which corrected 16 of the 81, plus two more after `scripts/columns.py` was run. The map now shows 9,483 governments: 8,346 scored by the standard method and 1,137 by the alternative one.
 - **Subtraction.** Two General Fund figures come from subtraction because the scan is unreadable: the unassigned balances of Palmer Lake, CO and Westbrook, ME.
+
+### December 26, 2026: reports that lacked long-term liabilities
+
+- **Added.** 41 more governments: 38 cities, towns and villages, 2 counties and 1 township. Every other figure was already proven, and the liabilities were added up line by line from the statement of net position. The largest are Pawtucket, RI (34.0) and Kannapolis, NC (59.6). The map now shows 9,524 governments: 8,387 scored by the standard method and 1,137 by the alternative one.
+- **Pawtucket.** Its $40 million of bond anticipation notes is counted as long-term debt, because bonds are meant to replace it.
 
 ## Links to the reports
 
