@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 9163 US cities, towns, villages, boroughs, counties, parishes and townships (337 Big Cities, 5820 Small Cities, 1778 Counties and 1228 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 9272 US cities, towns, villages, boroughs, counties, parishes and townships (337 Big Cities, 5858 Small Cities, 1778 Counties and 1299 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -46,7 +46,7 @@ Financial data come from each government's ACFR for a fiscal year ending in 2025
 
 ### Governments that do not use GAAP: a different scoring system
 
-Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 1,064 governments are scored on four indicators instead: 333 in Kansas, 86 in New Jersey and 546 in 19 other states (AR, ID, IL, IN, IA, KY, MS, MO, NE, ND, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
+Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 1,137 governments are scored on four indicators instead: 333 in Kansas, 86 in New Jersey and 718 in 19 other states (AR, IA, ID, IL, IN, KY, MO, MS, ND, NE, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
 
 | Indicator | Points | 0 points at | Full points at |
 |---|---|---|---|
@@ -191,6 +191,13 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **Remaining committed balances.** 139 of the 140 still unread were read by text recognition or from the page itself, and each General Fund column was checked against its total. Doing so also corrected misread assigned or unassigned balances for 17 governments, such as Emery County, UT and Biloxi, MS. 26 scores changed, among them Wake County, NC (28.7 to 58.7), Nampa, ID (46.7 to 76.7), Seattle, WA (48.7 to 62.5) and West Valley City, UT (80.2 to 68.1).
 - **Connecticut.** Planning regions have no map position in the reference data, so a town without its own position is placed at the average position of the region's other governments and marked approximate.
 - **Not scored yet.** The remaining reports in the folders wait for a figure that ties to its statement, county employment, home values or a pension liability.
+
+### December 26, 2026: scanned reports, and a check for the wrong column
+
+- **Added.** 109 more governments, all from reports with scanned or garbled pages: 36 with GAAP statements and 73 on a cash or modified cash basis. Most are Illinois townships and villages. The map now shows 9,272 governments.
+- **How they were read.** The statement pages were read by text recognition twice, the second time with the ruled lines removed from the image. `scripts/extract/cash.py` has a mode for scans, which refuses a figure that does not fit its statement. A figure on which the two readings disagree was not used. Every debt, pension and General Fund balance in the cash-basis set was compared with a second place in the report or read from the page.
+- **Wrong column.** Reading the scans showed a kind of error that the earlier checks could miss: a figure that covers governmental activities only, or that takes in a component unit such as a school board. `scripts/columns.py` now looks for it. All 8,135 standard-method governments were checked and 16 were corrected, among them Dinwiddie County, VA (84.2 to 89.2), Cankton, LA (55.7 to 65.5) and Burnt Prairie, IL (77.0 to 67.2).
+- **Balances stored as zero.** Every General Fund balance stored as zero was compared with its page. Five were wrong and were corrected: Rockwell, NC (57.7 to 87.7), De Beque, CO (69.7 to 99.7), Carmi Township, IL (57.0 to 87.0), Homer Township, IL (55.1 to 95.1) and Faith, SD (48.0 to 57.0). Cuba, NM, Opa-locka, FL and Presidio, TX really are zero.
 
 ## Links to the reports
 
