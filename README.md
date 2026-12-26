@@ -229,6 +229,16 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **Effect.** 90 scores changed and all of them fell, most by less than one point. The largest changes are Burlington, IL (63.9 to 50.6), Peoria, IL (51.1 to 46.4), Grand Haven, MI (84.3 to 80.7), Dalton, GA (90.2 to 87.5) and North Chicago, IL (57.1 to 54.4). Peoria moved from yellow to red and Silvis, IL from green to yellow.
 - **Not proven.** For 1,282 of the 7,664 totals tested, the lines of the statement could not be read well enough to prove the total this way. Those with a cleanup or retirement line were checked by hand.
 
+### December 26, 2026: 85 governments that waited for county employment
+
+- **Added.** 85 governments whose figures were ready except for county employment. Every figure was compared with the labels in the report, doubtful ones were read on the page, and ten governments were corrected before they were added. Five of those had figures that left out a fund type or a liability: Sparland, Standard and McNabb, IL, Seymour, MO and Hartsville-Trousdale County, TN.
+- **Still waiting.** Ten have an October fiscal year end: Hinesville, GA, Evergreen Park, IL, Raytown, Raymore, Webb City and Platte City, MO, and Plaquemine, Lafayette, New Iberia and Franklinton, LA. BLS published no local employment for October 2025 because of the federal shutdown, so the one-year change cannot be calculated. Philip, SD, Angoon, AK and Circleville, UT have no Zillow home value.
+
+### December 26, 2026: employment of the municipality itself
+
+- **New rule.** Where BLS publishes employment for the municipality, that is used instead of the figure for its county. BLS covers places of about 25,000 people or more and all New England towns.
+- **Effect.** 2,189 governments now use their own employment. 143 scores changed, 72 up and 71 down, and no color changed. The largest changes are Cyr, ME (97.2 to 95.0), Beaver Cove, ME (98.6 to 96.9), Kingsbury, ME (98.4 to 100.0) and Bowerbank, ME (93.3 to 94.7). Most scores do not move because employment grew in both the municipality and its county, which earns full points either way.
+
 ## Links to the reports
 
 A government's page has a "View the financial report (PDF)" button when its report is in the project's shared OneDrive folder. `scripts/links.py` picks the file and links it only if at least two of the published figures for that government appear in it (read by text recognition when the PDF is a scan). A few scans that could not be read are linked by file name alone. On December 25, 2026, all 8,854 governments had a link. The result of the check for every government is in `data/link_check.json`, and `data/reports_needed.csv` lists the governments without a link.
