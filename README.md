@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 9609 US cities, towns, villages, boroughs, counties, parishes and townships (337 Big Cities, 6138 Small Cities, 1803 Counties and 1331 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 9708 US cities, towns, villages, boroughs, counties, parishes and townships (337 Big Cities, 6192 Small Cities, 1804 Counties and 1375 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -48,7 +48,7 @@ Financial data come from each government's ACFR for a fiscal year ending in 2025
 
 ### Governments that do not use GAAP: a different scoring system
 
-Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 1,137 governments are scored on four indicators instead: 333 in Kansas, 86 in New Jersey and 718 in 19 other states (AR, IA, ID, IL, IN, KY, MO, MS, ND, NE, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
+Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 1,236 governments are scored on four indicators instead: 333 in Kansas, 86 in New Jersey and 817 in 19 other states (AR, IA, ID, IL, IN, KY, MO, MS, ND, NE, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
 
 | Indicator | Points | 0 points at | Full points at |
 |---|---|---|---|
@@ -245,6 +245,11 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **Outdated notes.** Notes for New York, NY, Wilmington, DE, Billings, MT, Albuquerque, NM, Casper, WY and Homer Township, IL were written before committed General Fund balances counted, and now say that they do. No score changed. New York still gets no points for this indicator, because its committed balance is 1.8% of spending and points begin at 2%. Its note also says that the city used $3.8 billion of its surplus to prepay the next year's debt service costs, which are not counted.
 - **Corrected.** Paradise Township, IL now counts its committed balance of $7,231. Its score stays at 100.
 - **Reviewers.** Source notes can be edited on the reviewer page. `scripts/correct.py` applies the approved text and keeps the old text on the Corrections sheet.
+
+### December 26, 2026: 99 cash-basis governments that waited for county employment
+
+- **Added.** 99 governments, scored by the cash-basis method, whose figures were ready except for county employment: small cities, villages and townships in Illinois (64), Oklahoma (15), Missouri (11) and Iowa (8), and Belmont, WV. Each report was checked again for its accounting basis, debt and pension liability before it was added, and the debt of Waurika and Mountain Park, OK, Lathrop, MO and Hutsonville, IL was corrected.
+- **Still waiting.** Dewitt Township, IL has no home value.
 
 ## Links to the reports
 
