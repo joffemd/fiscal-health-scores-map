@@ -188,10 +188,22 @@ def recalc(X,E):
         if bad or n!=len(E): sys.exit('STOPPED: the workbook and the map do not agree. Undo with: git checkout -- data')
         shutil.copy(p,X)
 ALT=re.compile(r'(We score |The |cannot be computed\. )[\d,]+(?= (?:of these governments with four|governments that do not report|governments are scored on four))')
+CBST=dict(IN='Indiana',SD='South Dakota',WA='Washington',AR='Arkansas',IA='Iowa',OH='Ohio',IL='Illinois')
+def altcounts(t,E,page):
+    """numbers of cash-basis governments by state, in the text of index.html (page) or README.md"""
+    a=C.Counter(e.get('alt') for e in E); s=C.Counter(e['st'] for e in E if e.get('alt')=='CB')
+    R=[(r'[\d,]+ in Kansas, [\d,]+ in New Jersey and [\d,]+ in \d+ other states',f"{a['KS']:,} in Kansas, {a['NJ']:,} in New Jersey and {a['CB']:,} in {len(s)} other states")]
+    for k,n in CBST.items(): R.append((rf'\b[\d,]+ in {n}\b',f'{s[k]:,} in {n}') if page else (rf'\b{n} \([\d,]+(?=[,)])',f'{n} ({s[k]:,}'))
+    m=re.search(r'(?m)^- \*\*Other states\.\*\* Liabilities.*$|^.*<strong>Other states\.</strong>.*$',t)   # only this paragraph: dated entries keep their numbers
+    for i,(p,q) in enumerate(R):
+        if i and m: x,k=re.subn(p,q,m.group(0)); t=t.replace(m.group(0),x); m=re.search(re.escape(x),t)
+        else: t,k=re.subn(p,q,t) if not i else (t,0)
+        if k!=1: print('CHECK the state counts by hand:',q,'found',k,'times')
+    return t
 def counts(n0,E):
     n=len(E); c=C.Counter(e['cat'] for e in E); k=sum(bool(e.get('alt')) for e in E); alt=lambda t: ALT.sub(lambda m:f'{m.group(1)}{k:,}',t)
-    h=alt(open(D('index.html'),encoding='utf-8').read().replace(f'{n0:,}',f'{n:,}')); open(D('index.html'),'w',encoding='utf-8',newline='\n').write(h)
-    r=alt(open(D('README.md'),encoding='utf-8').read())
+    h=alt(open(D('index.html'),encoding='utf-8').read().replace(f'{n0:,}',f'{n:,}')); h=altcounts(h,E,1); open(D('index.html'),'w',encoding='utf-8',newline='\n').write(h)
+    r=altcounts(alt(open(D('README.md'),encoding='utf-8').read()),E,0)
     r=re.sub(r'scores for \d+ US cities, towns, villages, boroughs, counties, parishes and townships \(\d+ Big Cities, \d+ Small Cities, \d+ Counties and \d+ Townships\)',f"scores for {n} US cities, towns, villages, boroughs, counties, parishes and townships ({c['Big City']} Big Cities, {c['Small City']} Small Cities, {c['County']} Counties and {c['Township']} Townships)",r); open(D('README.md'),'w',encoding='utf-8',newline='\n').write(r)
 
 # ---------- late filers ----------

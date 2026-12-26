@@ -88,7 +88,7 @@ Reports on a cash or state-rules basis use a different scoring system. Outside K
     python scripts/cashrows.py rows.json
     python scripts/cashrows.py rows.json --save
 
-Figures that are complete but waiting for county employment or a home value are kept outside the repository, in the collector's `rescore` folder: `hand15.json` for `weekly.py --hand` and `cb16.json` for `cashrows.py`. Try both files each week; governments already on the map are skipped. After saving, check the number for "other states" in the README by hand.
+Figures that are complete but waiting for county employment or a home value are kept outside the repository, in the collector's `rescore` folder: `hand15.json` for `weekly.py --hand` and `cb16.json` for `cashrows.py`. Try both files each week; governments already on the map are skipped. Saving also updates the state counts in the README and on the page.
 
 Leave other cash-basis reports in review, and take the government off the late list if its 2025 report is valid.
 
