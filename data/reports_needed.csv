@@ -31,7 +31,6 @@ CA,Rohnert Park,Small City,44894,No matching file in General Purpose
 PA,State College,Small City,41228,No matching file in General Purpose
 NJ,Kearny,Small City,40866,No matching file in General Purpose
 TX,Hurst,Small City,39500,No matching file in General Purpose
-SC,Newberry County,County,39203,No matching file in General Purpose
 TX,Hopkins County,County,38784,No matching file in General Purpose
 AR,Independence County,County,38345,No matching file in General Purpose
 CA,Claremont,Small City,36139,No matching file in General Purpose
@@ -64,12 +63,10 @@ WI,Pleasant Prairie,Small City,21802,No matching file in General Purpose
 OH,South Euclid,Small City,21363,No matching file in General Purpose
 CA,Greenfield,Small City,21042,No matching file in General Purpose
 MO,Arnold,Small City,21036,No matching file in General Purpose
-TX,Angleton,Small City,20979,No matching file in General Purpose
 MA,Marblehead,Small City,20576,No matching file in General Purpose
 SC,Barnwell County,County,20495,"The file found does not contain the published figures: wrong report, partial report, or unreadable scan"
 MA,Holden,Small City,20326,No matching file in General Purpose
 TX,La Marque,Small City,20194,No matching file in General Purpose
-TX,Seagoville,Small City,20124,No matching file in General Purpose
 TX,Gonzales County,County,20040,No matching file in General Purpose
 MO,Warrensburg,Small City,19998,No matching file in General Purpose
 MN,Sartell,Small City,19979,No matching file in General Purpose
@@ -88,21 +85,16 @@ CA,Coronado,Small City,18031,No matching file in General Purpose
 OH,Streetsboro,Small City,17877,No matching file in General Purpose
 OH,Tiffin,Small City,17729,No matching file in General Purpose
 WI,Cudahy,Small City,17704,No matching file in General Purpose
-WI,Ashwaubenon,Small City,17437,No matching file in General Purpose
-TX,Addison,Small City,17257,No matching file in General Purpose
 TX,Lockhart,Small City,17166,No matching file in General Purpose
 CA,Laguna Woods,Small City,17058,No matching file in General Purpose
-MN,Ham Lake,Small City,16905,No matching file in General Purpose
 MN,Hugo,Small City,16765,No matching file in General Purpose
 WI,Waunakee,Small City,16363,No matching file in General Purpose
-CA,Ripon,Small City,16252,No matching file in General Purpose
 AR,Cross County,County,16194,No matching file in General Purpose
 TX,Highland Village,Small City,16137,No matching file in General Purpose
 MN,Hibbing,Small City,15940,No matching file in General Purpose
 OR,Troutdale,Small City,15749,No matching file in General Purpose
 AR,Sevier County,County,15735,No matching file in General Purpose
 TX,Azle,Small City,15046,No matching file in General Purpose
-MN,Alexandria,Small City,14914,No matching file in General Purpose
 TX,Dumas,Small City,14834,No matching file in General Purpose
 GA,Screven County,County,14325,No matching file in General Purpose
 WI,Plover,Small City,14208,No matching file in General Purpose
@@ -117,7 +109,6 @@ WI,Stoughton,Small City,13134,No matching file in General Purpose
 WI,Baraboo,Small City,13096,No matching file in General Purpose
 OR,La Grande,Small City,13058,No matching file in General Purpose
 CA,Grand Terrace,Small City,12979,No matching file in General Purpose
-CA,Solana Beach,Small City,12868,No matching file in General Purpose
 CA,Palos Verdes Estates,Small City,12668,No matching file in General Purpose
 CA,San Anselmo,Small City,12645,No matching file in General Purpose
 TX,Levelland,Small City,12494,No matching file in General Purpose
@@ -128,14 +119,10 @@ AR,Forrest City,Small City,12340,No matching file in General Purpose
 TX,El Campo,Small City,12176,No matching file in General Purpose
 CA,San Marino,Small City,12105,No matching file in General Purpose
 TX,Borger,Small City,11892,No matching file in General Purpose
-TX,Fair Oaks Ranch,Small City,11744,No matching file in General Purpose
 AR,Little River County,County,11626,No matching file in General Purpose
 OH,Seven Hills,Small City,11560,No matching file in General Purpose
-CA,Signal Hill,Small City,11279,No matching file in General Purpose
-CA,Healdsburg,Small City,11231,No matching file in General Purpose
 NE,Lexington,Small City,11205,No matching file in General Purpose
 CA,Hillsborough,Small City,11171,No matching file in General Purpose
-CA,Canyon Lake,Small City,11161,No matching file in General Purpose
 TX,Snyder,Small City,11151,No matching file in General Purpose
 GA,Bacon County,County,11045,No matching file in General Purpose
 MT,Richland County,County,11028,No matching file in General Purpose
