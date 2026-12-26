@@ -76,7 +76,7 @@ Reports on a cash or state-rules basis (most of Kansas and New Jersey, and some 
 
 ## Scores based on unaudited data
 
-After adding or correcting governments, run `python scripts/columns.py TEXT_FOLDER`. It lists figures that may come from the wrong column (governmental activities only, or a component unit included) and General Fund balances stored as zero. Look at the page before changing anything.
+After adding or correcting governments, run `python scripts/columns.py TEXT_FOLDER`. It lists figures that may come from the wrong column (governmental activities only, or a component unit included) and General Fund balances stored as zero. Look at the page before changing anything. Then run `python scripts/activities.py TEXT_FOLDER`, which compares published expenses and revenues with the statement of activities.
 
 Reports without an auditor's opinion are scored, not held back. After `links.py`, run `python scripts/opinions.py ARCHIVE --save`. It looks for the opinion in each newly linked report and marks governments whose report has none, so the site shows a note. Reports it lists under "look at by hand" have pages that are pictures or symbols: open them, then set the answer in `data/opinion_check.json` as the script's help text describes.
 
