@@ -113,7 +113,9 @@ def solve(L,want=None,al=False,force=None):
     for lab,v,sec,ctx,pend in acc:
         full=(lab+' | '+(pend if not lab or re.match(r'(due|payable|current|long|portion|noncurr|within|in more|after|non|less|amount)',lab,re.I) or lab[:1].islower() else '')).strip()
         core=lab if lab else pend
-        if al and re.search('warrants?',full,re.I) and not re.search('interest',core,re.I): k='L'
+        if re.search(r'(cash|bail|performance|bid|surety|contractor.?s?|bond|court|civil|maintenance|subdivision|escrow|developer.?s?|road|construction) (bonds?|deposits?)\b(?!.*(note|payable, net))|bonds? held|due to bondholders|arbitrage|securities lending|retention|sureties',core,re.I) and not re.search('compensated|loans?\\b|notes?\\b',core,re.I): k='S'
+        elif re.search(r'(matured|accrued).{0,12}(compensated|leave|vacation|sick)|right.?(of|to).?use',core,re.I) and not re.search('interest|wage|salar|payroll',core,re.I): k='L'
+        elif al and re.search('warrants?',full,re.I) and not re.search('interest',core,re.I): k='L'
         elif CLM.search(full) and not re.search(r'noncurrent liabilities, inc|loans?\b|bonds?\b|notes?\b|leases?\b|compensated|absences|opeb|pension|debt',core if core==lab and not re.match(r'(due|payable|within|in more)',lab,re.I) else full,re.I): k='C'
         elif re.search('anticipation',full,re.I) and re.search('tax|revenue',full,re.I) and not re.search('bond',full,re.I): k='S'
         elif re.search('anticipation',full,re.I) and not re.search('interest|premium',core,re.I): k='B'
@@ -125,6 +127,22 @@ def solve(L,want=None,al=False,force=None):
         if k in 'LB': nar+=v
         if k=='C': cl+=v
     return dict(T=Ttot,ban=sum(v for k,_,v in cls if k=='B'),tie=tie,nar=nar,clm=cl,cls=cls,col=cc,ncol=len(vals),edge=tl[cc][0],T0=vals)
+POL=re.compile(r'pollut|remediat|asset retire|environmental|grant/settle',re.I)
+LF=re.compile(r'landfill|closure',re.I)
+VEND=re.compile(r'(accounts?|vouchers?|warrants?|contracts?|invoices|trade|vendor)\b.{0,25}claims|claims.{0,6}(and|&|/).{0,12}(accounts|vouchers|warrants|contracts|accrued)|insurance (withh|premium|deduct)|prepaid|tax|refund|deposit|due (to|from) |unearned|payroll|accrued exp|accrued liab|health insurance payable|escrow|interest|settlements? (payable )?to|cost settlement|cost report',re.I)
+def other(z):
+    """sort the claim-type lines of solve(): claims and landfill closure count as long-term liabilities, pollution cleanup and vendor claims do not.
+    A plain "claims payable" line is money owed to vendors when the statement has no accounts payable line."""
+    ap=any(re.search(r'accounts?.{0,12}pay|^payables|vouchers|accrued (liab|exp)|warrants',l,re.I) for k,l,v in z['cls'] if k!='C'); o=dict(claims=0,landfill=0,pollution=0,vendor=0)
+    for c,l,v in z['cls']:
+        if c!='C': continue
+        l0=l.split(' | ')[0]; core=l0 if len(l0)>3 and not re.match(r'(due|payable|within|in more|current|long|noncurr|portion|after|non)',l0,re.I) else l
+        t='landfill' if LF.search(core) else 'pollution' if POL.search(core) else 'vendor' if VEND.search(core) or not ap and re.match(r'^\W*claims?( payable)?\W*$',l0,re.I) else 'claims'
+        o[t]+=v
+    return o
+def total(z):
+    """long-term liabilities: bonds, loans, leases, pensions, OPEB, compensated absences, claims and landfill closure, with current portions"""
+    o=other(z); return z['nar']+o['claims']+o['landfill']
 def snp(t,exp=None):
     c=[]
     for i,p in enumerate(t):

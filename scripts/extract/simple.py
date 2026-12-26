@@ -122,7 +122,7 @@ def run(f):
         if not st: continue
         s0=[n for n in range(j[0]) if re.match('fundbalance|fundequity|nonspendable',k(G[n][0]))]; s0=s0[0] if s0 else st[-1]+1
         while s0 and False: pass
-        cat=None; S=dict(asg=0.,una=0.); tot=0.
+        cat=None; S=dict(asg=0.,una=0.,com=0.); tot=0.
         for lab,r in G[s0:j[0]]:
             q=k(lab); m=re.match('(?:fundbalances?)?(nonspend|restrict|commit|assign|unassign|unreserved|undesignated)',q)
             if m: cat=m.group(1)
@@ -131,8 +131,9 @@ def run(f):
             if cat is None: v=0 if not v else 9e99
             tot+=v
             if cat=='assign': S['asg']+=v
+            if cat=='commit': S['com']+=v
             if cat in('unassign','unreserved','undesignated'): S['una']+=v
-        if abs(tot-t[0][0])<=2: o['asg'],o['una'],tf=S['asg'],S['una'],t[0][0]; o['bs']=i+1; break
+        if abs(tot-t[0][0])<=2: o['asg'],o['una'],o['com'],tf=S['asg'],S['una'],S['com'],t[0][0]; o['bs']=i+1; break
     # governmental fund expenditures
     if 1:
       for i,p in enumerate(pg):
@@ -156,7 +157,7 @@ def run(f):
     if o.get('unp') is not None:
         try:
             z=liabilities.run(f,o['unp'])
-            if z and z['tie'] and z['align']: o['ltl']=z['nar']
+            if z and z['tie'] and z['align']: o['ltl']=liabilities.total(z)
             if z: o['T']=z['T']; o['cls']=z['cls']
         except Exception as e: pass
     return o

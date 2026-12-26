@@ -300,7 +300,7 @@ def bs(pages,start):
                 l=re.sub(r'^(un)?restricted\s*[,:/-]\s*(?=(un)?assigned|committed)','',l)
                 if re.match(r'^\W*(un.?assigned|unreserved|undesignated|unrestricted)',l): cur='una'
                 elif re.match(r'^\W*assigned',l): cur='asg'
-                elif re.match(r'^\W*committed',l): cur='comm'
+                elif re.match(r'^\W*commit',l): cur='comm'
                 elif re.match(r'^\W*restricted|reserved',l): cur='restr'
                 elif re.match(r'^\W*non.?spendable',l): cur='nonsp'
                 elif re.match('^total',l): continue
@@ -346,9 +346,9 @@ def run(path):
     b=bs(pages,s['page']); o['bs']=b
     if b: o['sre']=sre(pages,b['page']-1,b['fb'])
     f=s.get('scale',1.)
-    o['v']=dict(unp=s['unp'],exp=(a or {}).get('exp'),rev=(a or {}).get('rev'),ltl=l,gfx=(o.get('sre') or {}).get('gfx'),asg=(b or {}).get('asg'),una=(b or {}).get('una'))
+    o['v']=dict(unp=s['unp'],exp=(a or {}).get('exp'),rev=(a or {}).get('rev'),ltl=l,gfx=(o.get('sre') or {}).get('gfx'),asg=(b or {}).get('asg'),una=(b or {}).get('una'),com=(b or {}).get('comm'))
     o['v']={k:(v*f if v is not None else None) for k,v in o['v'].items()}
     e=(a or {});x=o.get('sre') or {}
-    o['chk']=dict(unp=bool(s.get('bal')),exp=bool(e.get('progok') and (e.get('tie') or e.get('roll'))),rev=bool(e.get('progok') and (e.get('roll') or e.get('tie'))),ltl=bool(s.get('sumok') and not u and (s.get('full') or s.get('near'))),gfx=bool(x.get('xok') and x.get('fbok')),asg=bool(b and b['ok']),una=bool(b and b['ok']))
+    o['chk']=dict(unp=bool(s.get('bal')),exp=bool(e.get('progok') and (e.get('tie') or e.get('roll'))),rev=bool(e.get('progok') and (e.get('roll') or e.get('tie'))),ltl=bool(s.get('sumok') and not u and (s.get('full') or s.get('near'))),gfx=bool(x.get('xok') and x.get('fbok')),asg=bool(b and b['ok']),una=bool(b and b['ok']),com=bool(b and b['ok']))
     return o
 if __name__=='__main__': print(json.dumps(run(sys.argv[1]),indent=1,default=str)[:6000])

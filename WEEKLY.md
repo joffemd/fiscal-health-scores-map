@@ -53,18 +53,18 @@ If the report follows GAAP, take these figures from it and put them in a JSON fi
 
     [{"st":"MO", "name":"Greene County", "fye":"2025-12-31",
       "file":"MO Greene County 2025.pdf", "pages":"24, 25, 27, 29",
-      "unp":0, "exp":0, "rev":0, "ltl":0, "gfx":0, "asg":0, "una":0, "note":""}]
+      "unp":0, "exp":0, "rev":0, "ltl":0, "gfx":0, "com":0, "asg":0, "una":0, "note":""}]
 
 | Key | Figure |
 |---|---|
 | `unp` | Unrestricted net position, total primary government |
 | `exp` | Total expenses, total primary government, Statement of Activities |
 | `rev` | Expenses plus the change in net position, total primary government |
-| `ltl` | Bonds, notes, loans, leases, subscriptions, compensated absences, net pension liability and OPEB, including the part due within one year. Bond anticipation notes count. |
+| `ltl` | Bonds, notes, loans, leases, subscriptions, compensated absences, net pension liability, OPEB, claims (self-insurance, workers' compensation, judgments) and landfill closure and post-closure costs, including the part due within one year. Bond anticipation notes count. |
 | `gfx` | General Fund total expenditures, governmental funds statement |
-| `asg`, `una` | General Fund assigned and unassigned fund balance |
+| `com`, `asg`, `una` | General Fund committed, assigned and unassigned fund balance |
 
-Leave out of `ltl`: claims and workers' compensation, landfill closure, pollution cleanup, deposits, retainage, unearned revenue, accrued interest, and short-term borrowing for cash flow such as tax anticipation notes. Take figures from the primary government column, never from component units or the prior year.
+Leave out of `ltl`: money owed to vendors (some reports call it claims payable), pollution cleanup and asset retirement costs shown on their own line, deposits, retainage, unearned revenue, accrued interest, and short-term borrowing for cash flow such as tax anticipation notes. Take figures from the primary government column, never from component units or the prior year.
 
 Before saving, confirm that total liabilities equal the sum of the liability lines, that opening net position plus the change (and any restatement) equals closing net position, and that the fund balance lines add to the General Fund total. If a figure does not tie, leave the government in review.
 
@@ -83,7 +83,7 @@ Reports without an auditor's opinion are scored, not held back. After `links.py`
 
 ## How the script decides
 
-- Two separate readers pull seven figures from the statements. A figure is used only if it ties to a statement total. The report goes to review if the two readers disagree on any figure, or if a ratio is far outside the usual range.
+- Two separate readers pull eight figures from the statements. A figure is used only if it ties to a statement total. The report goes to review if the two readers disagree on any figure, or if a ratio is far outside the usual range.
 - The government must be identified from the report's own cover, not only from the file name.
 - A report is held if its expenses seem to leave out business-type activities, or if the General Fund expenditures seem to come from a budget column.
 - Where a town and a village or city share a name (common in New York), the cover decides which one it is.

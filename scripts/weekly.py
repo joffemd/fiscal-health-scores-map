@@ -16,7 +16,8 @@ HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(
 def tool(name,*places):
     p=shutil.which(name)
     return p or next((q for q in places if os.path.exists(q)),None)
-PDF=os.environ.get('PDFTOTEXT') or tool('pdftotext',r'C:\poppler\poppler-26.09.0\Library\bin\pdftotext.exe',r'C:\Program Files\poppler\Library\bin\pdftotext.exe')
+POP=[q for q in (r'C:\poppler\poppler-26.09.0\Library\bin\pdftotext.exe',r'C:\Program Files\poppler\Library\bin\pdftotext.exe') if os.path.exists(q)]
+PDF=os.environ.get('PDFTOTEXT') or (POP+[None])[0] or tool('pdftotext')  # Poppler first: the pdftotext that comes with Git loses the columns
 OFFICE=tool('soffice',r'C:\Program Files\LibreOffice\program\soffice.exe',r'C:\Program Files (x86)\LibreOffice\program\soffice.exe')
 if PDF: os.environ['PDFTOTEXT']=PDF
 from filenames import BAD,clean
@@ -24,9 +25,9 @@ from census import U,find,STN,REPO
 from identify import ident,altok
 import run_archive as ra
 REPO=os.path.normpath(REPO); D=lambda *a: os.path.join(REPO,*a)
-K=('unp','exp','rev','ltl','gfx','asg','una')
-LABEL=dict(unp='unrestricted net position',exp='expenses',rev='revenues',ltl='long-term liabilities',gfx='General Fund expenditures',asg='General Fund assigned',una='General Fund unassigned')
-INP=dict(unp='Unrestricted net position',exp='Gov-wide expenses',rev='Gov-wide revenues',ltl='Total long-term liabilities',gfx='GF expenditures',asg='GF assigned',una='GF unassigned')
+K=('unp','exp','rev','ltl','gfx','asg','una','com')
+LABEL=dict(unp='unrestricted net position',exp='expenses',rev='revenues',ltl='long-term liabilities',gfx='General Fund expenditures',asg='General Fund assigned',una='General Fund unassigned',com='General Fund committed')
+INP=dict(unp='Unrestricted net position',exp='Gov-wide expenses',rev='Gov-wide revenues',ltl='Total long-term liabilities',gfx='GF expenditures',asg='GF assigned',una='GF unassigned',com='GF committed')
 MO=['','January','February','March','April','May','June','July','August','September','October','November','December']
 UP={u['pid']:u for u in U}; USED=set()
 TODAY=datetime.date.today(); NICE=f'{MO[TODAY.month]} {TODAY.day}, {TODAY.year}'
@@ -42,7 +43,7 @@ def tied(r):
     a=altok(r)
     if a and not('exp' in o and 'rev' in o): o['exp'],o['rev']=a[0],a[0]+a[1]
     L=r.get('L'); o.pop('ltl',None)
-    if isinstance(L,dict) and L['tie'] and L['al']: o['ltl']=L['nar']
+    if isinstance(L,dict) and L['tie'] and L['al']: o['ltl']=L['ltl']
     return o
 def judge(r):
     """returns (values, problems). A figure is used only if it ties to a statement total, and never if the two readers disagree."""
@@ -61,7 +62,7 @@ def judge(r):
     if not bad:
         if min(v['exp'],v['gfx'],v['rev'])<=0: bad.append('a total that must be above zero is not')
         elif not .4<v['rev']/v['exp']<2.5: bad.append('revenues and expenses are far apart')
-        elif v['ltl']/v['rev']>5 or v['ltl']<0 or abs(v['unp'])/v['exp']>8 or (v['asg']+v['una'])/v['gfx']>10 or v['exp']<v['gfx']*.5: bad.append('a ratio is far outside the usual range')
+        elif v['ltl']/v['rev']>5 or v['ltl']<0 or abs(v['unp'])/v['exp']>8 or (v['asg']+v['una']+v['com'])/v['gfx']>10 or v['exp']<v['gfx']*.5: bad.append('a ratio is far outside the usual range')
     return v,bad
 def read(a):
     try: return ra.one(a)
@@ -102,7 +103,7 @@ def jobs(need):
 # ---------- scoring ----------
 PRM=[(20,-.2,1),(30,2.5,.5),(30,.02,.32),(10,-.07,.03),(10,-.1,0)]
 def score(v,hv,em):
-    rt=[v['unp']/v['exp'],v['ltl']/v['rev'],(v['asg']+v['una'])/v['gfx'],hv[1]/hv[0]-1,em[1]/em[0]-1]
+    rt=[v['unp']/v['exp'],v['ltl']/v['rev'],(v['asg']+v['una']+(v.get('com') or 0))/v['gfx'],hv[1]/hv[0]-1,em[1]/em[0]-1]
     pt=[min(max(0,(q-lo)/((hi-lo)/w)),w) for q,(w,lo,hi) in zip(rt,PRM)]
     return rt,pt,round(sum(pt),1)
 def prepare(rows,G,CO):
@@ -130,7 +131,7 @@ def add(rows):
     for r in sorted(rows,key=lambda r:(r['g']['st'],r['g']['name'])):
         g=r['g']
         if (g['st'],g['name'].lower()) in have: print('already on the map:',g['st'],g['name']); continue
-        have.add((g['st'],g['name'].lower())); k+=1; v={q:round(r['v'][q]) for q in K}; m,d,_=r['fye']; mon=f'{MO[m][:3]} 2024 to {MO[m][:3]} 2025'; hand=r.get('hand')
+        have.add((g['st'],g['name'].lower())); k+=1; v={q:None if r['v'].get(q) is None else round(r['v'][q]) for q in K}; m,d,_=r['fye']; mon=f'{MO[m][:3]} 2024 to {MO[m][:3]} 2025'; hand=r.get('hand')
         z={INP[q]:v[q] for q in K}|{'ZHVI start':r['hv'][0],'ZHVI end':r['hv'][1],'Employment start':r['em'][0],'Employment end':r['em'][1]}
         val={'State':g['st'],'Entity':g['name'],'Type':g['type'],'Population':g['pop'],'Employment region':g['region'],'Fiscal year end':f'{MO[m]} {d}, 2025','FYE month':f'2025-{m:02d}','Change months':mon,'LTL method':'snp_line_items_direct' if hand else 'snp_line_items_recheck','Source ACFR file':r['file'],'ACFR pages used':r['pages'],'Home value source':r['src']}|z
         for h,q in val.items(): ws.cell(k,H[h]).value=q

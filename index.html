@@ -219,8 +219,8 @@ footer .wrap{padding-bottom:64px}
 <footer class="band">
   <div class="wrap">
     <p><strong>Demonstration project:</strong> inputs have not been fully checked and should not be relied upon. Questions or corrections: <a href="mailto:marc@publicsectorcredit.org" style="color:inherit">marc@publicsectorcredit.org</a>.</p>
-    <p>Method: five metrics scored linearly between a zero-point and a full-point value and capped (Warning Signs method): unrestricted net position / expenses (20), long-term liabilities / revenues (30), General Fund assigned + unassigned balance / GF expenditures (30), one-year home value change (10) and one-year county employment change (10). The 965 governments that do not report under GAAP are scored on <a href="#method" style="color:inherit">four different indicators</a>.</p>
-    <p>Sources: city, county and township ACFRs for fiscal years ending in 2025 (California entities from the supplied extraction file; others hand- or script-extracted from acfrs.reason.org, plus a supplied fiscal-health-inputs.csv for the CSV additions), Zillow Home Value Index, and BLS Local Area Unemployment Statistics. Kansas and New Jersey: 2025 regulatory-basis reports, and New Jersey Division of Taxation equalized valuations for 2022 and 2025. Other non-GAAP states: 2025 cash-basis or regulatory reports and, where noted, state retirement system reports. Puerto Rico: municipio financial statements for the year ended June 30, 2025, and the FHFA house price index for the whole island, because Zillow does not cover it. Six municipios (Cataño, Cayey, Guayama, Salinas, Toa Alta and Vega Baja) do not report a pension liability; we estimate it from their retiree benefit payments, and their pages say so. Big cities are those with a 2024 Census population of 100,000 or more. The smaller-cities sample was extracted more lightly than the large-city sample, and CSV figures are used as supplied, except that for 233 CSV entities lacking long-term liabilities those were extracted by script from the ACFR's Statement of Net Position and not individually reviewed.</p>
+    <p>Method: five metrics scored linearly between a zero-point and a full-point value and capped (Warning Signs method): unrestricted net position / expenses (20), long-term liabilities / revenues (30), General Fund committed + assigned + unassigned balance / GF expenditures (30), one-year home value change (10) and one-year county employment change (10). The 965 governments that do not report under GAAP are scored on <a href="#method" style="color:inherit">four different indicators</a>.</p>
+    <p>Sources: annual financial reports of cities, counties, townships, towns, villages and boroughs for fiscal years ending in 2025 (California entities from the supplied extraction file; others hand- or script-extracted from acfrs.reason.org, plus a supplied fiscal-health-inputs.csv for the CSV additions), Zillow Home Value Index, and BLS Local Area Unemployment Statistics. Kansas and New Jersey: 2025 regulatory-basis reports, and New Jersey Division of Taxation equalized valuations for 2022 and 2025. Other non-GAAP states: 2025 cash-basis or regulatory reports and, where noted, state retirement system reports. Puerto Rico: municipio financial statements for the year ended June 30, 2025, and the FHFA house price index for the whole island, because Zillow does not cover it. Six municipios (Cataño, Cayey, Guayama, Salinas, Toa Alta and Vega Baja) do not report a pension liability; we estimate it from their retiree benefit payments, and their pages say so. Big cities are those with a 2024 Census population of 100,000 or more. The smaller-cities sample was extracted more lightly than the large-city sample, and CSV figures are used as supplied, except that for 233 CSV entities lacking long-term liabilities those were extracted by script from the ACFR's Statement of Net Position and not individually reviewed.</p>
   <p id="center">This site is a project of the <a href="https://projects.propublica.org/nonprofits/organizations/465149449" style="color:inherit">Center for Municipal Finance</a>, a 501(c)(3) nonprofit in Walnut Creek, California.</p>
   </div>
 </footer>
@@ -232,7 +232,7 @@ footer .wrap{padding-bottom:64px}
 const P=[
  {name:'Unrestricted net position / expenses',w:20,min:-0.2,max:1,fmt:'pct'},
  {name:'Long-term liabilities / revenues',w:30,min:2.5,max:0.5,fmt:'x'},
- {name:'GF assigned + unassigned / GF expenditures',w:30,min:0.02,max:0.32,fmt:'pct'},
+ {name:'GF reserves / GF expenditures',w:30,min:0.02,max:0.32,fmt:'pct'},
  {name:'Home value change',w:10,min:-0.07,max:0.03,fmt:'pct'},
  {name:'County employment change',w:10,min:-0.1,max:0,fmt:'pct'}];
 const PA={
@@ -245,13 +245,13 @@ const ABOUT=[
   'Why it matters: a government with a cushion can absorb a recession or an emergency without cutting services or raising taxes right away.',
   'Reading it: 50% means the cushion equals about six months of expenses. A negative figure means obligations exceed the resources available to meet them. Pension and retiree health promises are often the cause, so a negative figure is a long-term warning and does not mean the government is out of cash today.']},
  {s:'long-term liabilities',t:[
-  'What it measures: how much the government owes over the long run compared with one year of revenue. It counts bonds, loans, leases, unused employee leave, pensions and retiree health care, including the part due within a year. Some reports combine other obligations, such as legal claims, in the same total.',
+  'What it measures: how much the government owes over the long run compared with one year of revenue. It counts bonds, loans, leases, unused employee leave, pensions, retiree health care, claims (such as self-insurance, workers\u2019 compensation and court judgments) and the cost of closing landfills, including the part due within a year. Some reports combine other obligations in the same total.',
   'Why it matters: money that goes to old debts and retirement promises is not available for current services.',
   'Reading it: lower is better. 1.00× means the government owes about one full year of revenue. Above 2.50× earns no points.']},
  {s:'General Fund reserves',t:[
   'What it measures: savings in the General Fund, the main account that pays for everyday services such as police, parks and administration, compared with one year of General Fund spending.',
   'Why it matters: these reserves cover the gap when revenue drops or a large bill arrives.',
-  'Reading it: 17% is about two months of spending. Below 2% earns no points. We count only assigned and unassigned balances. A few governments, including New York City, hold their rainy day money in a committed balance, which this indicator does not count.']},
+  'Reading it: 17% is about two months of spending. Below 2% earns no points. We count committed, assigned and unassigned balances. We leave out money that cannot be spent, such as inventory, and money restricted by outside rules.']},
  {s:'home values',t:[
   'What it measures: the change in the typical home value over the year that ended in the last month of the fiscal year, from the Zillow Home Value Index. If Zillow has no figure for a place, we use its county. Zillow does not cover Puerto Rico, so all municipios use one island-wide index from the Federal Housing Finance Agency.',
   'Why it matters: property taxes are a main source of local revenue, and home values show where the tax base is heading.',
@@ -317,8 +317,9 @@ const TERMS={
  'Unrestricted net position':'Assets minus liabilities, leaving out capital assets and money restricted to a set purpose. A negative figure is shown in red.',
  'Government-wide expenses':'The full cost of running the government for the year, including utilities and other fee-supported services.',
  'Government-wide revenues':'Everything the government took in for the year: taxes, fees, grants and other income.',
- 'Long-term liabilities':'Bonds, loans, leases, unused employee leave, pensions and retiree health care, including the part due within a year.',
+ 'Long-term liabilities':'Bonds, loans, leases, unused employee leave, pensions, retiree health care, claims and landfill closure costs, including the part due within a year.',
  'General Fund expenditures':'One year of spending from the main account for everyday services.',
+ 'GF committed balance':'General Fund savings that the governing board has formally set aside for a purpose, often a rainy day fund. Only the board can change that.',
  'GF assigned balance':'General Fund savings that officials intend to use for a specific purpose. They can usually change that plan.',
  'GF unassigned balance':'General Fund savings with no planned use. This is the most flexible money a government has.',
  'House price index, start':'The Federal Housing Finance Agency house price index for all of Puerto Rico, second quarter of 2024.',
@@ -479,6 +480,7 @@ function detail(e){
           ['Government-wide revenues',money(I['Gov-wide revenues'])],
           ['Long-term liabilities',money(I['Total long-term liabilities'])],
           ['General Fund expenditures',money(I['GF expenditures'])],
+          ['GF committed balance',I['GF committed']==null?'Not read, not counted':money(I['GF committed'])],
           ['GF assigned balance',money(I['GF assigned'])],
           ['GF unassigned balance',money(I['GF unassigned'])]])}
         <h3>Local economy</h3>${dl([

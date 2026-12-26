@@ -6,7 +6,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from filenames import *
 import statements,liabilities,simple
 PDFTOTEXT=os.environ.get('PDFTOTEXT','pdftotext')
-K=('unp','exp','rev','ltl','gfx','asg','una')
+K=('unp','exp','rev','ltl','gfx','asg','una','com')
 def status(o):
     if not o: return 'nofile'
     if o.get('chars',0)<8000 or o.get('chars',0)/max(o.get('n',1),1)<150: return 'scan'
@@ -102,7 +102,7 @@ def one(a):
         if o.get('v') and o['v'].get('unp') is not None:
             try:
                 z=liabilities.run(t,o['v']['unp'])
-                if z: r['L']=dict(nar=z['nar']*z['scale'],clm=z['clm']*z['scale'],T=z['T']*z['scale'],tie=z['tie'],al=z.get('align'),cls=[(k,re.sub(r'\s+',' ',l)[:34],v) for k,l,v in z['cls'] if v])
+                if z: r['L']=dict(ltl=liabilities.total(z)*z['scale'],nar=z['nar']*z['scale'],clm=z['clm']*z['scale'],T=z['T']*z['scale'],tie=z['tie'],al=z.get('align'),cls=[(k,re.sub(r'\s+',' ',l)[:34],v) for k,l,v in z['cls'] if v])
             except Exception as e: r['L']=repr(e)[:50]
         try: B=simple.run(t); r['B']={k:B.get(k) for k in K+('snp','soa','bs','sre')}
         except Exception as e: r['B']={}

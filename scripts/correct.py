@@ -5,12 +5,25 @@
 FILE is JSON: {"fix":[{"st":"GA","name":"Monroe County","file":"GA Monroe County 2025.pdf","page":"8, 9, 10, 12","basis":"why",
 "fye":"2025-12-31","unp":0,...}], "remove":[{"st":"OH","name":"Lorain County","why":"reason"}]}
 A fix gives only the figures that change (keys as in WEEKLY.md). Give "fye" only if the fiscal year end changes. Scores are recalculated
+"other" and "reviews" come from the reviewer page: "other" gives any input under its entities.json name ("values"), for every scoring system,
+and "reviews" marks governments that a person has checked. Scores are recalculated
 with weekly.py's formula, each change is listed on the Corrections sheet, and the row of a removed government is left blank."""
 import sys,os
 if not sys.flags.utf8_mode:
     import subprocess; sys.exit(subprocess.call([sys.executable,'-X','utf8',*sys.argv]))
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import json,datetime,openpyxl,weekly as w
+import json,re,datetime,openpyxl,weekly as w
+ALTP=[(40,2.5,.1),(40,.02,.4),(10,-.07,.03),(10,-.1,0)]; ALTN=ALTP[:2]+[(10,-.2,.1),(10,-.1,0)]
+EC={'hv0':'ZHVI start','hv1':'ZHVI end','e0':'Employment start','e1':'Employment end'}
+COL={'KS':EC|{'uc':'Unencumbered cash, General Fund','gfx':'General Fund expenditures','rec':'Total receipts, all funds','debt':'Long-term debt','pen':'Net pension liability (KPERS, KP&F)','comp':'Compensated absences'},
+ 'CB':EC|{'fb':'Fund balance, General Fund','gfx':'General Fund spending','rev':'Revenue, all funds','debt':'Debt','pen':'Net pension liability','opeb':'Retiree health liability','comp':'Unused leave'},
+ 'NJ':EC|{'fb':'Fund balance, Dec 31 or June 30','spend':'Own spending','rev':'Own revenue','nd':'Statutory net debt','pen':'Net pension liability','opeb':'Own OPEB liability','comp':'Compensated absences','ev0':'Equalized value 2022','ev1':'Equalized value 2025'}}
+def rescore(e):
+    """ratio, points and score of any government from its inputs"""
+    i=e['inp']; z=lambda *k: sum(i.get(x) or 0 for x in k); a=e.get('alt')
+    if not a: return w.score({k:i[w.INP[k]] for k in w.K},(i['ZHVI start'],i['ZHVI end']),(i['Employment start'],i['Employment end']))
+    rt={'KS':lambda:[z('debt','pen','comp')/i['rec'],i['uc']/i['gfx'],i['hv1']/i['hv0']-1],'CB':lambda:[z('debt','pen','opeb','comp')/i['rev'],i['fb']/i['gfx'],i['hv1']/i['hv0']-1],'NJ':lambda:[z('nd','pen','opeb','comp')/i['rev'],i['fb']/i['spend'],i['ev1']/i['ev0']-1]}[a]()+[i['e1']/i['e0']-1]
+    rt=[round(x,8) for x in rt]; pt=[round(min(max(0,(q-lo)/((hi-lo)/wt)),wt),6) for q,(wt,lo,hi) in zip(rt,ALTN if a=='NJ' else ALTP)]; return rt,pt,round(sum(pt),1)
 def main():
     a=[x for x in sys.argv[1:] if x!='--save']; save='--save' in sys.argv; Q=json.load(open(a[0],encoding='utf-8')); E=w.rj('entities.json'); n0=len(E); X=w.D('data','FY2025_Fiscal_Health_Scores.xlsx'); wb=openpyxl.load_workbook(X)
     G,CO=w.reference(); day=w.NICE; cor=wb['Corrections']; aud=wb['Audit']
@@ -35,7 +48,7 @@ def main():
             for k in ('fye','months'):
                 if k in e: e[k]={'fye':f'{w.MO[m]} {d.day}, 2025','months':mon}[k]
         for k,x in new.items():
-            if abs(e['inp'][k]-x)>.5: ch.append((k,e['inp'][k],x)); e['inp'][k]=x; s.cell(r,H[k]).value=x
+            if e['inp'][k] is None or abs(e['inp'][k]-x)>.5: ch.append((k,e['inp'][k],x)); e['inp'][k]=x; s.cell(r,H[k]).value=x
         i=e['inp']; v={k:i[w.INP[k]] for k in w.K}; rt,pt,sc=w.score(v,(i['ZHVI start'],i['ZHVI end']),(i['Employment start'],i['Employment end']))
         assert len(rt)==len(e['ratio'])==5 and len(pt)==len(e['pts'])==5; e['ratio'],e['pts'],e['score']=rt,pt,sc
         for k in H:
@@ -44,6 +57,19 @@ def main():
         if q.get('page'): e['pages']=q['page']
         for k,x,y in ch: cor.append([e['st'],e['name'],s.title,r,k,x,y,old,sc,q['file'],q.get('page'),f"{q['basis']} ({day})"])
         aud.append([e['st'],e['name'],s.title,r,'Corrected',', '.join(c[0] for c in ch),None,old,sc]); print('corrected',e['st'],e['name'],old,'->',sc,ch)
+    for q in Q.get('other',[]):
+        e=ent(q); s,r,H=row(e); old=e['score']; ch=[]; assert (e.get('alt') or 'GAAP')==q['scoring'],('scoring system',q)
+        for k,x in q['values'].items():
+            if k=='pages': ch.append(('Report pages',e.get('pages'),x)); e['pages']=x; h=next((h for h in ('ACFR pages used','Report pages used') if h in H),None)
+            else: assert k in e['inp'],('no such input',k); ch.append((k,e['inp'][k],x)); e['inp'][k]=x; h=COL[e['alt']][k] if e.get('alt') else k
+            if h: s.cell(r,H[h]).value='Not disclosed' if x is None else x
+        e['ratio'],e['pts'],e['score']=rescore(e); sc=e['score']; e['notes']=(str(e['notes'] or '')+f" Corrected {day}: {', '.join(c[0] for c in ch)}.").strip()
+        for k,x,y in ch: cor.append([e['st'],e['name'],s.title,r,k,x,y,old,sc,q.get('file'),q.get('page'),f"{q['basis']} ({day})"])
+        print('corrected',e['st'],e['name'],old,'->',sc,ch)
+    for k in sorted({x['key'] for x in Q.get('reviews',[]) if not x.get('undone')}):
+        z=[e for e in E if e['st']+'|'+e['name']==k]
+        if len(z)==1: z[0]['notes']=re.sub(r'\s*No figure was checked by a person\.','',str(z[0]['notes'] or ''))+f' Reviewed by a person {day}.'; print('reviewed',k)
+        else: print('review not placed, name not unique on the map:',k)
     for q in Q.get('remove',[]):
         e=ent(q); s,r,H=row(e); cor.append([e['st'],e['name'],s.title,r,'Entity removed',e['name'],None,e['score'],None,None,None,f"{q['why']} ({day})"])
         for c in s[r]: c.value=None
