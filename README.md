@@ -242,7 +242,7 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 
 ### December 26, 2026: source notes
 
-- **Outdated notes.** Notes for New York, NY, Wilmington, DE, Billings, MT, Albuquerque, NM, Casper, WY and Homer Township, IL were written before committed General Fund balances counted, and now say that they do. No score changed. New York still gets no points for this indicator, because its committed balance is 1.8% of spending and points begin at 2%.
+- **Outdated notes.** Notes for New York, NY, Wilmington, DE, Billings, MT, Albuquerque, NM, Casper, WY and Homer Township, IL were written before committed General Fund balances counted, and now say that they do. No score changed. New York still gets no points for this indicator, because its committed balance is 1.8% of spending and points begin at 2%. Its note also says that the city used $3.8 billion of its surplus to prepay the next year's debt service costs, which are not counted.
 - **Corrected.** Paradise Township, IL now counts its committed balance of $7,231. Its score stays at 100.
 - **Reviewers.** Source notes can be edited on the reviewer page. `scripts/correct.py` applies the approved text and keeps the old text on the Corrections sheet.
 
