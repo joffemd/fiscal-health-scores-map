@@ -7,7 +7,7 @@ These instructions are for Claude Code running on Marc's Windows laptop, after t
 ## Needs
 
 - Python 3.9 or later with `openpyxl` (`pip install openpyxl`).
-- `pdftotext`. Git for Windows includes one, and the script finds it there. Otherwise install poppler and set `PDFTOTEXT` to its full path.
+- `pdftotext` from Poppler. On Marc's laptop it is at `C:\poppler\poppler-26.09.0\Library\bin\pdftotext.exe`, and the script looks there first. Elsewhere, set `PDFTOTEXT` to its full path. Do not use the copy that comes with Git for Windows: it is a different program (Xpdf), it shifts the columns, and the readers then reject nearly every report or pick wrong figures.
 - LibreOffice is optional. With it, the script recalculates the workbook and checks that every workbook score equals the map score. Without it, the workbook calculates when it is opened in Excel, and that check is skipped.
 - Internet access to `api.bls.gov` for county employment not already in `data/county_jobs.csv`.
 
@@ -73,10 +73,20 @@ Before saving, confirm that total liabilities equal the sum of the liability lin
 
 Reports on a cash or state-rules basis (most of Kansas and New Jersey, and some governments elsewhere) use a different scoring system that this script does not cover. Leave those in review, and take the government off the late list if its 2025 report is valid.
 
+## Scores based on unaudited data
+
+Reports without an auditor's opinion are scored, not held back. After `links.py`, run `python scripts/opinions.py ARCHIVE --save`. It looks for the opinion in each newly linked report and marks governments whose report has none, so the site shows a note. Reports it lists under "look at by hand" have pages that are pictures or symbols: open them, then set the answer in `data/opinion_check.json` as the script's help text describes.
+
+## Correcting or removing a government
+
+`scripts/correct.py` changes a government that is already on the map, in `entities.json` and the workbook together, and records it on the `Corrections` sheet. The top of the script shows the format. Without `--save` it only shows what would change. Run `links.py` afterwards.
+
 ## How the script decides
 
 - Two separate readers pull seven figures from the statements. A figure is used only if it ties to a statement total. The report goes to review if the two readers disagree on any figure, or if a ratio is far outside the usual range.
 - The government must be identified from the report's own cover, not only from the file name.
+- A report is held if its expenses seem to leave out business-type activities, or if the General Fund expenditures seem to come from a budget column.
+- Where a town and a village or city share a name (common in New York), the cover decides which one it is.
 - A government comes off the late list only when the file has an auditor's report, a 2025 fiscal year end, at least 25 pages and financial statements, and names that government on its cover.
 - Files are remembered by state and size in `data/reports_seen.csv`, so a renamed file is not read again. Use `--again` to reread them.
 - No figure is checked by a person.

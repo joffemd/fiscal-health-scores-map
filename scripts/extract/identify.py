@@ -29,6 +29,18 @@ def ident(r):
     if u['t']=='2' and (r.get('tw') or [0])[0]>10*max(1,(r['tw'][2]+r['tw'][1]+r['tw'][3])):
         z=[x for x in U if x['st']==st and x['t']=='3' and nz(x['base'])==nz(u['base']) and (not cty or nz(x['cty']) in [nz(c) for c in cty])]
         if z: u=z[0]
+    # town file vs the village or city of the same name, and the reverse
+    q=lambda *w: any(k+'of'+b in lows for k in w); other=None
+    if u['t']=='2' and u['kind']!='TOWN' and q('town') and not q('village','city','borough'): other='3'
+    if u['t']=='3' and q('village','city') and not q('town','township'): other='2'
+    if other:
+        z=[x for x in U if x['st']==st and x['t']==other and nz(x['base'])==nz(u['base'])]; c=[x for x in z if nz(x['cty']) in [nz(c) for c in cty] or nz(x['cty'])==nz(u['cty'])]; z=c or z
+        if len(z)==1: u=z[0]
+        elif z: return None,'a town and a village share this name'
+    # county report filed under the name of a township or city in it
+    if u['t']!='1' and (b+'county' in lows[:120] or 'countyof'+b in lows[:120]) and not re.search('(city|town|village|borough|township)of'+b+'|'+b+'(charter)?(township|city|town|village)',lows):
+        z=[x for x in U if x['st']==st and x['t']=='1' and nz(x['base'])==nz(u['base'])]
+        if len(z)==1: u=z[0]
     return u,'ok' if b in lows else 'nocover'
 def altok(r):
     a=r.get('alt'); 

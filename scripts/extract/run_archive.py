@@ -62,6 +62,19 @@ def alt(pg):
             else: k=2 if len(ch)>=3 and abs(ch[0]+ch[1]-ch[2])<=2 else 0; ok=False
             return dict(p=i+1,exp=abs(ex),g=g and g[:6],b=b and b[:6],t=t and t[:6],ch=ch[:5],en=en and en[:5],be=be and be[:5],k=k,ok=ok)
     return None
+def partial(x):
+    """signs that a figure is only part of the total: expenses of governmental activities alone, or a budget column"""
+    num=lambda l:[t[0] for t in statements.toks(l)]; gov=set(); mda=set(); bud=set(); act=set(); biz=False
+    for l in x.split('\n'):
+        q=l.strip().lower()
+        if not q.startswith('total'): continue
+        v=num(l)
+        if not v: continue
+        if re.match(r'total\s+governmental',q): gov.add(abs(v[0]))
+        if re.match(r'total\s+net\s+(position|assets)',q) and any(v[i+1] and abs(v[i]+v[i+1]-v[i+2])<=3 for i in range(len(v)-2)): biz=True
+        if re.match(r'total\s+(expenses|primary\s+gov)',q) and len(v)>=3 and any(p>0 and abs(v[0]+p-t)<=3 for p in v[1:] for t in v[1:]): mda.add(abs(v[0]))
+        if re.match(r'total\s+expenditures',q): (bud if len(v)==4 and v[3] and abs(abs(v[1]-v[2])-abs(v[3]))<=1 else act).add(abs(v[0]))
+    return dict(gov=sorted(gov),mda=sorted(mda),biz=biz,bud=sorted(bud-act))
 def one(a):
     p,st,name,pids=a; r=dict(f=os.path.basename(p),st=st,n=name,p=pids)
     with tempfile.TemporaryDirectory() as d:
@@ -77,7 +90,7 @@ def one(a):
         r['stc']=C.Counter({s:len(re.findall(r'\b'+v+r'\b',low)) for s,v in STN.items()}).most_common(3)
         r['cty']=C.Counter(m.lower() for m in re.findall(r"\b((?:St\. |Saint |Van |De |La |Le |Du |Grand |Rock |Jo )?[A-Z][A-Za-z']+) (?:County|COUNTY|Parish)\b",x[:150000])).most_common(4)
         r['tw']=[len(re.findall(k,low)) for k in ('township','village of','city of','town of','county of')]
-        r['alt']=alt(pg)
+        r['alt']=alt(pg); r['part']=partial(x)
         try: o=statements.run(t)
         except Exception as e: r['s']='err '+repr(e)[:60]; return r
         r['s']=status(o); r['v']=o.get('v'); r['chk']=o.get('chk'); r['ok1']=checked(o)

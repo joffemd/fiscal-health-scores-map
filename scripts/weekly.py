@@ -16,7 +16,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(
 def tool(name,*places):
     p=shutil.which(name)
     return p or next((q for q in places if os.path.exists(q)),None)
-PDF=os.environ.get('PDFTOTEXT') or tool('pdftotext',r'C:\Program Files\Git\mingw64\bin\pdftotext.exe',r'C:\Program Files\poppler\Library\bin\pdftotext.exe')
+PDF=os.environ.get('PDFTOTEXT') or tool('pdftotext',r'C:\poppler\poppler-26.09.0\Library\bin\pdftotext.exe',r'C:\Program Files\poppler\Library\bin\pdftotext.exe')
 OFFICE=tool('soffice',r'C:\Program Files\LibreOffice\program\soffice.exe',r'C:\Program Files (x86)\LibreOffice\program\soffice.exe')
 if PDF: os.environ['PDFTOTEXT']=PDF
 from filenames import BAD,clean
@@ -55,6 +55,9 @@ def judge(r):
         else: v[k]=z
     if isinstance(r.get('L'),dict) and any(k in 'LB' and re.match(r'total (current|liabil)',l,re.I) for k,l,_ in r['L'].get('cls') or []): bad.append('current liabilities could not be split from long-term liabilities')
     if r['s'].startswith('mode'): bad.append('the statement layout is unusual')
+    q=r.get('part') or {}; near=lambda k,name: v.get(k) is not None and any(abs(x*m-v[k])<=2*m for x in q.get(name) or [] for m in (1,1000))
+    if near('exp','mda') or q.get('biz') and near('exp','gov'): bad.append('expenses may leave out business-type activities')
+    if near('gfx','bud'): bad.append('General Fund expenditures may be a budget figure')
     if not bad:
         if min(v['exp'],v['gfx'],v['rev'])<=0: bad.append('a total that must be above zero is not')
         elif not .4<v['rev']/v['exp']<2.5: bad.append('revenues and expenses are far apart')
@@ -74,7 +77,10 @@ def is_audit(r,why): return bool(r.get('aud') and fye(r) and r.get('pg',0)>=25 a
 
 # ---------- reference data ----------
 def reference():
-    j=json.loads(gzip.open(D('data','reference_unscored.json.gz')).read().decode()); return {g['pid']:g for g in j['governments']},{(a,b):x for a,b,x in j['counties']}
+    j=json.loads(gzip.open(D('data','reference_unscored.json.gz')).read().decode())
+    for g in j['governments']:                      # the Census list leaves out a "City" that is part of these names
+        if (g['st'],g['name']) in (('TX','Gun Barrel'),('CA','Sand')): g['name']+=' City'
+    return {g['pid']:g for g in j['governments']},{(a,b):x for a,b,x in j['counties']}
 def jobs(need):
     """county employment for (fips, month), from data/county_jobs.csv, then the BLS public API"""
     p=D('data','county_jobs.csv'); J={(x['fips'],int(x['month'])):(int(x['jobs_2024']),int(x['jobs_2025'])) for x in csv.DictReader(open(p,encoding='utf-8'))}
@@ -217,7 +223,7 @@ def main():
                 p=os.path.join(root,st,f); size=str(os.path.getsize(p))
                 if (st,size) in old and not a.again: c['seen before']+=1; continue
                 if BAD.search(f[3:]): c['special-purpose']+=1; continue
-                f1=re.sub(r'\s*\(Report \d+\)|(?<=2025) \(\d\) 2025(?=\.pdf)','',f); s,n=clean(f1); q=re.match(r'^(.+?) \(([^)]*?(?:County|Parish|Region))\)',f1[3:]); m=re.match(r'^(.*\b(?:township|town|city|village)\b),\s*(.+ county)$',n,re.I); h=find(st,q.group(1),q.group(2)) if q else find(s,m.group(1),m.group(2)) if m else find(s,n)
+                f1=re.sub(r'\s*\(Report \d+\)|(?<=2025) \(\d\) 2025(?=\.pdf)','',f); s,n=clean(f1); q=re.match(r'^(.+?) \(([^)]+? (?:County|Parish|Region))\)',f1[3:]); m=re.match(r'^(.*\b(?:township|town|city|village)\b),\s*(.+ county)$',n,re.I); h=find(st,q.group(1),q.group(2)) if q else find(s,m.group(1),m.group(2)) if m else find(s,n)
                 if f in USED or h and all(u['pid'] in done for u in h): c['already on the map']+=1; continue
                 L.append(((p,st,n,[u['pid'] for u in h if u['pid'] not in done][:12]),size))
         L=L[:a.limit]; print(dict(c),'files to read:',len(L),flush=True); size={os.path.basename(x[0][0])+x[0][1]:x[1] for x in L}; R=[]
@@ -225,7 +231,7 @@ def main():
             for i,r in enumerate(pool.imap_unordered(read,[x[0] for x in L],2),1):
                 R.append(r)
                 if i%50==0: print(f'  read {i} of {len(L)}',flush=True)
-        best={}
+        best={}; ON={(e['st'],)+tuple(round(e['inp'].get(INP[k]) or 0) for k in('unp','exp','gfx')):e['name'] for e in rj('entities.json')}   # one report, one government
         for r in sorted(R,key=lambda r:(r['st'],r['f'])):
             def out(status,why,u=None):
                 nm=(G.get(u['pid']) or {}).get('name') or u['base'].title() if u else r['n']
@@ -243,6 +249,8 @@ def main():
             if any(r['cash']) : out('review','cash or state-rules basis: needs the different scoring system',u); continue
             v,bad=judge(r)
             if bad: out('review','; '.join(bad[:3]),u); continue
+            twin=ON.get((u['st'],round(v['unp']),round(v['exp']),round(v['gfx'])))
+            if twin: out('skip','same figures as '+twin+', already on the map',u); continue
             if u['pid'] in best:
                 if best[u['pid']]['v']!=v: out('review','another file for this government gives different figures',u)
                 else: out('skip','second copy',u)

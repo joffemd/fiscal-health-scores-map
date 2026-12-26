@@ -1,4 +1,4 @@
-{"started":"2026-12-24","updated":"2026-12-24","fields":"name, state, type, population, fiscal year end (J June 30, S September 30, D December 31), 2024 audit filed, days late, note, source","rows":[
+{"started":"2026-12-24","updated":"2026-12-25","fields":"name, state, type, population, fiscal year end (J June 30, S September 30, D December 31), 2024 audit filed, days late, note, source","rows":[
 ["Norfolk County","MA","County",740754,"J","2026-06-15",441,"Its 2024 audit says accounts were not reconciled promptly, delaying audits over several years.","https://fac.procurementexpress.com/audits/403687"],
 ["Madison County","AL","County",423355,"S","2026-03-20",263,"Published a September 30, 2025 financial report in a newspaper on December 24, 2025. The notice does not say whether the figures were audited.","https://speakinoutweeklynews.net/wp-content/uploads/2025/12/reduced.SON_.12.24.2025.PAGEB5_.pdf"],
 ["Newark","NJ","City",317303,"D","2026-05-14",226,"The city's audit page ends with 2021.",null],
@@ -58,11 +58,10 @@
 ["Colbert County","AL","County",58785,"S","2025-12-08",161,"No 2025 audit found on the state auditor's site.",null],
 ["National City","CA","City",58460,"J","2025-12-10",254,null,null],
 ["Lancaster","PA","City",58441,"D","2026-02-06",129,null,null],
-["Grady County","OK","County",58353,"J","2025-11-13",227,null,null],
 ["Pocatello","ID","City",58231,"S","2026-07-23",388,null,null],
 ["Texas City","TX","City",57875,"S","2026-05-14",318,null,null],
 ["Southaven","MS","City",57493,"S","2025-09-30",92,"The state auditor's site shows 2024 as the latest.",null],
 ["Coffee County","AL","County",56358,"S","2026-11-19",507,"No 2025 audit found on the state auditor's site.",null],
-["Methuen","MA","City",54272,"J","2025-07-21",112,"The city's archive lists 2023 as its latest audited statements.","https://methuen.gov/Archive.aspx"],
 ["Tuolumne County","CA","County",53893,"J","2026-09-04",522,null,null],
-["Troy","NY","City",51065,"D","2026-01-06",98,"The city's audit archive ends with 2024.","https://www.troyny.gov/Archive.aspx?AMID=40"]],"removed":[]}
+["Troy","NY","City",51065,"D","2026-01-06",98,"The city's audit archive ends with 2024.","https://www.troyny.gov/Archive.aspx?AMID=40"]],"removed":[["Methuen","MA","2026-12-25","scored"],
+["Grady County","OK","2026-12-25","2025 report confirmed by hand"]]}

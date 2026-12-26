@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 8360 US cities, counties and townships (333 Big Cities, 5118 Small Cities, 1715 Counties and 1194 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 8851 US cities, counties and townships (337 Big Cities, 5536 Small Cities, 1770 Counties and 1208 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -161,8 +161,17 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **Test.** 220 governments already on the map were picked at random and their reports were read again. The script accepted 178 and held the rest. Of the 178, 172 matched the published figures, 5 had small differences, and 1 (Talladega County, AL) differed by more than a point. The published figures mostly came from the same readers, so this is not an independent check.
 - **Corrected.** That test and a reread of similar Alabama reports showed that warrants payable, which are long-term debt in Alabama, had been missed for two counties. St. Clair County's long-term liabilities went from $35.1 million to $67.2 million and its score from 76.8 to 68.9. Talladega County's went from $17.6 million to $30.9 million and its score from 98.5 to 96.6.
 
+### Added, corrected and removed (Dec. 25, 2026)
+
+- **Added.** 492 governments: 471 by `scripts/weekly.py` and 21 read by hand, because the script could not tie every figure in those reports. The map now shows 8,851.
+- **Corrected.** Claremont, CA (its unrestricted net position is a deficit; 74.1 to 70.5), Sequatchie County, TN (revenues; the score is unchanged at 82.4) and Monroe County, GA (the earlier figures came from another entity's report; 52.7 to 82.7).
+- **Removed.** Lorain County, OH, because no FY2025 report for it was found.
+- **Unaudited data.** Reports without an auditor's opinion are scored, and the government's page and the list say that the score is based on unaudited data. `scripts/opinions.py` looks for the opinion in each linked report and records the result in `data/opinion_check.json`.
+- **Not scored.** Milan, TN transferred out its utilities, which leaves negative revenues. In the Natchitoches, LA report, the printed unrestricted net position appears to include the city's capital assets.
+- **Late filers.** Methuen, MA and Grady County, OK came off the list. Grady County reports on a regulatory basis and is not scored.
+
 ## Links to the reports
 
-A government's page has a "View the financial report (PDF)" button when its report is in the project's shared OneDrive folder. `scripts/links.py` picks the file and links it only if at least two of the published figures for that government appear in it (read by text recognition when the PDF is a scan). A few scans that could not be read are linked by file name alone. On December 25, 2026, 7,978 of 8,360 governments had a link. The result of the check for every government is in `data/link_check.json`, and `data/reports_needed.csv` lists the governments without a link.
+A government's page has a "View the financial report (PDF)" button when its report is in the project's shared OneDrive folder. `scripts/links.py` picks the file and links it only if at least two of the published figures for that government appear in it (read by text recognition when the PDF is a scan). A few scans that could not be read are linked by file name alone. On December 25, 2026, all 8,851 governments had a link. The result of the check for every government is in `data/link_check.json`, and `data/reports_needed.csv` lists the governments without a link.
 
 Checking the links also found scores that rested on the wrong file. On December 25, 2026, Fulton County, GA and Collin County, TX were rescored from their FY2025 reports (the earlier figures came from another entity's report and from an FY2023 report). Tacoma, WA, York County, ME and Waynesville, MO were updated to the versions of their reports now in the archive. A duplicate entry for Doña Ana County, NM was removed.

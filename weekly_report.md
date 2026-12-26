@@ -1,0 +1,720 @@
+# Weekly update, December 25, 2026
+
+Saved.
+
+## Scored by the script (471)
+
+- Reno, NV: 47.8 (population 281,714; NV Reno 2025.pdf)
+- Tuscaloosa County, AL: 69.7 (population 241,212; AL Tuscaloosa County (Report 2) 2025.pdf)
+- Pueblo County, CO: 20.4 (population 169,866; CO Pueblo County 2025.pdf)
+- Rockford, IL: 45.4 (population 147,486; IL Rockford 2025.pdf)
+- Victorville, CA: 81.3 (population 140,721; CA Victorville 2025.pdf)
+- Brockton, MA: 30.5 (population 105,788; MA Brockton 2025.pdf)
+- Greenburgh, NY: 50 (population 93,955; NY Greenburgh 2025.pdf)
+- Sandy, UT: 68.2 (population 92,840; UT Sandy 2025.pdf)
+- Layton, UT: 97.5 (population 84,348; UT Layton 2025.pdf)
+- Valencia County, NM: 83.3 (population 80,813; NM Valencia County (Report 2) 2025.pdf)
+- Appleton, WI: 85.1 (population 75,344; WI Appleton 2025.pdf)
+- Blaine, MN: 69.2 (population 75,172; MN Blaine 2025.pdf)
+- West Des Moines, IA: 71.5 (population 73,664; IA West Des Moines 2025.pdf)
+- Harrison County, WV: 53.0 (population 64,472; WV Harrison County 2025.pdf)
+- Jefferson County, WV: 91.4 (population 61,264; WV Jefferson County 2025.pdf)
+- Eagle Mountain, UT: 93.8 (population 60,575; UT Eagle Mountain (Report 2) 2025.pdf)
+- Methuen, MA: 46.7 (population 54,272; MA Methuen 2025.pdf)
+- Burien, WA: 93.1 (population 52,046; WA Burien 2025.pdf)
+- Barnstable, MA: 67.1 (population 49,831; MA Barnstable 2025.pdf)
+- Leesburg, VA: 89.6 (population 49,831; VA Leesburg 2025.pdf)
+- Los Banos, CA: 90.0 (population 48,684; CA Los Banos 2025.pdf)
+- Val Verde County, TX: 81.2 (population 47,999; TX Val Verde County 2025.pdf)
+- Brea, CA: 62.3 (population 47,844; CA Brea 2025.pdf)
+- Spanish Fork City, UT: 84.1 (population 47,809; UT Spanish Fork City 2025.pdf)
+- Halifax County, NC: 75.9 (population 46,992; NC Halifax County (Report 2) 2025.pdf)
+- Post Falls, ID: 97.0 (population 45,800; ID Post Falls 2025.pdf)
+- Haltom City, TX: 81.0 (population 45,786; TX Haltom City 2025.pdf)
+- West Seneca, NY: 43.7 (population 45,381; NY West Seneca 2025.pdf)
+- Webster (Town), NY: 50 (population 45,343; NY Webster 2025.pdf)
+- Meridian Charter Township, MI: 79.3 (population 45,102; MI Meridian Charter Township 2025.pdf)
+- Bountiful, UT: 65.2 (population 45,024; UT Bountiful 2025.pdf)
+- Fayette County, TN: 68.8 (population 44,476; TN Fayette County 2025.pdf)
+- Huber Heights, OH: 62.4 (population 43,590; OH Huber Heights 2025.pdf)
+- Billerica, MA: 38.8 (population 42,978; MA Billerica 2025.pdf)
+- Covington, KY: 60.3 (population 41,611; KY Covington (Report 2) 2025.pdf)
+- Tooele, UT: 92.1 (population 40,919; UT Tooele 2025.pdf)
+- Myrtle Beach, SC: 68.5 (population 40,535; SC Myrtle Beach 2025.pdf)
+- Rancho Palos Verdes, CA: 93.3 (population 40,064; CA Rancho Palos Verdes 2025.pdf)
+- Braintree Town, MA: 40.4 (population 39,134; MA Braintree Town 2025.pdf)
+- Syracuse, UT: 80.8 (population 38,999; UT Syracuse 2025.pdf)
+- Roy, UT: 84.7 (population 38,719; UT Roy 2025.pdf)
+- Fannin County, TX: 82.5 (population 38,650; TX Fannin County 2025.pdf)
+- Jasper County, IA: 79.0 (population 38,107; IA Jasper County 2025.pdf)
+- Adelanto, CA: 89.3 (population 37,941; CA Adelanto 2025.pdf)
+- Montclair, CA: 48.4 (population 37,650; CA Montclair 2025.pdf)
+- North Ridgeville, OH: 87.0 (population 37,504; OH North Ridgeville 2025.pdf)
+- Warren County, PA: 80.4 (population 37,373; PA Warren County 2025.pdf)
+- Beauregard Parish, LA: 83.8 (population 36,695; LA Beauregard Parish Police Jury 2025.pdf)
+- Hanover Park, IL: 85.1 (population 36,685; IL Hanover Park 2025.pdf)
+- Mason, OH: 96.2 (population 36,046; OH Mason 2025.pdf)
+- Natchitoches Parish, LA: 95.1 (population 35,982; LA Natchitoches Parish 2025.pdf)
+- Gahanna, OH: 87.3 (population 35,544; OH Gahanna 2025.pdf)
+- Brunswick, OH: 95.5 (population 35,166; OH Brunswick 2025.pdf)
+- Jefferson County, ID: 93.0 (population 34,854; ID Jefferson County 2025.pdf)
+- Leland, NC: 86.6 (population 34,451; NC Leland 2025.pdf)
+- Fitchburg, WI: 94.2 (population 34,357; WI Fitchburg 2025.pdf)
+- Lower Makefield Township, PA: 73.9 (population 34,216; PA Lower Makefield Township 2025.pdf)
+- Seatac, WA: 93.6 (population 34,024; WA SeaTac 2025.pdf)
+- Carmel, NY: 40.1 (population 33,992; NY Carmel 2025.pdf)
+- Eastchester, NY: 61.2 (population 33,860; NY Eastchester 2025.pdf)
+- Lower Macungie Township, PA: 97.5 (population 33,246; PA Lower Macungie Township 2025.pdf)
+- San Dimas, CA: 96.3 (population 33,226; CA San Dimas 2025.pdf)
+- Henry County, TN: 89.4 (population 32,883; TN Henry County 2025.pdf)
+- Ross Township (Allegheny County), PA: 82.7 (population 32,457; PA Ross Township 2025.pdf)
+- Wayne County, GA: 73.2 (population 32,132; GA Wayne County 2025.pdf)
+- Bell, CA: 51.2 (population 31,930; CA Bell 2025.pdf)
+- Greenbrier County, WV: 86.5 (population 31,851; WV Greenbrier County 2025.pdf)
+- Tewksbury, MA: 49.6 (population 31,796; MA Tewksbury 2025.pdf)
+- North Olmsted, OH: 60.8 (population 31,690; OH North Olmsted 2025.pdf)
+- Ballwin, MO: 96.2 (population 31,036; MO Ballwin 2025.pdf)
+- Los Altos, CA: 91.4 (population 30,864; CA Los Altos 2025.pdf)
+- Pittsford (Town), NY: 69.5 (population 30,459; NY Pittsford 2025.pdf)
+- Freeborn County, MN: 84.1 (population 30,314; MN Freeborn County 2025.pdf)
+- La Verne, CA: 51.4 (population 30,192; CA La Verne (Single Audit) 2025.pdf)
+- Alvin, TX: 60.7 (population 29,869; TX Alvin 2025.pdf)
+- East Palo Alto, CA: 94.2 (population 29,296; CA East Palo Alto 2025.pdf)
+- Happy Valley, OR: 81.6 (population 28,969; OR Happy Valley 2025.pdf)
+- Eagle Pass, TX: 64.1 (population 28,768; TX Eagle Pass 2025.pdf)
+- Delhi Charter Township, MI: 92.3 (population 28,609; MI Delhi Charter Township 2025.pdf)
+- Ridgecrest, CA: 98.5 (population 28,373; CA Ridgecrest 2025.pdf)
+- Danville, IL: 63.2 (population 27,981; IL Danville 2025.pdf)
+- Lockport, IL: 93.6 (population 26,915; IL Lockport 2025.pdf)
+- Boone County, IA: 97.4 (population 26,729; IA Boone County 2025.pdf)
+- Benicia, CA: 63.9 (population 26,477; CA Benicia 2025.pdf)
+- Nixa, MO: 97.5 (population 26,352; MO Nixa 2025.pdf)
+- Avon Lake, OH: 61.6 (population 26,342; OH Avon Lake 2025.pdf)
+- Lower Providence Township, PA: 85.7 (population 26,136; PA Lower Providence Township 2025.pdf)
+- Marshfield, MA: 34.5 (population 26,043; MA Marshfield 2025.pdf)
+- Reading, MA: 72.8 (population 26,041; MA Reading 2025.pdf)
+- Exeter Township (Berks County), PA: 89.6 (population 25,981; PA Exeter Township 2025.pdf)
+- De Pere, WI: 63.2 (population 25,453; WI De Pere 2025.pdf)
+- Perrysburg, OH: 92.1 (population 25,313; OH Perrysburg 2025.pdf)
+- Horizon City, TX: 65.6 (population 24,802; TX Horizon City 2025.pdf)
+- Hurricane, UT: 97.3 (population 24,753; UT Hurricane 2025.pdf)
+- Bainbridge Island, WA: 87.0 (population 24,618; WA Bainbridge Island 2025.pdf)
+- West Haven, UT: 98.7 (population 24,617; UT West Haven 2025.pdf)
+- Clinton, UT: 91.8 (population 23,728; UT Clinton 2025.pdf)
+- North Salt Lake, UT: 90.8 (population 23,593; UT North Salt Lake 2025.pdf)
+- Lincoln, RI: 59.1 (population 23,507; RI Lincoln (Report 2) 2025.pdf)
+- Duarte, CA: 84.2 (population 23,493; CA Duarte 2025.pdf)
+- Greenwood, SC: 73.5 (population 22,667; SC Greenwood 2025.pdf)
+- Laguna Beach, CA: 79.7 (population 22,564; CA Laguna Beach 2025.pdf)
+- Allen Parish, LA: 80.4 (population 22,501; LA Allen Parish Police Jury 2025.pdf)
+- Taylor County, FL: 77.2 (population 21,843; FL Taylor County 2025.pdf)
+- South Burlington, VT: 54.9 (population 21,713; VT South Burlington 2025.pdf)
+- Republic, MO: 69.7 (population 21,392; MO Republic 2025.pdf)
+- Jones County, IA: 86.0 (population 21,116; IA Jones County 2025.pdf)
+- Dukes County, MA: 74.0 (population 21,061; MA Dukes County 2025.pdf)
+- Union Parish, LA: 79.3 (population 20,617; LA Union Parish Police Jury 2025.pdf)
+- Zachary, LA: 63.3 (population 20,370; LA Zachary 2025.pdf)
+- Lake Zurich, IL: 69.6 (population 19,960; IL Lake Zurich 2025.pdf)
+- Richland Parish, LA: 90 (population 19,643; LA Richland Parish Police Jury 2025.pdf)
+- Agoura Hills, CA: 90.1 (population 19,429; CA Agoura Hills 2025.pdf)
+- Poweshiek County, IA: 82.5 (population 18,454; IA Poweshiek County 2025.pdf)
+- Santaquin, UT: 84.3 (population 18,394; UT Santaquin 2025.pdf)
+- Ferguson, MO: 51.2 (population 18,043; MO Ferguson 2025.pdf)
+- South Ogden, UT: 79.0 (population 17,749; UT South Ogden 2025.pdf)
+- Vero Beach, FL: 84.5 (population 17,556; FL Vero Beach 2025.pdf)
+- Richland County, ND: 80.9 (population 16,658; ND Richland County 2025.pdf)
+- Centerville, UT: 95.8 (population 16,560; UT Centerville 2025.pdf)
+- Opa-locka, FL: 40.9 (population 16,507; FL Opa Locka 2025.pdf)
+- Selma, AL: 42.6 (population 16,312; AL Selma 2025.pdf)
+- Mount Pleasant, TX: 26.5 (population 16,238; TX Mount Pleasant 2025.pdf)
+- Vineyard, UT: 71.3 (population 16,077; UT Vineyard 2025.pdf)
+- Prospect Heights, IL: 97.7 (population 15,566; IL Prospect Heights 2025.pdf)
+- Ridgefield, WA: 64.0 (population 15,359; WA Ridgefield 2025.pdf)
+- Greenwood Village, CO: 97.8 (population 15,288; CO Greenwood Village 2025.pdf)
+- Floyd County, IA: 76.7 (population 15,008; IA Floyd County 2025.pdf)
+- Jackson Parish, LA: 78.1 (population 14,797; LA Jackson Parish Police Jury 2025.pdf)
+- Lasalle Parish, LA: 56.9 (population 14,702; LA LaSalle Parish Police Jury 2025.pdf)
+- Kossuth County, IA: 81.9 (population 14,408; IA Kossuth County 2025.pdf)
+- Butler County, IA: 82.7 (population 14,156; IA Butler County 2025.pdf)
+- Claiborne Parish, LA: 92.5 (population 13,537; LA Claiborne Parish Police Jury 2025.pdf)
+- North Palm Beach, FL: 82.5 (population 13,423; FL North Palm Beach 2025.pdf)
+- Larkspur, CA: 62.6 (population 12,807; CA Larkspur 2025.pdf)
+- Artesia, NM: 90.1 (population 12,550; NM Artesia 2025.pdf)
+- Bienville Parish, LA: 90 (population 12,412; LA Bienville Parish Police Jury 2025.pdf)
+- Archdale, NC: 99.0 (population 12,147; NC Archdale 2025.pdf)
+- Fortuna, CA: 87.7 (population 12,114; CA Fortuna 2025.pdf)
+- Appanoose County, IA: 79.4 (population 12,106; IA Appanoose County 2025.pdf)
+- Lindon, UT: 91.5 (population 12,018; UT Lindon 2025.pdf)
+- Union County, IA: 63.2 (population 11,955; IA Union County 2025.pdf)
+- Collegedale, TN: 97.3 (population 11,510; TN Collegedale 2025.pdf)
+- Woods Cross, UT: 84.9 (population 11,493; UT Woods Cross 2025.pdf)
+- Pleasant View, UT: 99.8 (population 11,337; UT Pleasant View 2025.pdf)
+- Anderson, CA: 45.9 (population 11,171; CA Anderson 2025.pdf)
+- Calimesa, CA: 89.2 (population 11,150; CA Calimesa 2025.pdf)
+- Ivins, UT: 99.3 (population 11,108; UT Ivins 2025.pdf)
+- Louisa County, IA: 68.1 (population 10,630; IA Louisa County 2025.pdf)
+- Paris, TN: 88.5 (population 10,517; TN Paris 2025.pdf)
+- Winnebago County, IA: 72.2 (population 10,383; IA Winnebago County 2025.pdf)
+- Lago Vista, TX: 61.6 (population 10,201; TX Lago Vista 2025.pdf)
+- Montgomery County, IA: 81.0 (population 10,063; IA Montgomery County 2025.pdf)
+- Corte Madera, CA: 71.6 (population 10,006; CA Corte Madera 2025.pdf)
+- Sunbury, OH: 83.8 (population 9,705; OH Sunbury 2025.pdf)
+- Duval County, TX: 85.2 (population 9,585; TX Duval County 2025.pdf)
+- Hooper, UT: 79.5 (population 9,548; UT Hooper 2025.pdf)
+- Capitola, CA: 49.1 (population 9,503; CA Capitola 2025.pdf)
+- Providence, UT: 94.5 (population 9,447; UT Providence 2025.pdf)
+- Caldwell Parish, LA: 85.8 (population 9,393; LA Caldwell Parish Police Jury 2025.pdf)
+- Brownsville, TN: 64.6 (population 9,358; TN Brownsville 2025.pdf)
+- Sheffield, AL: 66.5 (population 9,335; AL Sheffield 2025.pdf)
+- Southwick, MA: 69.6 (population 9,277; MA Southwick 2025.pdf)
+- Waterford, CA: 85.6 (population 9,271; CA Waterford 2025.pdf)
+- Sunset Hills, MO: 99.4 (population 9,099; MO Sunset Hills 2025.pdf)
+- Richmond Heights, MO: 82.6 (population 9,096; MO Richmond Heights 2025.pdf)
+- Madison Parish, LA: 75.4 (population 9,093; LA Madison Parish Police Jury 2025.pdf)
+- Fruitland Park, FL: 85.9 (population 8,962; FL Fruitland Park 2025.pdf)
+- Olivette, MO: 49.1 (population 8,960; MO Olivette 2025.pdf)
+- Palo Alto County, IA: 73.8 (population 8,809; IA Palo Alto County 2025.pdf)
+- Lucas County, IA: 78.2 (population 8,758; IA Lucas County 2025.pdf)
+- Greene County, IA: 71.0 (population 8,662; IA Greene County 2025.pdf)
+- Carl Junction, MO: 97.6 (population 8,435; MO Carl Junction 2025.pdf)
+- Park City, UT: 82.8 (population 8,292; UT Park City 2025.pdf)
+- South Weber, UT: 90.5 (population 8,155; UT South Weber 2025.pdf)
+- Richmond, RI: 76.9 (population 8,142; RI Richmond 2025.pdf)
+- Waterboro, ME: 75.4 (population 8,124; ME Waterboro 2025.pdf)
+- Farr West, UT: 99.8 (population 8,121; UT Farr West 2025.pdf)
+- Lansing Charter Township, MI: 42.2 (population 8,120; MI Lansing Charter Township 2025.pdf)
+- Island Lake, IL: 57.9 (population 8,066; IL Island Lake 2025.pdf)
+- Rolling Hills Estates, CA: 77.7 (population 8,007; CA Rolling Hills Estates 2025.pdf)
+- Boonville, MO: 100 (population 7,863; MO Boonville 2025.pdf)
+- Kill Devil Hills, NC: 79.9 (population 7,742; NC Kill Devil Hills 2025.pdf)
+- Decatur County, IA: 83.1 (population 7,656; IA Decatur County 2025.pdf)
+- Eliot, ME: 87.6 (population 7,447; ME Eliot 2025.pdf)
+- St. James, NC: 96.5 (population 7,315; NC Saint James 2025.pdf)
+- Worth County, IA: 87.2 (population 7,307; IA Worth County 2025.pdf)
+- Gun Barrel City, TX: 86.4 (population 6,999; TX Gun Barrel City 2025.pdf)
+- Harrisville, UT: 52.3 (population 6,947; UT Harrisville 2025.pdf)
+- St. Gabriel, LA: 73.3 (population 6,857; LA St. Gabriel 2025.pdf)
+- Ida County, IA: 69.4 (population 6,810; IA Ida County 2025.pdf)
+- St. Augustine Beach, FL: 73.7 (population 6,808; FL St. Augustine Beach 2025.pdf)
+- King and Queen County, VA: 93.0 (population 6,747; VA King & Queen County 2025.pdf)
+- Wayne County, IA: 81.7 (population 6,622; IA Wayne County 2025.pdf)
+- Orange City, IA: 85.3 (population 6,547; IA Orange City 2025.pdf)
+- Perry, UT: 91.7 (population 6,111; UT Perry 2025.pdf)
+- Marion, SC: 73.5 (population 6,068; SC Marion 2025.pdf)
+- Midway, UT: 96.9 (population 6,064; UT Midway 2025.pdf)
+- Locust, NC: 89.9 (population 5,992; NC Locust 2025.pdf)
+- Fruit Heights, UT: 99.8 (population 5,969; UT Fruit Heights 2025.pdf)
+- Taylor County, IA: 81.5 (population 5,825; IA Taylor County 2025.pdf)
+- Audubon County, IA: 60.9 (population 5,562; IA Audubon County 2025.pdf)
+- Spring Grove, IL: 100 (population 5,554; IL Spring Grove 2025.pdf)
+- Genoa, IL: 70.2 (population 5,514; IL Genoa 2025.pdf)
+- Hamilton, MT: 71.4 (population 5,383; MT Hamilton 2025.pdf)
+- Long View, NC: 88.9 (population 5,289; NC Long View 2025.pdf)
+- Moab, UT: 66.9 (population 5,242; UT Moab 2025.pdf)
+- Woodside, CA: 87.5 (population 5,123; CA Woodside 2025.pdf)
+- Bucksport, ME: 42.7 (population 5,039; ME Bucksport 2025.pdf)
+- Buellton, CA: 94.7 (population 5,023; CA Buellton 2025.pdf)
+- Elk Ridge, UT: 100 (population 5,003; UT Elk Ridge 2025.pdf)
+- Baxley, GA: 91.3 (population 4,943; GA Baxley 2025.pdf)
+- Sidney, ME: 79.3 (population 4,904; ME Sidney 2025.pdf)
+- New Castle, CO: 98.4 (population 4,894; CO New Castle 2025.pdf)
+- Cochran, GA: 93.7 (population 4,836; GA Cochran 2025.pdf)
+- Le Claire, IA: 79.9 (population 4,776; IA Le Claire 2025.pdf)
+- Boiling Springs, NC: 82.5 (population 4,759; NC Boiling Springs 2025.pdf)
+- Rock Hill, MO: 49.9 (population 4,669; MO Rock Hill 2025.pdf)
+- Lyman, ME: 91.0 (population 4,655; ME Lyman 2025.pdf)
+- Farmville, NC: 72.8 (population 4,547; NC Farmville 2025.pdf)
+- Anthony, TX: 98.0 (population 4,542; TX Anthony 2025.pdf)
+- La Verkin, UT: 90.9 (population 4,529; UT La Verkin 2025.pdf)
+- California, MO: 100 (population 4,522; MO California 2025.pdf)
+- Phillips County, CO: 92.7 (population 4,488; CO Phillips County 2025.pdf)
+- Perry, OK: 78.2 (population 4,448; OK Perry 2025.pdf)
+- Aurelius Township, MI: 100 (population 4,421; MI Aurelius Township 2025.pdf)
+- Bowling Green, MO: 97.7 (population 4,380; MO Bowling Green 2025.pdf)
+- North East, MD: 98.4 (population 4,191; MD North East 2025.pdf)
+- Fort Kent, ME: 87.0 (population 4,159; ME Fort Kent 2025.pdf)
+- Fenton, MO: 100 (population 4,073; MO Fenton 2025.pdf)
+- Camdenton, MO: 94.4 (population 4,035; MO Camdenton (Report 2) 2025.pdf)
+- Roland, OK: 41.1 (population 4,021; OK Roland 2025.pdf)
+- Stockbridge Township, MI: 100 (population 4,003; MI Stockbridge Township 2025.pdf)
+- Millstadt, IL: 90.0 (population 3,957; IL Millstadt 2025.pdf)
+- Nichols Hills, OK: 67.5 (population 3,851; OK Nichols Hills 2025.pdf)
+- Burgaw, NC: 86.1 (population 3,825; NC Burgaw 2025.pdf)
+- Bishop, CA: 75.9 (population 3,746; CA Bishop 2025.pdf)
+- Casco, ME: 82.6 (population 3,741; ME Casco 2025.pdf)
+- Manti, UT: 89.5 (population 3,712; UT Manti 2025.pdf)
+- Vevay Township, MI: 100 (population 3,645; MI Vevay Township 2025.pdf)
+- Flat Rock, NC: 94.2 (population 3,602; NC Flat Rock 2025.pdf)
+- Lake Park, NC: 87.1 (population 3,582; NC Lake Park 2025.pdf)
+- Yountville, CA: 90.1 (population 3,280; CA Yountville 2025.pdf)
+- Welsh, LA: 95.9 (population 3,275; LA Welsh 2025.pdf)
+- Rio Dell, CA: 89.0 (population 3,259; CA Rio Dell 2025.pdf)
+- Lake Providence, LA: 55.2 (population 3,231; LA Lake Providence 2025.pdf)
+- Cuba, MO: 64.6 (population 3,230; MO Cuba 2025.pdf)
+- Brodhead, WI: 98.1 (population 3,229; WI Brodhead 2025.pdf)
+- Plymouth, NC: 88.3 (population 3,190; NC Plymouth 2025.pdf)
+- Iowa, LA: 83.7 (population 3,150; LA Iowa 2025.pdf)
+- Biscayne Park, FL: 76.9 (population 3,123; FL Biscayne Park 2025.pdf)
+- Eunice, NM: 52.0 (population 3,068; NM Eunice 2025.pdf)
+- Cut Bank, MT: 68.7 (population 2,988; MT Cut Bank 2025.pdf)
+- Alaiedon Township, MI: 90.8 (population 2,948; MI Alaiedon Township 2025.pdf)
+- Platteville, CO: 93.5 (population 2,904; CO Platteville 2025.pdf)
+- Chelsea, ME: 99.6 (population 2,829; ME Chelsea 2025.pdf)
+- Garland, UT: 39.2 (population 2,772; UT Garland 2025.pdf)
+- Forsyth, MO: 90.4 (population 2,766; MO Forsyth 2025.pdf)
+- Lake Point, UT: 94.6 (population 2,738; UT Lake Point 2025.pdf)
+- Sylva, NC: 100 (population 2,694; NC Sylva 2025.pdf)
+- Tipton, MO: 94.7 (population 2,648; MO Tipton 2025.pdf)
+- White Pine, TN: 92.6 (population 2,584; TN White Pine 2025.pdf)
+- Lavaca, AR: 93.9 (population 2,528; AR Lavaca 2025.pdf)
+- Naples, UT: 100 (population 2,492; UT Naples 2025.pdf)
+- Dolores County, CO: 87.0 (population 2,467; CO Dolores County 2025.pdf)
+- Ingham Township, MI: 92.4 (population 2,409; MI Ingham Township 2025.pdf)
+- New Haven, MO: 89.3 (population 2,399; MO New Haven 2025.pdf)
+- Youngsville, NC: 85.3 (population 2,375; NC Youngsville 2025.pdf)
+- Willard, UT: 68.0 (population 2,355; UT Willard 2025.pdf)
+- Pine Level, NC: 89.8 (population 2,347; NC Pine Level 2025.pdf)
+- Laurel Park, NC: 86.5 (population 2,319; NC Laurel Park 2025.pdf)
+- Holyoke, CO: 94.7 (population 2,296; CO Holyoke 2025.pdf)
+- Farmington, IL: 95.5 (population 2,295; IL Farmington 2025.pdf)
+- Taylorsville, NC: 93.4 (population 2,294; NC Taylorsville 2025.pdf)
+- Polo, IL: 55.7 (population 2,238; IL Polo (Single Audit) 2025.pdf)
+- River Heights, UT: 98.3 (population 2,228; UT River Heights 2025.pdf)
+- Plainview, TN: 99.0 (population 2,226; TN Plainview 2025.pdf)
+- Louisa, VA: 88.9 (population 2,201; VA Louisa 2025.pdf)
+- Kamas, UT: 100 (population 2,145; UT Kamas 2025.pdf)
+- Amherst, VA: 62.7 (population 2,128; VA Amherst 2025.pdf)
+- Bayard, NM: 81.3 (population 2,070; NM Bayard 2025.pdf)
+- Cabool, MO: 52.1 (population 2,059; MO Cabool (Report 2) 2025.pdf)
+- Walden, TN: 100 (population 1,974; TN Walden 2025.pdf)
+- Kahoka, MO: 92.9 (population 1,973; MO Kahoka 2025.pdf)
+- Lewiston, UT: 68.6 (population 1,971; UT Lewiston 2025.pdf)
+- Olathe, CO: 91.4 (population 1,970; CO Olathe 2025.pdf)
+- Mona, UT: 68.9 (population 1,950; UT Mona 2025.pdf)
+- Three Way, TN: 89.2 (population 1,922; TN Three Way 2025.pdf)
+- Badin, NC: 91.5 (population 1,871; NC Badin 2025.pdf)
+- Francis, UT: 90.1 (population 1,857; UT Francis 2025.pdf)
+- Stockton, MO: 95.9 (population 1,841; MO Stockton 2025.pdf)
+- Slater, MO: 99.3 (population 1,823; MO Slater 2025.pdf)
+- Locke Township, MI: 100 (population 1,820; MI Locke Township 2025.pdf)
+- Honeyville, UT: 89.5 (population 1,783; UT Honeyville 2025.pdf)
+- Monticello, UT: 92.0 (population 1,757; UT Monticello 2025.pdf)
+- Akron, CO: 79.8 (population 1,745; CO Akron 2025.pdf)
+- Wilder, ID: 65.1 (population 1,725; ID Wilder 2025.pdf)
+- Moroni, UT: 81.9 (population 1,673; UT Moroni 2025.pdf)
+- Charlotte, TN: 97.6 (population 1,662; TN Charlotte 2025.pdf)
+- Genola, UT: 86.6 (population 1,653; UT Genola 2025.pdf)
+- Kimball, TN: 99.5 (population 1,638; TN Kimball 2025.pdf)
+- Pownal, ME: 89.7 (population 1,624; ME Pownal 2025.pdf)
+- Hudson, CO: 96.7 (population 1,617; CO Hudson 2025.pdf)
+- Stockton Springs, ME: 90.0 (population 1,592; ME Stockton Springs 2025.pdf)
+- Sorrento, LA: 96.7 (population 1,589; LA Sorrento 2025.pdf)
+- Salisbury, MO: 83.4 (population 1,569; MO Salisbury 2025.pdf)
+- Oakley, UT: 66.9 (population 1,566; UT Oakley 2025.pdf)
+- Pinebluff, NC: 89.2 (population 1,540; NC Pinebluff 2025.pdf)
+- Crane, MO: 100 (population 1,526; MO Crane 2025.pdf)
+- Ferron, UT: 95.2 (population 1,525; UT Ferron 2025.pdf)
+- Bryson City, NC: 80.7 (population 1,522; NC Bryson City (Report 2) 2025.pdf)
+- Columbus, NM: 55.0 (population 1,495; NM Columbus 2025.pdf)
+- Colma, CA: 85.7 (population 1,428; CA Colma 2025.pdf)
+- Troy, TN: 93.7 (population 1,407; TN Troy 2025.pdf)
+- Uintah, UT: 88.8 (population 1,403; UT Uintah 2025.pdf)
+- Kiowa County, CO: 81.9 (population 1,392; CO Kiowa County 2025.pdf)
+- Weldon, NC: 75.3 (population 1,372; NC Weldon 2025.pdf)
+- Pecos, NM: 66.4 (population 1,372; NM Pecos 2025.pdf)
+- Parachute, CO: 99.8 (population 1,362; CO Parachute 2025.pdf)
+- Broadway, NC: 92.3 (population 1,362; NC Broadway 2025.pdf)
+- Cornersville, TN: 96.0 (population 1,362; TN Cornersville 2025.pdf)
+- Fairview, UT: 77.1 (population 1,302; UT Fairview 2025.pdf)
+- Archie, MO: 100 (population 1,279; MO Archie 2025.pdf)
+- Hebron, ME: 98.0 (population 1,277; ME Hebron 2025.pdf)
+- Jackson County, CO: 86.6 (population 1,273; CO Jackson County 2025.pdf)
+- Orangeville, UT: 64.8 (population 1,269; UT Orangeville 2025.pdf)
+- Hildale, UT: 49.4 (population 1,261; UT Hildale 2025.pdf)
+- Hurley, NM: 82.4 (population 1,232; NM Hurley 2025.pdf)
+- Pinetops, NC: 87.0 (population 1,196; NC Pinetops 2025.pdf)
+- Indian Shores, FL: 82.0 (population 1,190; FL Indian Shores 2025.pdf)
+- Stanberry, MO: 77.5 (population 1,154; MO Stanberry 2025.pdf)
+- Wendover, UT: 94.7 (population 1,133; UT Wendover 2025.pdf)
+- Spring City, UT: 83.4 (population 1,026; UT Spring City 2025.pdf)
+- Dillon, CO: 83.3 (population 1,013; CO Dillon 2025.pdf)
+- Loma Linda, MO: 99.9 (population 1,005; MO Loma Linda 2025.pdf)
+- Mound City, MO: 86.4 (population 1,005; MO Mound City 2025.pdf)
+- Exeter, ME: 74.9 (population 992; ME Exeter 2025.pdf)
+- Haxtun, CO: 89.4 (population 967; CO Haxtun 2025.pdf)
+- Goodfield, IL: 96.5 (population 958; IL Goodfield 2025.pdf)
+- Texico, NM: 82.6 (population 926; NM Texico 2025.pdf)
+- Levan, UT: 91.1 (population 915; UT Levan 2025.pdf)
+- Chama, NM: 95.0 (population 913; NM Chama 2025.pdf)
+- Onaway, MI: 86.2 (population 912; MI Onaway (Report 2) 2025.pdf)
+- Nauvoo, IL: 94.2 (population 910; IL Nauvoo 2025.pdf)
+- Minersville, UT: 98.3 (population 882; UT Minersville 2025.pdf)
+- Corinne, UT: 83.0 (population 879; UT Corinne 2025.pdf)
+- Henning, TN: 90 (population 877; TN Henning 2025.pdf)
+- Belwood, NC: 95.7 (population 873; NC Belwood 2025.pdf)
+- Oak Creek, CO: 95.9 (population 856; CO Oak Creek 2025.pdf)
+- Bingham, ME: 90.4 (population 833; ME Bingham 2025.pdf)
+- Pomona Park, FL: 56.8 (population 824; FL Pomona Park 2025.pdf)
+- Jonesburg, MO: 70 (population 814; MO Jonesburg 2025.pdf)
+- Knox, ME: 92.4 (population 811; ME Knox 2025.pdf)
+- LaGrange, MO: 73.3 (population 806; MO La Grange 2025.pdf)
+- Peletier, NC: 100 (population 803; NC Peletier 2025.pdf)
+- Anacoco, LA: 97.3 (population 802; LA Anacoco 2025.pdf)
+- Enfield, IL: 81.5 (population 778; IL Enfield 2025.pdf)
+- Hugo, CO: 84.2 (population 771; CO Hugo 2025.pdf)
+- Island Falls, ME: 94.7 (population 749; ME Island Falls 2025.pdf)
+- New Bloomfield, MO: 75.8 (population 744; MO New Bloomfield 2025.pdf)
+- Melville, LA: 35.4 (population 740; LA Melville 2025.pdf)
+- Orrick, MO: 100 (population 740; MO Orrick 2025.pdf)
+- Kiowa, CO: 97.4 (population 734; CO Kiowa 2025.pdf)
+- St. Agatha, ME: 93.5 (population 733; ME Saint Agatha 2025.pdf)
+- Calhan, CO: 89.9 (population 730; CO Calhan 2025.pdf)
+- Bogue, NC: 96.4 (population 715; NC Bogue 2025.pdf)
+- Virgin, UT: 96.5 (population 708; UT Virgin 2025.pdf)
+- Melbourne Village, FL: 95.0 (population 683; FL Melbourne Village 2025.pdf)
+- Eureka, UT: 57.0 (population 661; UT Eureka 2025.pdf)
+- Michie, TN: 94.3 (population 659; TN Michie 2025.pdf)
+- Saluda, NC: 82.2 (population 653; NC Saluda 2025.pdf)
+- Fallston, NC: 59.1 (population 639; NC Fallston 2025.pdf)
+- New Florence, MO: 94.1 (population 636; MO New Florence 2025.pdf)
+- Oak City, UT: 95.1 (population 633; UT Oak City 2025.pdf)
+- Edgerton, MO: 73.9 (population 609; MO Edgerton 2025.pdf)
+- Green Mountain Falls, CO: 86.2 (population 608; CO Green Mountain Falls 2025.pdf)
+- Columbia, NC: 84.5 (population 605; NC Columbia 2025.pdf)
+- Huntsville, UT: 98.8 (population 603; UT Huntsville 2025.pdf)
+- Patterson Springs, NC: 99.1 (population 581; NC Patterson Springs 2025.pdf)
+- Paragonah, UT: 98.9 (population 577; UT Paragonah 2025.pdf)
+- Lawndale, NC: 86.6 (population 574; NC Lawndale 2025.pdf)
+- Myton, UT: 100 (population 570; UT Myton 2025.pdf)
+- Walden, CO: 61.6 (population 557; CO Walden 2025.pdf)
+- Minnesott Beach, NC: 100 (population 544; NC Minnesott Beach 2025.pdf)
+- Micro, NC: 85.8 (population 530; NC Micro 2025.pdf)
+- Crescent City, IL: 94.4 (population 528; IL Crescent City 2025.pdf)
+- Beverly Beach, FL: 90.2 (population 520; FL Beverly Beach 2025.pdf)
+- Dearborn, MO: 71.5 (population 506; MO Dearborn 2025.pdf)
+- South Fork, CO: 54.4 (population 504; CO South Fork 2025.pdf)
+- Parkton, NC: 96.7 (population 504; NC Parkton 2025.pdf)
+- Kanarraville, UT: 98.9 (population 495; UT Kanarraville 2025.pdf)
+- Beersheba Springs, TN: 97.2 (population 455; TN Beersheba Springs 2025.pdf)
+- Brookford, NC: 93.5 (population 449; NC Brookford 2025.pdf)
+- Lattimore, NC: 87.8 (population 449; NC Lattimore 2025.pdf)
+- Dry Prong, LA: 81.3 (population 444; LA Dry Prong 2025.pdf)
+- Sandyfield, NC: 89.6 (population 439; NC Sandyfield 2025.pdf)
+- St. Helena, NC: 98.6 (population 437; NC Saint Helena 2025.pdf)
+- St. Francis, ME: 90.5 (population 431; ME Saint Francis 2025.pdf)
+- Fleming, CO: 78.3 (population 422; CO Fleming 2025.pdf)
+- Lewiston-Woodville, NC: 80.0 (population 412; NC Lewiston-Woodville 2025.pdf)
+- Winn, ME: 92.8 (population 405; ME Winn 2025.pdf)
+- Grimesland, NC: 84.9 (population 401; NC Grimesland 2025.pdf)
+- Turkey Creek, LA: 48.2 (population 398; LA Turkey Creek 2025.pdf)
+- Everglades City, FL: 73.2 (population 396; FL Everglades City 2025.pdf)
+- Pollock, LA: 62.5 (population 395; LA Pollock 2025.pdf)
+- Yampa, CO: 81.3 (population 390; CO Yampa 2025.pdf)
+- Webster, NC: 100 (population 388; NC Webster 2025.pdf)
+- Gibson, TN: 90.2 (population 372; TN Gibson 2025.pdf)
+- Springfield, ME: 98.7 (population 367; ME Springfield 2025.pdf)
+- Ruth, NC: 88.7 (population 358; NC Ruth 2025.pdf)
+- Bryce Canyon City, UT: 90.0 (population 352; UT Bryce Canyon City 2025.pdf)
+- Waltham, ME: 93.0 (population 343; ME Waltham 2025.pdf)
+- Woodland Mills, TN: 95.6 (population 338; TN Woodland Mills 2025.pdf)
+- Manila, UT: 75.6 (population 321; UT Manila 2025.pdf)
+- Alma, CO: 87.1 (population 316; CO Alma 2025.pdf)
+- Seven Devils, NC: 64.7 (population 316; NC Seven Devils 2025.pdf)
+- Dennysville, ME: 97.1 (population 314; ME Dennysville 2025.pdf)
+- Waco, NC: 90.6 (population 314; NC Waco 2025.pdf)
+- Casar, NC: 89.1 (population 307; NC Casar 2025.pdf)
+- Tullos, LA: 78.2 (population 302; LA Tullos 2025.pdf)
+- Cedar Rock, NC: 97.6 (population 299; NC Cedar Rock 2025.pdf)
+- Mooresboro, NC: 89.1 (population 299; NC Mooresboro 2025.pdf)
+- Caswell, ME: 79.4 (population 291; ME Caswell 2025.pdf)
+- Rennert, NC: 92.9 (population 288; NC Rennert 2025.pdf)
+- Highland Park, FL: 96.0 (population 285; FL Highland Park 2025.pdf)
+- Parker's Crossroads, TN: 99.8 (population 284; TN Parker's Crossroads 2025.pdf)
+- Eagleville, MO: 97.1 (population 280; MO Eagleville 2025.pdf)
+- Castalia, NC: 93.6 (population 275; NC Castalia 2025.pdf)
+- Columbia, LA: 65.7 (population 266; LA Columbia 2025.pdf)
+- Dublin, NC: 88.6 (population 264; NC Dublin 2025.pdf)
+- Hornsby, TN: 91.1 (population 257; TN Hornsby 2025.pdf)
+- Bluff, UT: 98.2 (population 250; UT Bluff 2025.pdf)
+- Forest City, MO: 41.3 (population 248; MO Forest City 2025.pdf)
+- Parmele, NC: 80.5 (population 243; NC Parmele 2025.pdf)
+- Medford, ME: 98.1 (population 234; ME Medford 2025.pdf)
+- Cheraw, CO: 80.5 (population 231; CO Cheraw 2025.pdf)
+- Missouri City, MO: 68.8 (population 219; MO Missouri City 2025.pdf)
+- Glen Ridge, FL: 90.1 (population 218; FL Glen Ridge 2025.pdf)
+- Dillsboro, NC: 99.9 (population 216; NC Dillsboro 2025.pdf)
+- Vernon, CA: 71.8 (population 211; CA Vernon 2025.pdf)
+- Earl, NC: 90.6 (population 208; NC Earl 2025.pdf)
+- Kelford, NC: 90 (population 204; NC Kelford 2025.pdf)
+- Conetoe, NC: 85.6 (population 200; NC Conetoe 2025.pdf)
+- Slayden, TN: 98.1 (population 182; TN Slayden 2025.pdf)
+- Powellsville, NC: 76.5 (population 179; NC Powellsville 2025.pdf)
+- San Ysidro, NM: 88.2 (population 171; NM San Ysidro 2025.pdf)
+- Boardman, NC: 91.0 (population 161; NC Boardman 2025.pdf)
+- Fairfield, UT: 98.3 (population 158; UT Fairfield 2025.pdf)
+- Crossnore, NC: 89.6 (population 151; NC Crossnore 2025.pdf)
+- Everetts, NC: 69.3 (population 144; NC Everetts 2025.pdf)
+- Cloud Lake, FL: 90.1 (population 141; FL Cloud Lake 2025.pdf)
+- Marble, CO: 92.9 (population 135; CO Marble 2025.pdf)
+- Carlton Landing, OK: 98.6 (population 126; OK Carlton Landing 2025.pdf)
+- Black Hawk, CO: 93.2 (population 120; CO Black Hawk 2025.pdf)
+- Saulsbury, TN: 96.7 (population 108; TN Saulsbury 2025.pdf)
+- Macon, NC: 94.8 (population 106; NC Macon 2025.pdf)
+- Silerton, TN: 93.1 (population 97; TN Silerton 2025.pdf)
+- McFarlan, NC: 90 (population 92; NC McFarlan 2025.pdf)
+- Maxfield, ME: 85.8 (population 90; ME Maxfield 2025.pdf)
+- Tar Heel, NC: 88.6 (population 90; NC Tar Heel 2025.pdf)
+- Isle Au Haut, ME: 68.3 (population 85; ME Isle Au Haut 2025.pdf)
+- Grady, NM: 94.5 (population 83; NM Grady 2025.pdf)
+- Deblois, ME: 79.4 (population 76; ME Deblois 2025.pdf)
+- Upton, ME: 90.0 (population 70; ME Upton 2025.pdf)
+- Paradise Hill, OK: 99.1 (population 70; OK Paradise Hill 2025.pdf)
+- Causey, NM: 94.3 (population 69; NM Causey 2025.pdf)
+- Raynham, NC: 92.9 (population 63; NC Raynham 2025.pdf)
+- Beddington, ME: 94.4 (population 62; ME Beddington 2025.pdf)
+- Encino, NM: 90.6 (population 56; NM Encino 2025.pdf)
+- Falkland, NC: 96.6 (population 48; NC Falkland 2025.pdf)
+- Hassell, NC: 89.2 (population 47; NC Hassell 2025.pdf)
+
+## Read by hand (21)
+
+- La Mirada, CA: 97.4 (population 46,367; CA La Mirada 2025.pdf)
+- La Puente, CA: 88.9 (population 36,670; CA La Puente 2025.pdf)
+- Foster City, CA: 69.0 (population 32,657; CA Foster City 2025.pdf)
+- La Canada Flintridge, CA: 92.1 (population 19,621; CA La Canada Flintridge 2025.pdf)
+- Rancho Mirage, CA: 88.4 (population 18,001; CA Rancho Mirage 2025.pdf)
+- Newman, CA: 84.0 (population 12,292; CA Newman 2025.pdf)
+- Waterloo, IL: 88.0 (population 11,165; IL Waterloo (Report 2) 2025.pdf)
+- Exeter, CA: 95.9 (population 10,186; CA Exeter 2025.pdf)
+- Cloverdale, CA: 75.0 (population 8,784; CA Cloverdale 2025.pdf)
+- Woodlake, CA: 94.2 (population 7,774; CA Woodlake 2025.pdf)
+- Westlake Village, CA: 96.4 (population 7,593; CA Westlake Village 2025.pdf)
+- Villa Park, CA: 92.9 (population 5,698; CA Villa Park 2025.pdf)
+- Carmel by the Sea, CA: 80.7 (population 3,124; CA Carmel-by-the-Sea 2025.pdf)
+- Dyer, TN: 90.5 (population 2,328; TN Dyer 2025.pdf)
+- Belvedere, CA: 86.6 (population 2,080; CA Belvedere 2025.pdf)
+- Mount Jackson, VA: 87.1 (population 2,019; VA Mount Jackson 2025.pdf)
+- Lake Isabella, MI: 89.9 (population 1,963; MI Lake Isabella 2025.pdf)
+- Kenbridge, VA: 44.6 (population 1,111; VA Kenbridge 2025.pdf)
+- Hornbeak, TN: 95.3 (population 505; TN Hornbeak 2025.pdf)
+- Sand City, CA: 95.9 (population 328; CA Sand City 2025.pdf)
+- Industry, CA: 66.8 (population 256; CA Industry 2025.pdf)
+
+## Corrected (3)
+
+- Claremont, CA: 74.1 to 70.5
+- Sequatchie County, TN: 82.4, unchanged
+- Monroe County, GA: 52.7 to 82.7
+
+## Removed (1)
+
+- Lorain County, OH: no FY2025 report in the archive
+
+## Off the late filers list (2)
+
+- Grady County, OK
+- Methuen, MA
+
+## For review (3322)
+
+Late filers first, then by population. Details are in weekly_review.json.
+
+- Middlesex County, NJ (population 890,119): cash or state-rules basis: needs the different scoring system. File: NJ Middlesex County 2025.pdf
+- Essex County, NJ (population 881,527): cash or state-rules basis: needs the different scoring system. File: NJ Essex County 2025.pdf
+- Union County, NJ (population 594,160): cash or state-rules basis: needs the different scoring system. File: NJ Union County 2025.pdf
+- Lake County, IN (population 502,955): cash or state-rules basis: needs the different scoring system. File: IN Lake County (Report 2) 2025.pdf
+- Lake County, IN (population 502,955): cash or state-rules basis: needs the different scoring system. File: IN Lake County 2025.pdf
+- Pulaski County, AR (population 401,209): unrestricted net position did not tie to a statement total; long-term liabilities did not tie to a statement total; General Fund expenditures did not tie to a statement total. File: AR Pulaski County 2025.pdf
+- St. Louis, MO (population 279,695): unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total. File: MO St. Louis 2025.pdf
+- North Hempstead, NY (population 237,692): a ratio is far outside the usual range. File: NY North Hempstead 2025.pdf
+- Shelby County, AL (population 235,969): long-term liabilities did not tie to a statement total. File: AL Shelby County 2025.pdf
+- Jefferson County, MO (population 231,888): cash or state-rules basis: needs the different scoring system. File: MO Jefferson County 2025.pdf
+- Mahoning County, OH (population 225,786): cash or state-rules basis: needs the different scoring system. File: OH The Mahoning County 2025.pdf
+- Wheeling Township, IL (population 153,558): scanned pages with no text: read by hand or with text recognition. File: IL Wheeling Township 2025.pdf
+- Wayne Township (Marion County), IN (population 149,349): unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total. File: IN Wayne Township (Marion County) (Report 2) 2025.pdf
+- Wayne Township (Marion County), IN (population 149,349): cash or state-rules basis: needs the different scoring system. File: IN Wayne Township (Marion County) 2025.pdf
+- Lakewood Township, NJ (population 141,985): cash or state-rules basis: needs the different scoring system. File: NJ Lakewood Township 2025.pdf
+- Sebastian County, AR (population 130,035): unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total. File: AR Sebastian County 2025.pdf
+- Jasper County, MO (population 126,479): cash or state-rules basis: needs the different scoring system. File: MO Jasper County 2025.pdf
+- Matanuska-Susitna Borough, AK (population 117,613): long-term liabilities did not tie to a statement total; expenses may leave out business-type activities. File: AK Matanuska-Susitna Borough 2025.pdf
+- Capital Township, IL (population 111,140): scanned pages with no text: read by hand or with text recognition. File: IL Capital Township 2025.pdf
+- Warren Township, IN (population 106,706): could not tell which government this is (county?). File: IN Warren Township 2025.pdf
+- Peoria City Township, IL (population 96,579): scanned pages with no text: read by hand or with text recognition. File: IL Peoria City Township 2025.pdf
+- Christian County, MO (population 96,045): cash or state-rules basis: needs the different scoring system. File: MO Christian County 2025.pdf
+- Cape May County, NJ (population 93,875): cash or state-rules basis: needs the different scoring system. File: NJ Cape May County 2025.pdf
+- Lehi, UT (population 93,446): two readings of expenses differ (96,967,049 and 201,580,569); two readings of revenues differ (156,452,447 and 261,065,967); General Fund expenditures did not tie to a statement total. File: UT Lehi 2025.pdf
+- Wagoner County, OK (population 91,257): cash or state-rules basis: needs the different scoring system. File: OK Wagoner County 2025.pdf
+- Wagoner County, OK (population 91,257): cash or state-rules basis: needs the different scoring system. File: OK Wagoner County Oklahoma 2025.pdf
+- Newton, MA (population 90,700): cash or state-rules basis: needs the different scoring system. File: MA Newton 2025.pdf
+- Waukegan Township, IL (population 89,643): scanned pages with no text: read by hand or with text recognition. File: IL Waukegan Township 2025.pdf
+- Hancock County, IN (population 88,810): cash or state-rules basis: needs the different scoring system. File: IN Hancock County (Report 2) 2025.pdf
+- Hancock County, IN (population 88,810): cash or state-rules basis: needs the different scoring system. File: IN Hancock County 2025.pdf
+- Glynn County, GA (population 86,540): unrestricted net position did not tie to a statement total; long-term liabilities did not tie to a statement total; General Fund expenditures did not tie to a statement total. File: GA Glynn County 2025.pdf
+- St. George, LA (population 86,316): two readings of expenses differ (20,505,510 and 4,621,958); two readings of revenues differ (36,389,062 and 20,505,510). File: LA St. George 2025.pdf
+- Bullitt County, KY (population 85,802): cash or state-rules basis: needs the different scoring system. File: KY Bullitt County (Report 2) 2025.pdf
+- Bullitt County, KY (population 85,802): cash or state-rules basis: needs the different scoring system. File: KY Bullitt County 2025.pdf
+- Bartholomew County, IN (population 84,741): cash or state-rules basis: needs the different scoring system. File: IN Bartholomew County (Report 2) 2025.pdf
+- Bartholomew County, IN (population 84,741): cash or state-rules basis: needs the different scoring system. File: IN Bartholomew County 2025.pdf
+- Howard County, IN (population 84,082): cash or state-rules basis: needs the different scoring system. File: IN Howard County (Report 2) 2025.pdf
+- Howard County, IN (population 84,082): cash or state-rules basis: needs the different scoring system. File: IN Howard County 2025.pdf
+- Pike Township (Marion County), IN (population 83,591): cash or state-rules basis: needs the different scoring system. File: IN Pike Township (Marion County) 2025.pdf
+- Pike Township (Marion County), IN (population 83,591): cash or state-rules basis: needs the different scoring system. File: IN Pike Township 2025.pdf
+- Floyd County, IN (population 81,931): unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total. File: IN Floyd County (Report 2) 2025.pdf
+- Floyd County, IN (population 81,931): cash or state-rules basis: needs the different scoring system. File: IN Floyd County 2025.pdf
+- Valencia County, NM (population 80,813): unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total. File: NM Valencia County 2025.pdf
+- Kosciusko County, IN (population 80,669): cash or state-rules basis: needs the different scoring system. File: IN Kosciusko County (Report 2) 2025.pdf
+- Kosciusko County, IN (population 80,669): cash or state-rules basis: needs the different scoring system. File: IN Kosciusko County 2025.pdf
+- Bowling Green, KY (population 79,076): two readings of General Fund expenditures differ (86,911,903 and 1,195,950). File: KY Bowling Green (Report 2) 2025.pdf
+- Bowling Green, KY (population 79,076): two readings of General Fund expenditures differ (86,911,903 and 1,195,950). File: KY Bowling Green 2025.pdf
+- Boone County, IN (population 78,773): cash or state-rules basis: needs the different scoring system. File: IN Boone County (Report 2) 2025.pdf
+- Boone County, IN (population 78,773): cash or state-rules basis: needs the different scoring system. File: IN Boone County (Report 3) 2025.pdf
+- Boone County, IN (population 78,773): cash or state-rules basis: needs the different scoring system. File: IN Boone County 2025.pdf
+- Pawtucket, RI (population 76,996): long-term liabilities did not tie to a statement total. File: RI Pawtucket 2025.pdf
+- Lincoln County, SD (population 75,244): cash or state-rules basis: needs the different scoring system. File: SD Lincoln County 2025.pdf
+- Pottawatomie County, OK (population 74,446): cash or state-rules basis: needs the different scoring system. File: OK Pottawatomie County 2025.pdf
+- Rich Township, IL (population 73,996): scanned pages with no text: read by hand or with text recognition. File: IL Rich Township 2025.pdf
+- Morgan County, IN (population 73,825): cash or state-rules basis: needs the different scoring system. File: IN Morgan County (Report 2) 2025.pdf
+- Morgan County, IN (population 73,825): cash or state-rules basis: needs the different scoring system. File: IN Morgan County 2025.pdf
+- Vernon Township, IL (population 71,816): scanned pages with no text: read by hand or with text recognition. File: IL Vernon Township 2025.pdf
+- Christian County, KY (population 71,006): cash or state-rules basis: needs the different scoring system. File: KY Christian County (Report 2) 2025.pdf
+- Christian County, KY (population 71,006): cash or state-rules basis: needs the different scoring system. File: KY Christian County 2025.pdf
+- Schenectady, NY (population 69,495): unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total. File: NY Schenectady 2025.pdf
+- St. Francois County, MO (population 67,503): cash or state-rules basis: needs the different scoring system. File: MO St. Francois County 2025.pdf
+- Middletown Township, NJ (population 66,940): scanned pages with no text: read by hand or with text recognition. File: NJ Middletown Township 2025.pdf
+- Wabash Township (Tippecanoe County), IN (population 66,679): cash or state-rules basis: needs the different scoring system. File: IN Wabash Township 2025.pdf
+- Westfield Washington Township, IN (population 66,589): cash or state-rules basis: needs the different scoring system. File: IN Westfield Washington Township 2025.pdf
+- Grant County, IN (population 66,458): cash or state-rules basis: needs the different scoring system. File: IN Grant County (Report 2) 2025.pdf
+- Grant County, IN (population 66,458): cash or state-rules basis: needs the different scoring system. File: IN Grant County (Report 3) 2025.pdf
+- Grant County, IN (population 66,458): cash or state-rules basis: needs the different scoring system. File: IN Grant County 2025.pdf
+- Wayne County, IN (population 66,410): cash or state-rules basis: needs the different scoring system. File: IN Wayne County (Report 2) 2025.pdf
+- Wayne County, IN (population 66,410): cash or state-rules basis: needs the different scoring system. File: IN Wayne County (Report 3) 2025.pdf
+- Wayne County, IN (population 66,410): cash or state-rules basis: needs the different scoring system. File: IN Wayne County 2025.pdf
+- Warrick County, IN (population 66,339): cash or state-rules basis: needs the different scoring system. File: IN Warrick County (Report 2) 2025.pdf
+- Warrick County, IN (population 66,339): cash or state-rules basis: needs the different scoring system. File: IN Warrick County 2025.pdf
+- Avon Township, IL (population 63,611): scanned pages with no text: read by hand or with text recognition. File: IL Avon Township 2025.pdf
+- Crawford County, AR (population 62,258): expenses did not tie to a statement total; revenues did not tie to a statement total; General Fund expenditures did not tie to a statement total. File: AR Crawford County 2025.pdf
+- Hamburg (Town), NY (population 60,612): two readings of unrestricted net position differ (-85,811,147 and 4,536,420); expenses did not tie to a statement total; revenues did not tie to a statement total. File: NY Hamburg 2025.pdf
+- Kannapolis, NC (population 60,521): long-term liabilities did not tie to a statement total. File: NC Kannapolis 2025.pdf
+- Grand Forks, ND (population 59,845): cash or state-rules basis: needs the different scoring system. File: ND Grand Forks 2025.pdf
+- Hempstead (Village, Nassau County), NY (population 59,569): two readings of unrestricted net position differ (-249,809,027 and 31,515,134). File: NY Hempstead (Village) 2025.pdf
+- Bowie, MD (population 58,421): unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total. File: MD Bowie 2025.pdf
+- New Brunswick, NJ (population 57,487): cash or state-rules basis: needs the different scoring system. File: NJ New Brunswick 2025.pdf
+- Taney County, MO (population 56,744): cash or state-rules basis: needs the different scoring system. File: MO Taney County 2025.pdf
+- Jessamine County, KY (population 56,495): cash or state-rules basis: needs the different scoring system. File: KY Jessamine County (Report 2) 2025.pdf
+- Jessamine County, KY (population 56,495): cash or state-rules basis: needs the different scoring system. File: KY Jessamine County 2025.pdf
+- Johnson County, MO (population 55,880): cash or state-rules basis: needs the different scoring system. File: MO Johnson County 2025.pdf
+- Pike County, KY (population 55,430): cash or state-rules basis: needs the different scoring system. File: KY Pike County (Report 2) 2025.pdf
+- Pike County, KY (population 55,430): cash or state-rules basis: needs the different scoring system. File: KY Pike County 2025.pdf
+- Wilson County, TX (population 55,415): expenses did not tie to a statement total; revenues did not tie to a statement total. File: TX Wilson County 2025.pdf
+- Palos Township, IL (population 55,406): scanned pages with no text: read by hand or with text recognition. File: IL Palos Township 2025.pdf
+- Logan County, OK (population 53,860): cash or state-rules basis: needs the different scoring system. File: OK Logan County 2025.pdf
+- Grundy County, IL (population 53,835): cash or state-rules basis: needs the different scoring system. File: IL Grundy County 2025.pdf
+- Joplin, MO (population 53,605): no 2025 fiscal year end found on the statements. File: MO Joplin 2025.pdf
+- Miami Township (Montgomery County), OH (population 52,550): cash or state-rules basis: needs the different scoring system. File: OH Miami Township 2025.pdf
+- Franklin County, KY (population 52,442): cash or state-rules basis: needs the different scoring system. File: KY Franklin County 2025.pdf
+- Dearborn County, IN (population 51,435): cash or state-rules basis: needs the different scoring system. File: IN Dearborn County (Report 2) 2025.pdf
+- Dearborn County, IN (population 51,435): cash or state-rules basis: needs the different scoring system. File: IN Dearborn County 2025.pdf
+- Shelby County, KY (population 50,124): cash or state-rules basis: needs the different scoring system. File: KY Shelby County 2025.pdf
+- Chesterfield, MO (population 49,465): unrestricted net position did not tie to a statement total; long-term liabilities did not tie to a statement total. File: MO Chesterfield 2025.pdf
+- Orangetown, NY (population 49,193): scanned pages with no text: read by hand or with text recognition. File: NY Orangetown 2025.pdf
+- Carter County, OK (population 49,135): cash or state-rules basis: needs the different scoring system. File: OK Carter County (Report 2) 2025.pdf
+- Carter County, OK (population 49,135): cash or state-rules basis: needs the different scoring system. File: OK Carter County 2025.pdf
+- Henry County, IN (population 49,081): cash or state-rules basis: needs the different scoring system. File: IN Henry County (Report 2) 2025.pdf
+- Henry County, IN (population 49,081): cash or state-rules basis: needs the different scoring system. File: IN Henry County (Report 3) 2025.pdf
+- Henry County, IN (population 49,081): cash or state-rules basis: needs the different scoring system. File: IN Henry County 2025.pdf
+- Nelson County, KY (population 48,706): cash or state-rules basis: needs the different scoring system. File: KY Nelson County 2025.pdf
+- Middletown, CT (population 48,616): the name on the cover does not match the file name. File: CT Middletown (Report 2) 2025.pdf
+- Middletown, CT (population 48,616): two readings of unrestricted net position differ (-168,576,000 and -168,576); two readings of long-term liabilities differ (338,311,000 and 338,311); two readings of General Fund expenditures differ (192,019,000 and 192,019). File: CT Middletown 2025.pdf
+- Whitman County, WA (population 48,399): cash or state-rules basis: needs the different scoring system. File: WA Whitman County 2025.pdf
+- Lincoln Parish, LA (population 48,243): long-term liabilities did not tie to a statement total. File: LA Lincoln Parish Police Jury 2025.pdf
+- Ravalli County, MT (population 48,187): the statement layout is unusual. File: MT Ravalli County 2025.pdf
+- South Brunswick Township, NJ (population 47,896): cash or state-rules basis: needs the different scoring system. File: NJ South Brunswick Township 2025.pdf
+- Noble County, IN (population 47,811): cash or state-rules basis: needs the different scoring system. File: IN Noble County (Report 2) 2025.pdf
+- Noble County, IN (population 47,811): cash or state-rules basis: needs the different scoring system. File: IN Noble County (Report 3) 2025.pdf
+- Noble County, IN (population 47,811): cash or state-rules basis: needs the different scoring system. File: IN Noble County 2025.pdf
+- Jackson County, IN (population 47,420): cash or state-rules basis: needs the different scoring system. File: IN Jackson County (Report 2) 2025.pdf
+- Jackson County, IN (population 47,420): cash or state-rules basis: needs the different scoring system. File: IN Jackson County 2025.pdf
+- Sayreville, NJ (population 47,165): cash or state-rules basis: needs the different scoring system. File: NJ Sayreville 2025.pdf
+- Bridgewater Township, NJ (population 46,871): cash or state-rules basis: needs the different scoring system. File: NJ Bridgewater Township 2025.pdf
+- St. Mary Parish, LA (population 46,799): long-term liabilities did not tie to a statement total; General Fund assigned did not tie to a statement total; General Fund unassigned did not tie to a statement total. File: LA St. Mary Parish (Report 2) 2025.pdf
+- St. Mary Parish, LA (population 46,799): long-term liabilities did not tie to a statement total; General Fund assigned did not tie to a statement total; General Fund unassigned did not tie to a statement total. File: LA St. Mary Parish 2025.pdf
+- St. Mary Parish, LA (population 46,799): long-term liabilities did not tie to a statement total; General Fund assigned did not tie to a statement total; General Fund unassigned did not tie to a statement total. File: LA St. Mary Parish Government 2025.pdf
+- Delaware, OH (population 46,521): cash or state-rules basis: needs the different scoring system. File: OH Delaware 2025.pdf
+- Marshall County, IN (population 46,464): cash or state-rules basis: needs the different scoring system. File: IN Marshall County (Report 2) 2025.pdf
+- Marshall County, IN (population 46,464): cash or state-rules basis: needs the different scoring system. File: IN Marshall County (Report 3) 2025.pdf
+- Marshall County, IN (population 46,464): cash or state-rules basis: needs the different scoring system. File: IN Marshall County 2025.pdf
+- Manchester Township, NJ (population 46,252): cash or state-rules basis: needs the different scoring system. File: NJ Manchester Township 2025.pdf
+- Oakland Park, FL (population 45,771): cash or state-rules basis: needs the different scoring system. File: FL Oakland Park (Report 2) 2025.pdf
+- Oakland Park, FL (population 45,771): General Fund assigned did not tie to a statement total; General Fund unassigned did not tie to a statement total. File: FL Oakland Park 2025.pdf
+- Shelby County, IN (population 45,654): unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total. File: IN Shelby County (Report 2) 2025.pdf
+- Shelby County, IN (population 45,654): cash or state-rules basis: needs the different scoring system. File: IN Shelby County 2025.pdf
+- Blacksburg, VA (population 45,452): scanned pages with no text: read by hand or with text recognition. File: VA Blacksburg 2025.pdf
+- Hopkins County, KY (population 45,218): cash or state-rules basis: needs the different scoring system. File: KY Hopkins County 2025.pdf
+- Berkeley Township, NJ (population 45,211): cash or state-rules basis: needs the different scoring system. File: NJ Berkeley Township 2025.pdf
+- Lawrence County, IN (population 45,192): cash or state-rules basis: needs the different scoring system. File: IN Lawrence County (Report 2) 2025.pdf
+- Lawrence County, IN (population 45,192): cash or state-rules basis: needs the different scoring system. File: IN Lawrence County 2025.pdf
+- Erath County, TX (population 44,496): General Fund expenditures did not tie to a statement total; General Fund assigned did not tie to a statement total; General Fund unassigned did not tie to a statement total. File: TX Erath County 2025.pdf
+- Chesterfield County, SC (population 44,488): unrestricted net position did not tie to a statement total; long-term liabilities did not tie to a statement total; General Fund expenditures did not tie to a statement total. File: SC Chesterfield County 2025.pdf
+- DeKalb County, IN (population 44,330): cash or state-rules basis: needs the different scoring system. File: IN De Kalb County 2025.pdf
+- DeKalb County, IN (population 44,330): cash or state-rules basis: needs the different scoring system. File: IN DeKalb County (Report 2) 2025.pdf
+- DeKalb County, IN (population 44,330): unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total. File: IN DeKalb County 2025.pdf
+- Henderson County, KY (population 44,175): cash or state-rules basis: needs the different scoring system. File: KY Henderson County 2025.pdf
+- Camden County, MO (population 44,135): cash or state-rules basis: needs the different scoring system. File: MO Camden County 2025.pdf
+- Stephens County, OK (population 44,075): cash or state-rules basis: needs the different scoring system. File: OK Stephens County 2025.pdf
+- Grove, OH (population 44,019): expenses did not tie to a statement total; revenues did not tie to a statement total. File: OH Grove City 2025.pdf
+- Macoupin County, IL (population 43,895): scanned pages with no text: read by hand or with text recognition. File: IL Macoupin County (Report 2) 2025.pdf
+- Macoupin County, IL (population 43,895): cash or state-rules basis: needs the different scoring system. File: IL Macoupin County 2025.pdf
+- Indian Trail, NC (population 43,867): expenses did not tie to a statement total; revenues did not tie to a statement total; long-term liabilities did not tie to a statement total. File: NC Indian Trail 2025.pdf
+- Pettis County, MO (population 43,791): cash or state-rules basis: needs the different scoring system. File: MO Pettis County 2025.pdf
+- Dubois County, IN (population 43,629): cash or state-rules basis: needs the different scoring system. File: IN Dubois County (Report 2) 2025.pdf
+- Dubois County, IN (population 43,629): cash or state-rules basis: needs the different scoring system. File: IN Dubois County 2025.pdf
+- Washington Township, OH (population 43,573): could not tell which government this is (county?). File: OH Washington Township 2025.pdf
+- Kay County, OK (population 43,437): cash or state-rules basis: needs the different scoring system. File: OK Kay County 2025.pdf
+- Hallandale Beach, FL (population 43,043): unrestricted net position did not tie to a statement total; long-term liabilities did not tie to a statement total; General Fund expenditures did not tie to a statement total. File: FL Hallandale Beach 2025.pdf
+- Baxter County, AR (population 43,007): unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total. File: AR Baxter County 2025.pdf
+- Sumter, SC (population 42,958): long-term liabilities did not tie to a statement total. File: SC Sumter 2025.pdf
+- Altoona, PA (population 42,719): unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total. File: PA Altoona 2025.pdf
+- Hutto, TX (population 42,661): unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total. File: TX Hutto 2025.pdf
+- Jefferson City, MO (population 42,564): the name on the cover does not match the file name. File: MO Jefferson 2025.pdf
+- Puyallup, WA (population 42,552): cash or state-rules basis: needs the different scoring system. File: WA Puyallup 2025.pdf
+- Marlboro Township, NJ (population 41,852): cash or state-rules basis: needs the different scoring system. File: NJ Marlboro Township 2025.pdf
+- Hempfield Township (Westmoreland County), PA (population 41,579): expenses may leave out business-type activities. File: PA Hempfield Township 2025.pdf
+- LaGrange County, IN (population 41,122): unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total. File: IN Lagrange County (Report 2) 2025.pdf
+- LaGrange County, IN (population 41,122): cash or state-rules basis: needs the different scoring system. File: IN Lagrange County 2025.pdf
+- Cedar City, UT (population 40,885): the name on the cover does not match the file name. File: UT Cedar City 2025.pdf
+- Howell County, MO (population 40,762): cash or state-rules basis: needs the different scoring system. File: MO Howell County 2025.pdf
+- Sequoyah County, OK (population 40,555): cash or state-rules basis: needs the different scoring system. File: OK Sequoyah County 2025.pdf
+- Edwardsville Township, IL (population 40,499): scanned pages with no text: read by hand or with text recognition. File: IL Edwardsville Township 2025.pdf
+- Harrison County, IN (population 39,978): cash or state-rules basis: needs the different scoring system. File: IN Harrison County (Report 2) 2025.pdf
+- Harrison County, IN (population 39,978): cash or state-rules basis: needs the different scoring system. File: IN Harrison County (Report 3) 2025.pdf
+- Harrison County, IN (population 39,978): unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total. File: IN Harrison County 2025.pdf
+- Lake Villa Township, IL (population 39,936): scanned pages with no text: read by hand or with text recognition. File: IL Lake Villa Township 2025.pdf
+- Culver City, CA (population 39,883): unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total. File: CA Culver City 2025.pdf
+- Boardman Township, OH (population 39,749): cash or state-rules basis: needs the different scoring system. File: OH Boardman Township 2025.pdf
+- St. John the Baptist Parish, LA (population 39,694): cash or state-rules basis: needs the different scoring system. File: LA St. John the Baptist Parish Council (Report 2) 2025.pdf
+- St. John the Baptist Parish, LA (population 39,694): cash or state-rules basis: needs the different scoring system. File: LA St. John the Baptist Parish Council 2025.pdf
+- Riviera Beach, FL (population 39,620): long-term liabilities did not tie to a statement total. File: FL Riviera Beach 2025.pdf
+- Spartanburg, SC (population 39,606): unrestricted net position did not tie to a statement total; long-term liabilities did not tie to a statement total. File: SC Spartanburg 2025.pdf
+- Weatherford, TX (population 39,397): long-term liabilities did not tie to a statement total; current liabilities could not be split from long-term liabilities. File: TX Weatherford 2025.pdf
+- Harlem Township (Winnebago County), IL (population 39,279): cash or state-rules basis: needs the different scoring system. File: IL Harlem Township 2025.pdf
+- Duncanville, TX (population 39,203): expenses did not tie to a statement total; revenues did not tie to a statement total; long-term liabilities did not tie to a statement total. File: TX Duncanville 2025.pdf
+- Keizer, OR (population 39,152): cash or state-rules basis: needs the different scoring system. File: OR Keizer 2025.pdf
+- Lawrence County, MO (population 39,151): cash or state-rules basis: needs the different scoring system. File: MO Lawrence County 2025.pdf
+- Calloway County, KY (population 38,975): cash or state-rules basis: needs the different scoring system. File: KY Calloway County 2025.pdf
+- Groton (Town, Southeastern Connecticut Planning Region), CT (population 38,762): expenses may leave out business-type activities. File: CT Groton (Town of) 2025.pdf
+- Groton (Town, Southeastern Connecticut Planning Region), CT (population 38,762): expenses may leave out business-type activities. File: CT Groton (Town) 2025.pdf
+- Montgomery County, IN (population 38,633): scanned pages with no text: read by hand or with text recognition. File: IN Montgomery County (Report 2) 2025.pdf
+- Montgomery County, IN (population 38,633): cash or state-rules basis: needs the different scoring system. File: IN Montgomery County 2025.pdf
+- Des Moines County, IA (population 38,411): long-term liabilities did not tie to a statement total. File: IA Des Moines County (Report 2) 2025.pdf
+- Des Moines County, IA (population 38,411): unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total. File: IA Des Moines County 2025.pdf
+- Finney County, KS (population 38,354): cash or state-rules basis: needs the different scoring system. File: KS Finney County 2025.pdf
+- Pontotoc County, OK (population 38,310): cash or state-rules basis: needs the different scoring system. File: OK Pontotoc County 2025.pdf
+- Northglenn, CO (population 38,287): the name on the cover does not match the file name. File: CO Northglenn 2025.pdf
+- Scott County, MO (population 37,957): cash or state-rules basis: needs the different scoring system. File: MO Scott County 2025.pdf
+- Holyoke, MA (population 37,838): expenses did not tie to a statement total; revenues did not tie to a statement total; General Fund expenditures did not tie to a statement total. File: MA Holyoke 2025.pdf
+- Putnam County, IN (population 37,804): cash or state-rules basis: needs the different scoring system. File: IN Putnam County (Report 2) 2025.pdf
+- Putnam County, IN (population 37,804): cash or state-rules basis: needs the different scoring system. File: IN Putnam County 2025.pdf
+- Plainfield, IN (population 37,796): cash or state-rules basis: needs the different scoring system. File: IN Plainfield 2025.pdf
+- Natick, MA (population 37,316): cash or state-rules basis: needs the different scoring system. File: MA Natick 2025.pdf
+- Decatur Township, IN (population 37,230): cash or state-rules basis: needs the different scoring system. File: IN Decatur Township (Marion County) (Report 2) 2025.pdf
+- and 3143 more
