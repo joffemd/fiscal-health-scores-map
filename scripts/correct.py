@@ -42,7 +42,7 @@ def main():
         if q.get('fye'):
             d=datetime.date.fromisoformat(q['fye']); m=d.month; g=next(g for g in G.values() if g['st']==e['st'] and g['name']==e['name'] and g['region']==e['region']) if any(g['st']==e['st'] and g['name']==e['name'] for g in G.values()) else None
             c=CO.get((e['st'],e['region'])) or {}; h=(g or {}).get('hv') or c.get('hv'); fips=(g or {}).get('fips') or q['fips']; j=w.jobs([(fips,m)])[(fips,m)]; assert h and h[m-1] and h[m+11],'no home values'
-            new|={'ZHVI start':h[m-1],'ZHVI end':h[m+11],'Employment start':j[0],'Employment end':j[1]}; mon=f'{w.MO[m][:3]} 2024 to {w.MO[m][:3]} 2025'
+            new|={'ZHVI start':h[m-1],'ZHVI end':h[m+11],'Employment start':j[0],'Employment end':j[1]}; e.pop('own_jobs',None); mon=f'{w.MO[m][:3]} 2024 to {w.MO[m][:3]} 2025'
             for k,x in (('Fiscal year end',f'{w.MO[m]} {d.day}, 2025'),('FYE month',f'2025-{m:02d}'),('Change months',mon)):
                 if k in H: s.cell(r,H[k]).value=x
             for k in ('fye','months'):

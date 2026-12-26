@@ -10,6 +10,7 @@ An interactive map of FY2025 fiscal health scores for 9163 US cities, towns, vil
 - `about.html` – About page, written by Marc Joffe and linked from the map.
 - `late-filers.html` and `late-filers.json` – "Suspected Late Filers": cities and counties of 50,000 or more residents with no FY2025 audit found, first compiled on Dec. 24, 2026 (67 governments). `scripts/weekly.py` takes a government off the list when its 2025 report turns up.
 - `scripts/weekly.py` – the weekly update: reads new reports in the archive, scores those whose figures all tie out, and updates the late filers list. See `WEEKLY.md`.
+- `data/local_jobs.json` – employment of the municipalities that BLS covers (about 25,000 people or more, and all New England towns), downloaded and applied by `scripts/employment.py`.
 - `data/reference_unscored.json.gz`, `data/county_jobs.csv` – home values, map positions, populations and county employment that `weekly.py` uses for governments not yet on the map.
 - `entities.json` – one record per government: location, inputs, ratios, points, score and source notes.
 - `states.json` – US state boundaries (us-atlas 3.0.1, `states-10m.json`).
@@ -36,7 +37,7 @@ Five metrics, each scored linearly between a zero-point and a full-point value a
 | Long-term liabilities / total revenues | 30 | 2.5× | 0.5× |
 | General Fund committed + assigned + unassigned balance / GF expenditures | 30 | 2% | 32% |
 | One-year change in Zillow Home Value Index | 10 | −7% | +3% |
-| One-year change in BLS LAUS county employment | 10 | −10% | 0% |
+| One-year change in BLS LAUS employment of the municipality, or of its county where BLS publishes no local figure | 10 | −10% | 0% |
 
 Financial data come from each government's ACFR for a fiscal year ending in 2025 (California from a supplied extraction file; others extracted from reports posted at acfrs.reason.org or the `ACFR_2025/General Purpose` archive). The smaller-cities sample was extracted by script and spot-reviewed, a lighter check than the large-city sample. The 93 "CSV additions" (`Additional Entities`) use financial inputs as supplied in `fiscal-health-inputs.csv` (cities and counties with every required field, a reported long-term liability total and a fiscal year ending in 2025); where that file overlapped hand-extracted entities its figures matched, except that its long-term liabilities ran about 5 to 8 percent lower. A further 233 CSV entities lacked a long-term liability total; for those, the 2025 ACFR was pulled from the acfrs.reason.org archive and long-term liabilities were computed by script as Statement of Net Position total liabilities less short-term payables (sheet `LTL Extracted`).
 
@@ -54,7 +55,7 @@ Some states let local governments report on a cash or regulatory basis instead o
 | Fund balance / spending | 40 | 2% | 40% |
 | All states but New Jersey: one-year Zillow home value change | 10 | −7% | +3% |
 | New Jersey: change in equalized property value, 2022 to 2025 | 10 | −20% | +10% |
-| One-year county employment change | 10 | −10% | 0% |
+| One-year employment change (municipality, or its county) | 10 | −10% | 0% |
 
 - **Kansas.** Liabilities are long-term debt, the share of the KPERS and KP&F net pension liability, and compensated absences where a figure was found. Revenue is total receipts of all funds, which includes transfers, debt proceeds and utility sales. Fund balance is General Fund unencumbered cash, compared with General Fund expenditures.
 - **New Jersey.** Liabilities are statutory net debt, the net pension liability, the government's own OPEB liability and compensated absences. Revenue and spending leave out school, county and special district taxes, and revenue leaves out fund balance used in the budget. OPEB that the state pays is not counted.

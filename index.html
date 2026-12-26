@@ -326,7 +326,7 @@ const TERMS={
  'House price index, end':'The Federal Housing Finance Agency house price index for all of Puerto Rico, second quarter of 2025.',
  'Zillow home value, start':'The typical home value 12 months before the fiscal year ended.',
  'Zillow home value, end':'The typical home value in the last month of the fiscal year.',
- 'Employment region':'The county whose employment figures are used.'};
+ 'Employment area':'The area whose employment figures are used: the municipality itself where BLS publishes it, otherwise its county.'};
 const SAMPLES=['All','Big City','Small City','County','Township'];
 const BANDS=[{k:'g',label:'70 and up',test:s=>s>=70},{k:'y',label:'50 to 69',test:s=>s>=50&&s<70},{k:'r',label:'Below 50',test:s=>s<50}];
 const COL={g:'#1a9850',y:'#f2b705',r:'#d73027'};
@@ -487,7 +487,7 @@ function detail(e){
           ['Period',e.months],
           ...(e.alt==='NJ'?[['Taxable property value, 2022',money(I.ev0)],['Taxable property value, 2025',money(I.ev1)]]:
           e.hpi?[['House price index, start',I['ZHVI start'].toFixed(2)],['House price index, end',I['ZHVI end'].toFixed(2)]]:[['Zillow home value, start',money(I['ZHVI start']??I.hv0)],['Zillow home value, end',money(I['ZHVI end']??I.hv1)]]),
-          ['Employment region',e.region||'—'],
+          ['Employment area',e.own_jobs?e.name+' itself':e.region||'—'],
           ['Employment, start',num(I['Employment start']??I.e0)],
           ['Employment, end',num(I['Employment end']??I.e1)]])}
       </div>

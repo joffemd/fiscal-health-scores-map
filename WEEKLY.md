@@ -24,6 +24,7 @@ These instructions are for Claude Code running on Marc's Windows laptop, after t
    - a name or score looks clearly wrong
    - more than 10 governments would come off the late filers list
 4. Save: the same command with `--save`. It updates `entities.json`, the workbook, the counts in `index.html` and `README.md`, `late-filers.json` and `data/reports_seen.csv`. If it prints STOPPED, or fails, undo with `git checkout -- .` and tell Marc.
+   Then run `python scripts/employment.py` and `python scripts/employment.py apply --save`, so that new governments covered by BLS use their own employment instead of the county's. BLS allows few requests a day; if it refuses, finish the update and run both again the next day.
 5. Read the reports marked LATE FILER in the review list by hand, then the largest others, up to about 15 a week. See the next section.
 6. Update the links to the reports:
 
