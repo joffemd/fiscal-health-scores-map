@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 9759 US cities, towns, villages, boroughs, counties, parishes and townships (338 Big Cities, 6229 Small Cities, 1816 Counties and 1376 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 9777 US cities, towns, villages, boroughs, counties, parishes and townships (338 Big Cities, 6241 Small Cities, 1818 Counties and 1380 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -48,7 +48,7 @@ Financial data come from each government's ACFR for a fiscal year ending in 2025
 
 ### Governments that do not use GAAP: a different scoring system
 
-Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 1,236 governments are scored on four indicators instead: 333 in Kansas, 86 in New Jersey and 817 in 19 other states (AR, IA, ID, IL, IN, KY, MO, MS, ND, NE, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
+Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 1,247 governments are scored on four indicators instead: 333 in Kansas, 86 in New Jersey and 828 in 19 other states (AR, IA, ID, IL, IN, KY, MO, MS, ND, NE, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
 
 | Indicator | Points | 0 points at | Full points at |
 |---|---|---|---|
@@ -256,6 +256,12 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **Added.** 51 governments with more than 10,000 people whose reports the script could not read, from North Hempstead, NY (237,692) to Jesup, GA (10,235). The figures were read from the statements. Each was accepted only if the General Fund balance lines add to the fund total and the long-term debt includes the part due within one year.
 - **Names.** Grove City, OH is now shown with its full name; the Census list calls it Grove. The town and village of Harrison, NY share one report, which is used for the village.
 - **Still waiting.** Glynn, Emanuel and Tattnall Counties, GA, Enterprise, AL, Festus, MO and O'Brien County, IA have complete figures but no county employment or home value yet. Russellville, AL is left out because the net position lines in its report do not add to the total.
+
+### December 26, 2026: first weekly recheck, and 11 larger cash-basis governments
+
+- **Weekly recheck.** The Clearinghouse and 27 of 28 state and other sources were checked again. Illinois was still running. The new reports gave 7 new governments, all in Alabama.
+- **Added on the cash-basis method.** 11 governments with more than 10,000 people, from Lincoln County, SD (75,244) to Spencer, IA (11,418). The figures were read from the statements and notes. Debt, pension and leave figures come from the notes, because cash-basis statements leave them out.
+- **Still waiting.** Pettis County, MO, Grundy and Wayne Counties and Mokena, IL, Robertson County, TX and Carroll, IA have complete figures but no county employment yet. De Witt County, IL has no home value.
 
 ## Links to the reports
 
