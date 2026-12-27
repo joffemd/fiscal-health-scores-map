@@ -1,5 +1,6 @@
 """add cash-basis governments to 'Other States Alt Method' and entities.json: cashrows.py ROWS.json [--save]
 row: f, pid (Census government ID), fye [m,d,y], v{fb,gfx,rev,debt,pen,comp,opeb}, plan (True if the report shows a pension plan), over, ocr, pages, hand
+   name: optional, the name printed on the report where the Census list misspells it
    psrc: name of the state retirement system schedule, when the report shows a plan but the liability comes from that schedule; extra: more text for the note"""
 import json,sys,re,copy,os; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,os.path.join(H,'extract')]
 import weekly as w, openpyxl
@@ -15,6 +16,7 @@ def main(rows,save):
     J=w.jobs([(G[r['pid']]['fips'],r['fye'][0]) for r in rows if r['pid'] in G]); wb=openpyxl.load_workbook(X); s=wb['Other States Alt Method']; k=max(r for r in range(5,s.max_row+1) if s.cell(r,1).value); F0=k; held=[]; n=0; have={(e['st'],e['name'].lower()) for e in E}; out=[]
     for r in sorted(rows,key=lambda r:(G[r['pid']]['st'],G[r['pid']]['name'])):
         g=G[r['pid']]; m,d,y=r['fye']; c=CO.get((g['st'],g['region'])) or {}; own=g.get('hv') or (c.get('hv') if g['type']=='County' else None)
+        if r.get('name'): g=dict(g,name=r['name'])  # name printed on the report, where the Census list misspells it
         if r['pid'] in done or (g['st'],g['name'].lower()) in have: held.append((r['f'],'already on the map')); continue
         pick=lambda h:(h[m-1],h[m+11]) if h and h[m-1] and h[m+11] else None
         hv=pick(own); src=''; 

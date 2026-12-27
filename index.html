@@ -6,22 +6,22 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="FY2025 fiscal health scores for 9,873 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
+<meta name="description" content="FY2025 fiscal health scores for 9,995 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fiscalhealth.publicsectorcredit.org/">
 <meta property="og:title" content="Fiscal Health Scores for US Local Governments">
-<meta property="og:description" content="FY2025 fiscal health scores for 9,873 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
+<meta property="og:description" content="FY2025 fiscal health scores for 9,995 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
 <meta property="og:image" content="https://fiscalhealth.publicsectorcredit.org/social-card.png?v=7773">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="US map with green, yellow and red dots showing fiscal health scores for 9,873 cities, towns, villages, boroughs, counties, parishes and townships">
+<meta property="og:image:alt" content="US map with green, yellow and red dots showing fiscal health scores for 9,995 cities, towns, villages, boroughs, counties, parishes and townships">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@marcjoffe">
 <meta name="twitter:title" content="Fiscal Health Scores for US Local Governments">
-<meta name="twitter:description" content="FY2025 fiscal health scores for 9,873 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
+<meta name="twitter:description" content="FY2025 fiscal health scores for 9,995 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
 <meta name="twitter:image" content="https://fiscalhealth.publicsectorcredit.org/social-card.png?v=7773">
 <title>Fiscal Health Scores for US Local Governments</title>
-<meta name="claude:search" content="An interactive US map of FY2025 fiscal health scores for 9,873 cities, towns, villages, boroughs, counties, parishes and townships, with each government shown as a green, yellow or red dot by score. Hover a dot for its name and score, filter by category (cities, towns and villages; counties; townships), state or score band, search by name, and click through to a detail page that breaks the score into its metrics and lists the underlying financial and economic data. Also a municipal fiscal stress map, scorecard and drill-down dashboard.">
+<meta name="claude:search" content="An interactive US map of FY2025 fiscal health scores for 9,995 cities, towns, villages, boroughs, counties, parishes and townships, with each government shown as a green, yellow or red dot by score. Hover a dot for its name and score, filter by category (cities, towns and villages; counties; townships), state or score band, search by name, and click through to a detail page that breaks the score into its metrics and lists the underlying financial and economic data. Also a municipal fiscal stress map, scorecard and drill-down dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +59,7 @@ header p{color:#c9d3ee;max-width:70ch;margin:.6em 0 0}
 <header class="band">
   <div class="wrap">
     <h1 id="headline">Fiscal Health Scores for US Local Governments</h1>
-    <p id="dek">FY2025 fiscal health scores for 9,873 US cities, towns, villages, boroughs, counties, parishes and townships, built from each government's annual financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.</p>
+    <p id="dek">FY2025 fiscal health scores for 9,995 US cities, towns, villages, boroughs, counties, parishes and townships, built from each government's annual financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.</p>
     <div class="demo" role="note">Scoring inputs collected with AI and not yet manually reviewed.</div>
     <div class="kpis" id="kpis"></div>
     <p><a id="latelink" href="https://fiscalhealth.publicsectorcredit.org/late-filers.html" style="color:#fff;display:inline-block;padding:10px 0;font-weight:600">Suspected Late Filers: cities and counties with no 2025 audit found →</a><br><a id="aboutlink" href="https://fiscalhealth.publicsectorcredit.org/about.html" style="color:#fff;display:inline-block;padding:10px 0;font-weight:600">About this site →</a></p>
@@ -98,9 +98,10 @@ header p{color:#c9d3ee;max-width:70ch;margin:.6em 0 0}
 .tag{display:inline-block;margin-inline-start:8px;padding:1px 8px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--mute);white-space:nowrap}
 .altbox{margin:0 0 20px;padding:14px 18px;border-radius:12px;border:2px solid #f2b705;background:var(--panel);max-width:none}
 .altbox p{margin:.4em 0 0;max-width:80ch}
-#method{margin-top:28px}
-#method h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:10px}
-#method p{max-width:80ch;margin:.6em 0}
+#method,#standard{margin-top:28px}
+.nj{color:var(--mute);font-size:.9em}.mtot td{font-weight:600}
+#method h2,#standard h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:10px}
+#method p,#standard p{max-width:80ch;margin:.6em 0}
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.3;white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 12px))}
 #tip b{display:block;font-size:15px}
 .note{color:var(--mute);font-size:14px;margin:10px 0 0}
@@ -143,7 +144,7 @@ th[aria-sort=descending] button::after{content:" ↓"}
       <div class="zhint" id="zhint">Use Ctrl + scroll (⌘ + scroll on Mac) to zoom the map</div>
       <p class="note" id="loading">Loading map and data…</p>
     </div>
-    <p class="note">Each dot is one government. Hollow dots are governments scored with a <a href="#method" id="mlink" style="color:inherit">different system</a>, because their reports do not follow GAAP. Hover for its name and score; click for the full scoring detail. Zoom with the + and − buttons, Ctrl/⌘ + scroll, a pinch, double-clicking a spot (Shift + double-click zooms out), or by clicking a state, and drag to pan. Searching zooms the map to the matching governments.</p>
+    <p class="note">Each dot is one government. Hollow dots are governments scored with a <a href="#method" id="mlink" style="color:inherit">different system</a>, because their reports do not follow GAAP; the rest use the <a href="#standard" style="color:inherit">standard system</a>. Hover for its name and score; click for the full scoring detail. Zoom with the + and − buttons, Ctrl/⌘ + scroll, a pinch, double-clicking a spot (Shift + double-click zooms out), or by clicking a state, and drag to pan. Searching zooms the map to the matching governments.</p>
     <section id="results">
       <div class="rhead"><h2 id="rtitle">Ranked list</h2><label>Sort by <select id="sort"></select></label></div>
       <div class="scroll">
@@ -151,13 +152,18 @@ th[aria-sort=descending] button::after{content:" ↓"}
       </div>
       <button class="chip" id="more" type="button">Show all</button>
     </section>
+    <section id="standard">
+      <h2>How the standard scoring system works</h2>
+      <p>Governments that report under GAAP, the standard accounting rules, are scored on five indicators worth 100 points in total. Each indicator earns points on a straight line between the two values shown. The General Fund balance counts committed, assigned and unassigned money, and leaves out restricted money.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th>Indicator</th><th class="n">Points</th><th class="n">No points at</th><th class="n">Full points at</th></tr></thead><tbody id="srows"></tbody></table></div>
+    </section>
     <section id="method">
       <h2>Some governments use a different scoring system</h2>
-      <p>Some states let local governments report on a cash basis, or on rules set by the state, instead of GAAP. The statements in those reports leave out debts and pensions, so two of our five indicators cannot be computed. We score 1,343 of these governments with four indicators, drawing debts and pensions from the notes: 333 in Kansas, 86 in New Jersey and 924 in 19 other states.</p>
+      <p>Some states let local governments report on a cash basis, or on rules set by the state, instead of GAAP. The statements in those reports leave out debts and pensions, so two of our five indicators cannot be computed. We score 1,465 of these governments with four indicators, drawing debts and pensions from the notes: 333 in Kansas, 86 in New Jersey and 1,046 in 19 other states.</p>
       <div class="scroll"><table class="stack"><thead><tr><th>Indicator</th><th class="n">Points</th><th class="n">No points at</th><th class="n">Full points at</th></tr></thead><tbody id="mrows"></tbody></table></div>
       <p>We set the scales by applying this system to the 6,643 governments scored under GAAP when the method was set. The results average 77.8, against 77.2 for the published scores, and 88% of governments get the same color. The color cutoffs are the same everywhere.</p>
       <p><strong>Read these scores with care.</strong> Compare a government with others in its own state before comparing it with the rest of the map. Kansas reports do not disclose retiree health liabilities, and their receipts include transfers and borrowed money, so Kansas scores may run high. New Jersey audits do disclose retiree health liabilities, and those are often large, so New Jersey scores run low. Governments in these states that report under GAAP, such as Wichita and Kearny, keep the standard score.</p>
-      <p><strong>Other states.</strong> In six states we score nearly all the non-GAAP city, town and county reports that we could use: 60 in Indiana (cities and towns only), 48 in South Dakota, 42 in Washington, 55 in Arkansas, 77 in Iowa and 19 in Ohio. We also score 445 in Illinois, where coverage is not complete. In the other 12 states these are first scores for a few governments, not full coverage. Where a report does not give the pension liability, we use the figure that the state retirement system publishes for that government, and its page says so. This applies to Idaho, Indiana, Kentucky, Mississippi, North Dakota, and the Oklahoma and most Nebraska counties. Many of these reports do not disclose retiree health liabilities, so scores may run high. Reports in Indiana, Kentucky and Oklahoma do not separate restricted money in the General Fund. Indiana reports show lease payments but not lease debt, so liabilities there may be understated.</p>
+      <p><strong>Other states.</strong> In six states we score nearly all the non-GAAP city, town and county reports that we could use: 60 in Indiana (cities and towns only), 48 in South Dakota, 42 in Washington, 177 in Arkansas, 77 in Iowa and 19 in Ohio. We also score 445 in Illinois, where coverage is not complete. In the other 12 states these are first scores for a few governments, not full coverage. Where a report does not give the pension liability, we use the figure that the state retirement system publishes for that government, and its page says so. This applies to Idaho, Indiana, Kentucky, Mississippi, North Dakota, many Arkansas cities, and the Oklahoma and most Nebraska counties. Many of these reports do not disclose retiree health liabilities, so scores may run high. Reports in Indiana, Kentucky and Oklahoma, and state reviews of Arkansas cities, do not separate restricted money in the General Fund. Indiana reports show lease payments but not lease debt, so liabilities there may be understated.</p>
       <p>Comments on this method are welcome: <a href="mailto:marc@publicsectorcredit.org?subject=Scoring%20for%20non-GAAP%20governments" style="color:inherit">marc@publicsectorcredit.org</a>.</p>
     </section>
   </div>
@@ -222,7 +228,7 @@ footer .wrap{padding-bottom:64px}
 <footer class="band">
   <div class="wrap">
     <p><strong>Demonstration project:</strong> inputs have not been fully checked and should not be relied upon. Questions or corrections: <a href="mailto:marc@publicsectorcredit.org" style="color:inherit">marc@publicsectorcredit.org</a>.</p>
-    <p>Method: five metrics scored linearly between a zero-point and a full-point value and capped (Warning Signs method): unrestricted net position / expenses (20), long-term liabilities / revenues (30), General Fund committed + assigned + unassigned balance / GF expenditures (30), one-year home value change (10) and one-year employment change (10). The 1,343 governments that do not report under GAAP are scored on <a href="#method" style="color:inherit">four different indicators</a>.</p>
+    <p>Method: five metrics scored linearly between a zero-point and a full-point value and capped (Warning Signs method): unrestricted net position / expenses (20), long-term liabilities / revenues (30), General Fund committed + assigned + unassigned balance / GF expenditures (30), one-year home value change (10) and one-year employment change (10). The 1,465 governments that do not report under GAAP are scored on <a href="#method" style="color:inherit">four different indicators</a>.</p>
     <p>Sources: annual financial reports of cities, towns, villages, boroughs, counties, parishes and townships for fiscal years ending in 2025 (California entities from the supplied extraction file; others hand- or script-extracted from acfrs.reason.org, plus a supplied fiscal-health-inputs.csv for the CSV additions), Zillow Home Value Index, and BLS Local Area Unemployment Statistics. Kansas and New Jersey: 2025 regulatory-basis reports, and New Jersey Division of Taxation equalized valuations for 2022 and 2025. Other non-GAAP states: 2025 cash-basis or regulatory reports and, where noted, state retirement system reports. Puerto Rico: municipio financial statements for the year ended June 30, 2025, and the FHFA house price index for the whole island, because Zillow does not cover it. Six municipios (Cataño, Cayey, Guayama, Salinas, Toa Alta and Vega Baja) do not report a pension liability; we estimate it from their retiree benefit payments, and their pages say so. Big cities are those with a 2024 Census population of 100,000 or more. The smaller-cities sample was extracted more lightly than the large-city sample, and CSV figures are used as supplied, except that for 233 CSV entities lacking long-term liabilities those were extracted by script from the ACFR's Statement of Net Position and not individually reviewed.</p>
   <p id="center">This site is a project of the <a href="https://projects.propublica.org/nonprofits/organizations/465149449" style="color:inherit">Center for Municipal Finance</a>, a 501(c)(3) nonprofit in Walnut Creek, California.</p>
   </div>
@@ -514,14 +520,16 @@ function route(){
   const m=location.hash.match(/^#e-(\d+)$/),e=m&&E[+m[1]];
   $('mapview').style.display=e?'none':'';$('detail').style.display=e?'block':'none';
   if(e){detail(e);document.title=e.name+' fiscal health';window.scrollTo(0,0);$('back').focus({preventScroll:true})}
-  else{document.title='Fiscal Health Scores for US Local Governments';tip.style.opacity=0;draw();if(location.hash==='#method')$('method').scrollIntoView()}
+  else{document.title='Fiscal Health Scores for US Local Governments';tip.style.opacity=0;draw();if(/^#(method|standard)$/.test(location.hash))$(location.hash.slice(1)).scrollIntoView()}
 }
 
 $('samples').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;sample=t.dataset.s;for(const x of $('samples').children)x.setAttribute('aria-pressed',x===t);refresh()});
 $('state').addEventListener('change',ev=>{st=ev.target.value;showAll=false;refresh();zoomHome()});
 $('bands').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;on[t.dataset.b]=!on[t.dataset.b];t.setAttribute('aria-pressed',on[t.dataset.b]);refresh()});
 $('altchip').addEventListener('click',ev=>{alt=!alt;ev.currentTarget.setAttribute('aria-pressed',alt);refresh()});
-$('mrows').innerHTML=[['Liabilities compared with revenue',PA.KS[0]],['Fund balance compared with spending',PA.KS[1]],['Home value change, one year (all states but New Jersey)',PA.KS[2]],['Taxable property value change, 2022 to 2025 (New Jersey only)',PA.NJ[2]],['Employment change, one year',PA.KS[3]]].map(([n,p])=>`<tr style="cursor:default"><td>${n}</td><td class="n">${p.w}</td><td class="n">${fmtR(p.min,p.fmt)}</td><td class="n">${fmtR(p.max,p.fmt)}</td></tr>`).join('');
+const mrow=(n,p,q)=>{const v=k=>fmtR(p[k],p.fmt)+(q?`<br><span class="nj">New Jersey: ${fmtR(q[k],q.fmt)}</span>`:'');return `<tr style="cursor:default"><td>${n}</td><td class="n">${p.w}</td><td class="n">${v('min')}</td><td class="n">${v('max')}</td></tr>`},mtot=a=>`<tr class="mtot" style="cursor:default"><td>Total</td><td class="n">${a.reduce((x,p)=>x+p.w,0)}</td><td class="n"></td><td class="n"></td></tr>`;
+$('srows').innerHTML=['Unrestricted net position compared with expenses','Long-term liabilities compared with revenue','General Fund balance compared with General Fund spending','Home value change, one year','Employment change, one year'].map((n,k)=>mrow(n,P[k])).join('')+mtot(P);
+$('mrows').innerHTML=mrow('Liabilities compared with revenue',PA.KS[0])+mrow('Fund balance compared with spending',PA.KS[1])+mrow('Home value change, one year<br><span class="nj">New Jersey: taxable property value change, 2022 to 2025</span>',PA.KS[2],PA.NJ[2])+mrow('Employment change, one year',PA.KS[3])+mtot(PA.KS);
 $('sort').addEventListener('change',ev=>{so=+ev.target.value;list()});
 $('heads').addEventListener('click',ev=>{const t=ev.target.closest('th');if(!t)return;const k=t.dataset.k;so=SORTS.findIndex(s=>s[0]===k&&s[1]===(SORTS[so][0]===k?-SORTS[so][1]:k==='pop'?-1:1));list()});
 $('dbody').addEventListener('click',ev=>{const t=ev.target.closest('.i');if(!t)return;const o=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o);$(t.getAttribute('aria-controls')).hidden=!o});
