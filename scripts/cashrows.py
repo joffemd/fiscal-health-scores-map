@@ -1,5 +1,6 @@
 """add cash-basis governments to 'Other States Alt Method' and entities.json: cashrows.py ROWS.json [--save]
-row: f, pid (Census government ID), fye [m,d,y], v{fb,gfx,rev,debt,pen,comp,opeb}, plan (True if the report shows a pension plan), over, ocr, pages, hand"""
+row: f, pid (Census government ID), fye [m,d,y], v{fb,gfx,rev,debt,pen,comp,opeb}, plan (True if the report shows a pension plan), over, ocr, pages, hand
+   psrc: name of the state retirement system schedule, when the report shows a plan but the liability comes from that schedule; extra: more text for the note"""
 import json,sys,re,copy,os; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,os.path.join(H,'extract')]
 import weekly as w, openpyxl
 ALT=((40,2.5,.1),(40,.02,.4),(10,-.07,.03),(10,-.1,0))
@@ -20,9 +21,9 @@ def main(rows,save):
         if not hv: hv=pick(c.get('hv')); src=f"Home value source: County ZHVI fallback ({g['region']}). "
         em=J.get((g['fips'],m)); loc=g.get('loc') or c.get('loc'); miss=[q for q,x in (('home values',hv),('county jobs',em),('map position',loc),('population',g['pop'])) if not x]
         if miss: held.append((r['f'],'no '+' or '.join(miss))); continue
-        v=r['v']; i=dict(fb=v['fb'],gfx=v['gfx'],rev=v['rev'],debt=v['debt'],pen=v['pen'],psrc=0,opeb=v.get('opeb'),comp=v.get('comp'),hv0=hv[0],hv1=hv[1],e0=em[0],e1=em[1]); rt,pt=score(i); sc=round(sum(pt),1); mon=f'{w.MO[m][:3]} 2024 to {w.MO[m][:3]} 2025'; k+=1; n+=1
-        nt="Scored with the cash-basis method because this report is not on a GAAP basis. Figures were read "+('by OCR from the scanned' if r.get('ocr') else 'from the')+f" FY2025 report ({r['f']}). "+('The report shows no pension plan, so no pension liability is counted. ' if not r['plan'] else 'The pension plan is overfunded, so no pension liability is counted. ' if r.get('over') else 'The pension liability is from the report. ')+('' if i['opeb'] else 'Retiree health liability is not disclosed and is not counted. ')+('' if i['comp'] else 'No total for unused employee leave was found. ')+src+f'No figure was checked by a person. Added {w.NICE}.'
-        val=[g['st'],g['name'],g['type'],g['pop'],g['region'],f'{w.MO[m]} {d}, 2025',mon,i['fb'],i['gfx'],i['rev'],i['debt'],i['pen'],'Report' if r['plan'] else 'No pension plan in report',i['opeb'] if i['opeb'] else 'Not disclosed',i['comp'],hv[0],hv[1],em[0],em[1]]
+        v=r['v']; i=dict(fb=v['fb'],gfx=v['gfx'],rev=v['rev'],debt=v['debt'],pen=v['pen'],psrc=1 if r.get('psrc') else 0,opeb=v.get('opeb'),comp=v.get('comp'),hv0=hv[0],hv1=hv[1],e0=em[0],e1=em[1]); rt,pt=score(i); sc=round(sum(pt),1); mon=f'{w.MO[m][:3]} 2024 to {w.MO[m][:3]} 2025'; k+=1; n+=1
+        nt="Scored with the cash-basis method because this report is not on a GAAP basis. Figures were read "+('by OCR from the scanned' if r.get('ocr') else 'from the')+f" FY2025 report ({r['f']}). "+('The report shows no pension plan, so no pension liability is counted. ' if not r['plan'] else 'The pension plan is overfunded, so no pension liability is counted. ' if r.get('over') else f"The report does not give the pension liability, so it comes from the {r['psrc']}. " if r.get('psrc') else 'The pension liability is from the report. ')+('' if i['opeb'] else 'Retiree health liability is not disclosed and is not counted. ')+('' if i['comp'] else 'No total for unused employee leave was found. ')+(r['extra']+' ' if r.get('extra') else '')+src+f'No figure was checked by a person. Added {w.NICE}.'
+        val=[g['st'],g['name'],g['type'],g['pop'],g['region'],f'{w.MO[m]} {d}, 2025',mon,i['fb'],i['gfx'],i['rev'],i['debt'],i['pen'],'State retirement system' if r.get('psrc') else 'Report' if r['plan'] else 'No pension plan in report',i['opeb'] if i['opeb'] else 'Not disclosed',i['comp'],hv[0],hv[1],em[0],em[1]]
         for c_ in range(1,s.max_column+1):
             a_,b=s.cell(F0,c_),s.cell(k,c_)
             if c_<=19: b.value=val[c_-1]

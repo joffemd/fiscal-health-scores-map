@@ -83,7 +83,7 @@ Before saving, confirm that total liabilities equal the sum of the liability lin
     python scripts/weekly.py --hand figures.json
     python scripts/weekly.py --hand figures.json --save
 
-Reports on a cash or state-rules basis use a different scoring system. Outside Kansas and New Jersey, add them with `scripts/cashrows.py`, which takes debt, pension, retiree health and leave figures from the notes. The top of the script shows the format. A report that shows a pension plan but never gives the liability is not scored.
+Reports on a cash or state-rules basis use a different scoring system. Outside Kansas and New Jersey, add them with `scripts/cashrows.py`, which takes debt, pension, retiree health and leave figures from the notes. The top of the script shows the format. A report that shows a pension plan but never gives the liability is not scored. The exception is a state whose retirement system publishes each employer's share, such as Kentucky: use that figure and put the schedule's name in `psrc`. For Kentucky counties, add the fiscal court's nonhazardous and hazardous shares from the CERS report linked on the workbook's `Sources` sheet.
 
     python scripts/cashrows.py rows.json
     python scripts/cashrows.py rows.json --save

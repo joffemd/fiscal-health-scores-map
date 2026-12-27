@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 9777 US cities, towns, villages, boroughs, counties, parishes and townships (338 Big Cities, 6241 Small Cities, 1818 Counties and 1380 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 9841 US cities, towns, villages, boroughs, counties, parishes and townships (338 Big Cities, 6241 Small Cities, 1882 Counties and 1380 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -48,7 +48,7 @@ Financial data come from each government's ACFR for a fiscal year ending in 2025
 
 ### Governments that do not use GAAP: a different scoring system
 
-Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 1,247 governments are scored on four indicators instead: 333 in Kansas, 86 in New Jersey and 828 in 19 other states (AR, IA, ID, IL, IN, KY, MO, MS, ND, NE, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
+Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 1,311 governments are scored on four indicators instead: 333 in Kansas, 86 in New Jersey and 892 in 19 other states (AR, IA, ID, IL, IN, KY, MO, MS, ND, NE, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
 
 | Indicator | Points | 0 points at | Full points at |
 |---|---|---|---|
@@ -267,6 +267,14 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 
 - **Taken off.** McCracken and Scott Counties, KY. The state auditor posted both 2025 audits on December 1, on a search page that the collector did not read. It now reads that page, which gave 8 more Kentucky county audits. These counties report on the state's regulatory basis, so they are not on the map yet.
 - **Reworded.** Augusta-Richmond County, GA and Penobscot County, ME are past the federal date, but their state deadlines run to the end of the year.
+
+### December 27, 2026: 64 Kentucky counties
+
+- **Added on the cash-basis method.** 64 Kentucky counties, which report on the state's regulatory basis. Daviess, Hardin, Kenton and Warren Counties were already scored this way. With Boone and Campbell Counties and Lexington-Fayette, which use GAAP, 71 of the state's counties are now on the map.
+- **Pensions.** The reports show that the counties take part in the County Employees Retirement System but not what they owe. The figure is the fiscal court's share, nonhazardous plus hazardous, from the state's June 30, 2025 schedule (link on the workbook's `Sources` sheet). County clerks, sheriffs and attorneys listed as separate employers are not included.
+- **How they were read.** By script from the Statement of Receipts, Disbursements and Changes in Fund Balances. Receipts, disbursements and fund balances had to add up for the General Fund and for the total column. Self-insurance funds shown after the total are left out. Debt had to agree with the opening balance plus additions less payments. The script gave the published figures for the four counties already scored.
+- **Added to debt.** Short-term notes owed at year end (Jessamine and Trimble), leases listed outside the debt table when they are 1 percent of revenue or more (10 counties), and landfill closing costs (Hancock, McCracken and Nelson). Pike County's landfill estimate of $14.0 million is not counted because the report does not give the share owed so far.
+- **Corrected.** Hardin (92.0 to 91.4) and Daviess (93.8 to 93.6) Counties now count landfill closing costs.
 
 ## Links to the reports
 
