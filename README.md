@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 9841 US cities, towns, villages, boroughs, counties, parishes and townships (338 Big Cities, 6241 Small Cities, 1882 Counties and 1380 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Big City (2024 Census population of 100,000 or more), Small City, County or Township (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 9841 US cities, towns, villages, boroughs, counties, parishes and townships (6579 Cities, Towns and Villages, 1882 Counties and 1380 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Cities, Towns & Villages, Counties or Townships (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -275,6 +275,10 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **How they were read.** By script from the Statement of Receipts, Disbursements and Changes in Fund Balances. Receipts, disbursements and fund balances had to add up for the General Fund and for the total column. Self-insurance funds shown after the total are left out. Debt had to agree with the opening balance plus additions less payments. The script gave the published figures for the four counties already scored.
 - **Added to debt.** Short-term notes owed at year end (Jessamine and Trimble), leases listed outside the debt table when they are 1 percent of revenue or more (10 counties), and landfill closing costs (Hancock, McCracken and Nelson). Pike County's landfill estimate of $14.0 million is not counted because the report does not give the share owed so far.
 - **Corrected.** Hardin (92.0 to 91.4) and Daviess (93.8 to 93.6) Counties now count landfill closing costs.
+
+## December 27, 2026: one city button and a state filter
+
+The Big City and Small City buttons are now one button, Cities, Towns & Villages, and lists and detail pages use the same category. `entities.json` and the workbook still record the two size groups. A new State menu limits the map, list and totals to one state and zooms the map to it; clearing a search returns to the chosen state.
 
 ## Links to the reports
 

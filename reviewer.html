@@ -198,7 +198,7 @@ function openReport(ev,share){
 }
 // every published score must come out the same here; the page refuses to start otherwise
 const selfTest=()=>E.filter(e=>Math.abs(calc(e.alt,e.inp).s-e.score)>.1001);
-const data=()=>Promise.all([fetch('entities.json').then(r=>r.json()),fetch('report_links.json').then(r=>r.json())]).then(([a,b])=>{E=a;REP=b;const bad=selfTest();if(bad.length){$('cards').innerHTML=`<div class="card"><h2>The scoring rules on this page are out of date</h2><p>${bad.length} published scores do not match, starting with ${esc(bad[0].name)}, ${bad[0].st}. Update the page before reviewing.</p></div>`;return false}
+const data=()=>Promise.all([fetch('entities.json').then(r=>r.json()),fetch('report_links.json').then(r=>r.json())]).then(([a,b])=>{E=a;for(const e of E)if(/ City$/.test(e.cat))e.cat='City, town or village';REP=b;const bad=selfTest();if(bad.length){$('cards').innerHTML=`<div class="card"><h2>The scoring rules on this page are out of date</h2><p>${bad.length} published scores do not match, starting with ${esc(bad[0].name)}, ${bad[0].st}. Update the page before reviewing.</p></div>`;return false}
   $('st').innerHTML+=[...new Set(E.map(e=>e.st))].sort().map(s=>`<option>${s}</option>`).join('');$('cat').innerHTML+=[...new Set(E.map(e=>e.cat))].sort().map(s=>`<option>${esc(s)}</option>`).join('');return true});
 const when=x=>x?.toDate?x.toDate().toISOString():null;
 let stop=null,loaded=null;

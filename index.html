@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="FY2025 fiscal health scores for 9,841 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
 <meta name="twitter:image" content="https://fiscalhealth.publicsectorcredit.org/social-card.png?v=7773">
 <title>Fiscal Health Scores for US Local Governments</title>
-<meta name="claude:search" content="An interactive US map of FY2025 fiscal health scores for 9,841 cities, towns, villages, boroughs, counties, parishes and townships, with each government shown as a green, yellow or red dot by score. Hover a dot for its name and score, filter by category (big city, small city, county, township) or score band, search by name, and click through to a detail page that breaks the score into its metrics and lists the underlying financial and economic data. Also a municipal fiscal stress map, scorecard and drill-down dashboard.">
+<meta name="claude:search" content="An interactive US map of FY2025 fiscal health scores for 9,841 cities, towns, villages, boroughs, counties, parishes and townships, with each government shown as a green, yellow or red dot by score. Hover a dot for its name and score, filter by category (cities, towns and villages; counties; townships), state or score band, search by name, and click through to a detail page that breaks the score into its metrics and lists the underlying financial and economic data. Also a municipal fiscal stress map, scorecard and drill-down dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -76,10 +76,12 @@ header p{color:#c9d3ee;max-width:70ch;margin:.6em 0 0}
 .chip{display:inline-flex;align-items:center;gap:8px}
 .chip[aria-pressed=false]{opacity:.45}
 .chip i{width:12px;height:12px;border-radius:50%}
+#state{font:inherit;min-height:44px;max-width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink)}
+#map .st.sel{stroke:var(--ink);stroke-width:1.5}
 #q{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink);font-size:16px;width:min(280px,100%)}
 .mapbox{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px}
 #map{display:block;width:100%;height:auto}
-#map .st{fill:var(--land);stroke:var(--panel);stroke-width:1}
+#map .st{fill:var(--land);stroke:var(--panel);stroke-width:1;vector-effect:non-scaling-stroke}
 #map circle{stroke:var(--border);cursor:pointer}
 #map .st{cursor:zoom-in}
 #map .prl{fill:var(--ink);opacity:.7;text-anchor:middle;pointer-events:none}
@@ -131,6 +133,7 @@ th[aria-sort=descending] button::after{content:" ↓"}
       <div class="seg" id="samples" role="group" aria-label="Category"></div>
       <div class="seg" id="bands" role="group" aria-label="Score band"></div>
       <button type="button" class="chip" id="altchip" aria-pressed="true"><span class="ring"></span>Different scoring</button>
+      <select id="state" aria-label="State"><option value="">All states</option></select>
       <input id="q" type="search" placeholder="Search a government" aria-label="Search by name" autocomplete="off">
     </div>
     <div class="mapbox">
@@ -327,7 +330,9 @@ const TERMS={
  'Zillow home value, start':'The typical home value 12 months before the fiscal year ended.',
  'Zillow home value, end':'The typical home value in the last month of the fiscal year.',
  'Employment area':'The area whose employment figures are used: the municipality itself where BLS publishes it, otherwise its county.'};
-const SAMPLES=['All','Big City','Small City','County','Township'];
+// the data still splits cities by size; the page shows them as one category
+const CITY='City, town or village',SAMPLES=[['All','All'],[CITY,'Cities, Towns & Villages'],['County','Counties'],['Township','Townships']];
+const STATE=Object.fromEntries('AL:Alabama,AK:Alaska,AZ:Arizona,AR:Arkansas,CA:California,CO:Colorado,CT:Connecticut,DE:Delaware,DC:District of Columbia,FL:Florida,GA:Georgia,HI:Hawaii,ID:Idaho,IL:Illinois,IN:Indiana,IA:Iowa,KS:Kansas,KY:Kentucky,LA:Louisiana,ME:Maine,MD:Maryland,MA:Massachusetts,MI:Michigan,MN:Minnesota,MS:Mississippi,MO:Missouri,MT:Montana,NE:Nebraska,NV:Nevada,NH:New Hampshire,NJ:New Jersey,NM:New Mexico,NY:New York,NC:North Carolina,ND:North Dakota,OH:Ohio,OK:Oklahoma,OR:Oregon,PA:Pennsylvania,PR:Puerto Rico,RI:Rhode Island,SC:South Carolina,SD:South Dakota,TN:Tennessee,TX:Texas,UT:Utah,VT:Vermont,VA:Virginia,WA:Washington,WV:West Virginia,WI:Wisconsin,WY:Wyoming'.split(',').map(s=>s.split(':')));
 const BANDS=[{k:'g',label:'70 and up',test:s=>s>=70},{k:'y',label:'50 to 69',test:s=>s>=50&&s<70},{k:'r',label:'Below 50',test:s=>s<50}];
 const COL={g:'#1a9850',y:'#f2b705',r:'#d73027'};
 const BANDNAME={g:'Healthy',y:'Watch',r:'Stressed'};
@@ -337,36 +342,43 @@ const money=v=>{if(v==null)return '—';const a=Math.abs(v),sg=v<0?'−':'';retu
 const num=v=>v==null?'—':Math.round(v).toLocaleString('en-US');
 const fmtR=(v,f)=>v==null?'—':f==='x'?v.toFixed(2)+'×':(v*100).toFixed(1)+'%';
 const SORTS=[['score',1,'Lowest score','most stressed first'],['score',-1,'Highest score','healthiest first'],['name',1,'Name (A to Z)','sorted by name'],['name',-1,'Name (Z to A)','sorted by name, Z to A'],['st',1,'State (A to Z)','sorted by state'],['st',-1,'State (Z to A)','sorted by state, Z to A'],['cat',1,'Category (A to Z)','sorted by category'],['cat',-1,'Category (Z to A)','sorted by category, Z to A'],['pop',-1,'Largest population','largest population first'],['pop',1,'Smallest population','smallest population first']];
-let so=0,E=[],sample='All',alt=true,on={g:true,y:true,r:true},q='',showAll=false,states=null;
+let so=0,E=[],sample='All',st='',alt=true,on={g:true,y:true,r:true},q='',showAll=false,states=null;
 const $=id=>document.getElementById(id);
 
-$('samples').innerHTML=SAMPLES.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s==='All'}">${s}</button>`).join('');
+$('samples').innerHTML=SAMPLES.map(([s,n])=>`<button type="button" data-s="${s}" aria-pressed="${s==='All'}">${esc(n)}</button>`).join('');
 $('bands').innerHTML=BANDS.map(b=>`<button type="button" class="chip" data-b="${b.k}" aria-pressed="true"><i style="background:${COL[b.k]}"></i>${b.label}</button>`).join('');
 
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const visible=()=>E.filter(e=>(sample==='All'||e.cat===sample)&&on[band(e.score)]&&(alt||!e.alt)&&(!q||fold(e.name+' '+e.st+(e.st==='PR'?' puerto rico':'')).includes(q)));
+const inView=e=>(sample==='All'||e.cat===sample)&&(!st||e.st===st)&&(alt||!e.alt);
+const visible=()=>E.filter(e=>inView(e)&&on[band(e.score)]&&(!q||fold(e.name+' '+e.st+(e.st==='PR'?' puerto rico':'')).includes(q)));
 
 function kpis(){
-  const L=E.filter(e=>(sample==='All'||e.cat===sample)&&(alt||!e.alt));
+  const L=E.filter(inView);
   const c={g:0,y:0,r:0};L.forEach(e=>c[band(e.score)]++);
   const s=L.filter(e=>!e.alt).map(e=>e.score).sort((a,b)=>a-b),med=s.length?(s.length%2?s[(s.length-1)/2]:(s[s.length/2-1]+s[s.length/2])/2):0;
   $('kpis').innerHTML=[[L.length,'governments'],[c.g,'<span class="dot" style="background:'+COL.g+'"></span>score 70+'],[c.y,'<span class="dot" style="background:'+COL.y+'"></span>score 50–69'],[c.r,'<span class="dot" style="background:'+COL.r+'"></span>score below 50'],[med.toFixed(1),'median score'+(alt?' (standard system)':'')]].map(([b,s])=>`<div class="kpi"><b>${typeof b==='number'?b.toLocaleString('en-US'):b}</b><span>${s}</span></div>`).join('');
 }
 
 const svg=d3.select('#map'),tip=$('tip'),zg=svg.append('g'),gs=zg.append('g'),gc=zg.append('g');
-let proj,W0=0,H0=0,R=4,K=1;
+let proj,bounds,W0=0,H0=0,R=4,K=1;
 const zoom=d3.zoom().scaleExtent([1,40])
   .filter(ev=>{if(ev.type==='wheel'){if(ev.ctrlKey||ev.metaKey)return true;flashHint();return false}return !ev.button})
   .on('zoom',ev=>{zg.attr('transform',ev.transform);K=ev.transform.k;restyle();tip.style.opacity=0});
 svg.call(zoom);
 let hintT;function flashHint(){const h=$('zhint');h.style.opacity=1;clearTimeout(hintT);hintT=setTimeout(()=>h.style.opacity=0,1200)}
 function restyle(){gc.selectAll('circle').attr('r',R/Math.pow(K,0.8)).attr('stroke-width',d=>d.alt?R*0.62/Math.pow(K,0.8):1.2/K);gs.selectAll('path').attr('stroke-width',1/K);gs.selectAll('text').attr('font-size',11/Math.pow(K,0.85))}
-function zoomTo(pts,maxK){
+function zoomTo(pts,maxK,pad=Math.max(30,W0*0.04),ms=650){
   if(!pts.length)return;
   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-  const pad=Math.max(30,W0*0.04),w=Math.max(x1-x0,1),h=Math.max(y1-y0,1);
+  const w=Math.max(x1-x0,1),h=Math.max(y1-y0,1);
   const k=Math.max(1,Math.min(maxK||12,0.9/Math.max((w+2*pad)/W0,(h+2*pad)/H0)));
-  svg.transition().duration(650).call(zoom.transform,d3.zoomIdentity.translate(W0/2,H0/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2));
+  (ms?svg.transition().duration(ms):svg.interrupt()).call(zoom.transform,d3.zoomIdentity.translate(W0/2,H0/2).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2));
+}
+// the chosen state, or the whole country
+function zoomHome(ms=650){
+  if(!states)return;
+  const f=st&&states.features.find(f=>f.properties.name===STATE[st]);
+  if(f)zoomTo(bounds(f),40,W0/250,ms);else svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity);
 }
 $('zin').addEventListener('click',()=>svg.transition().duration(300).call(zoom.scaleBy,2));
 $('zout').addEventListener('click',()=>svg.transition().duration(300).call(zoom.scaleBy,0.5));
@@ -374,14 +386,14 @@ $('zreset').addEventListener('click',()=>svg.transition().duration(500).call(zoo
 function draw(){
   if(!states)return;
   const W=svg.node().clientWidth||900,H=Math.round(W*0.62);
-  if(W!==W0){W0=W;H0=H;svg.call(zoom.transform,d3.zoomIdentity)}
+  const resized=W!==W0;if(resized){W0=W;H0=H;svg.call(zoom.transform,d3.zoomIdentity)}
   svg.attr('viewBox',`0 0 ${W} ${H}`).attr('height',H);
   zoom.translateExtent([[0,0],[W,H]]).extent([[0,0],[W,H]]);
   const us=d3.geoAlbersUsa().fitExtent([[6,6],[W-6,H-6]],states),box=[[W*0.875,H*0.90],[W-8,H-8]];
   const pr=d3.geoMercator().fitExtent(box,{type:'MultiPoint',coordinates:[[-67.28,17.92],[-65.22,18.53]]}),usPath=d3.geoPath(us),prPath=d3.geoPath(pr);
   proj=p=>p[1]<19&&p[0]>-68&&p[0]<-65?pr(p):us(p);
-  const path=f=>f.id==='72'?prPath(f):usPath(f);path.bounds=f=>(f.id==='72'?prPath:usPath).bounds(f);
-  gs.selectAll('path.st').data(states.features).join('path').attr('class','st').attr('d',path)
+  const path=f=>f.id==='72'?prPath(f):usPath(f);path.bounds=f=>(f.id==='72'?prPath:usPath).bounds(f);bounds=path.bounds;
+  gs.selectAll('path.st').data(states.features).join('path').attr('class',f=>st&&f.properties.name===STATE[st]?'st sel':'st').attr('d',path)
     .on('click',(ev,f)=>{const b=path.bounds(f);zoomTo([b[0],b[1]],20)});
   gs.selectAll('text').data(['Puerto Rico']).join('text').attr('class','prl').attr('x',(box[0][0]+box[1][0])/2).attr('y',box[0][1]-5).style('display',W<600?'none':null).text(d=>d);
   const r=R=Math.max(3.2,Math.min(6,W/170));
@@ -394,11 +406,11 @@ function draw(){
     .on('mouseleave blur',function(){d3.select(this).attr('r',r/Math.pow(K,0.8));tip.style.opacity=0})
     .on('click',(ev,d)=>{location.hash='e-'+d.id})
     .on('keydown',(ev,d)=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();location.hash='e-'+d.id}});
-  restyle();
+  restyle();if(resized&&st)zoomHome(0);
 }
 let qT;function zoomToMatches(){
   clearTimeout(qT);qT=setTimeout(()=>{
-    if(!q){svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity);return}
+    if(!q){zoomHome();return}
     const P=visible().map(d=>proj([d.lon,d.lat])).filter(Boolean);
     if(P.length&&P.length<=60)zoomTo(P,P.length===1?6:14);
   },350);
@@ -413,7 +425,7 @@ function list(){
   const [k,d,,how]=SORTS[so],V=visible().sort((a,b)=>(k==='pop'&&!(a.pop&&b.pop)?(!a.pop-!b.pop)*d:k==='score'||k==='pop'?a[k]-b[k]:COLL.compare(a[k],b[k]))*d||(k==='st'||k==='score'?0:a.score-b.score)||COLL.compare(a.name,b.name)||COLL.compare(a.st,b.st));
   $('sort').value=so;for(const t of $('heads').children)t.dataset.k===k?t.setAttribute('aria-sort',d>0?'ascending':'descending'):t.removeAttribute('aria-sort');
   const shown=showAll?V:V.slice(0,25);
-  $('rtitle').textContent=V.length?`${V.length.toLocaleString('en-US')} ${V.length===1?'government':'governments'}, ${how}`:'No governments match';
+  $('rtitle').textContent=V.length?`${V.length.toLocaleString('en-US')} ${V.length===1?'government':'governments'}${st?' in '+(st==='DC'?'the ':'')+STATE[st]:''}, ${how}`:'No governments match';
   $('rows').innerHTML=shown.map(e=>`<tr data-id="${e.id}" tabindex="0"><td>${esc(e.name)}${e.alt?'<span class="tag">different scoring</span>':''}${e.una?'<span class="tag">unaudited data</span>':''}</td><td>${esc(e.st)}</td><td>${esc(e.cat)}</td><td class="n">${e.pop?e.pop.toLocaleString('en-US'):'—'}</td><td class="n"><span class="pill ${band(e.score)}" style="background:${COL[band(e.score)]}">${e.score.toFixed(1)}</span></td></tr>`).join('');
   $('more').style.display=V.length>25?'':'none';$('more').textContent=showAll?'Show fewer':`Show all ${V.length}`;
 }
@@ -506,6 +518,7 @@ function route(){
 }
 
 $('samples').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;sample=t.dataset.s;for(const x of $('samples').children)x.setAttribute('aria-pressed',x===t);refresh()});
+$('state').addEventListener('change',ev=>{st=ev.target.value;showAll=false;refresh();zoomHome()});
 $('bands').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;on[t.dataset.b]=!on[t.dataset.b];t.setAttribute('aria-pressed',on[t.dataset.b]);refresh()});
 $('altchip').addEventListener('click',ev=>{alt=!alt;ev.currentTarget.setAttribute('aria-pressed',alt);refresh()});
 $('mrows').innerHTML=[['Liabilities compared with revenue',PA.KS[0]],['Fund balance compared with spending',PA.KS[1]],['Home value change, one year (all states but New Jersey)',PA.KS[2]],['Taxable property value change, 2022 to 2025 (New Jersey only)',PA.NJ[2]],['Employment change, one year',PA.KS[3]]].map(([n,p])=>`<tr style="cursor:default"><td>${n}</td><td class="n">${p.w}</td><td class="n">${fmtR(p.min,p.fmt)}</td><td class="n">${fmtR(p.max,p.fmt)}</td></tr>`).join('');
@@ -521,7 +534,8 @@ window.addEventListener('hashchange',route);
 const ro=new ResizeObserver(()=>{if($('detail').style.display!=='block')draw()});ro.observe($('map'));
 
 Promise.all([fetch('states.json').then(r=>r.json()),fetch('entities.json').then(r=>r.json())]).then(([topo,ents])=>{
-  states=topojson.feature(topo,topo.objects.states);{const f=states.features.find(f=>f.id==='72');if(f)f.geometry.coordinates=f.geometry.coordinates.filter(p=>p[0].every(c=>c[0]>-67.5))}E=ents;$('dek').textContent=`FY2025 fiscal health scores for ${E.length.toLocaleString('en-US')} US cities, towns, villages, boroughs, counties, parishes and townships, built from each government's annual financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.`;$('loading').remove();refresh();route();
+  states=topojson.feature(topo,topo.objects.states);{const f=states.features.find(f=>f.id==='72');if(f)f.geometry.coordinates=f.geometry.coordinates.filter(p=>p[0].every(c=>c[0]>-67.5))}E=ents;for(const e of E)if(/ City$/.test(e.cat))e.cat=CITY;
+  $('state').innerHTML+=[...new Set(E.map(e=>e.st))].sort((a,b)=>COLL.compare(STATE[a],STATE[b])).map(s=>`<option value="${s}">${STATE[s]}</option>`).join('');st=$('state').value;$('dek').textContent=`FY2025 fiscal health scores for ${E.length.toLocaleString('en-US')} US cities, towns, villages, boroughs, counties, parishes and townships, built from each government's annual financial report plus Zillow home values and BLS employment. Scores run 0 to 100; below 50 signals fiscal stress. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.`;$('loading').remove();refresh();route();
 }).catch(err=>{$('loading').textContent='The map data could not be loaded. Please reload the page.'});
 }
 </script>

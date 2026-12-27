@@ -204,7 +204,7 @@ def counts(n0,E):
     n=len(E); c=C.Counter(e['cat'] for e in E); k=sum(bool(e.get('alt')) for e in E); alt=lambda t: ALT.sub(lambda m:f'{m.group(1)}{k:,}',t)
     h=alt(open(D('index.html'),encoding='utf-8').read().replace(f'{n0:,}',f'{n:,}')); h=altcounts(h,E,1); open(D('index.html'),'w',encoding='utf-8',newline='\n').write(h)
     r=altcounts(alt(open(D('README.md'),encoding='utf-8').read()),E,0)
-    r=re.sub(r'scores for \d+ US cities, towns, villages, boroughs, counties, parishes and townships \(\d+ Big Cities, \d+ Small Cities, \d+ Counties and \d+ Townships\)',f"scores for {n} US cities, towns, villages, boroughs, counties, parishes and townships ({c['Big City']} Big Cities, {c['Small City']} Small Cities, {c['County']} Counties and {c['Township']} Townships)",r); open(D('README.md'),'w',encoding='utf-8',newline='\n').write(r)
+    r=re.sub(r'scores for \d+ US cities, towns, villages, boroughs, counties, parishes and townships \(\d+ Cities, Towns and Villages, \d+ Counties and \d+ Townships\)',f"scores for {n} US cities, towns, villages, boroughs, counties, parishes and townships ({c['Big City']+c['Small City']} Cities, Towns and Villages, {c['County']} Counties and {c['Township']} Townships)",r); open(D('README.md'),'w',encoding='utf-8',newline='\n').write(r)
 
 # ---------- late filers ----------
 def latepid(x):
