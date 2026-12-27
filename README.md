@@ -299,6 +299,7 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **Names.** Fredonia (Biscoe) uses the report's spelling. The Census list has "Briscoe". `scripts/cashrows.py` now accepts an optional `name` for such cases.
 - **Not added.** The Warren file on the state's 2025 list is its 2024 report.
 - **Scoring tables.** The page now shows the standard system's five indicators as well as the cash-basis system's four, each with a total of 100. The New Jersey property value scale used to have its own row, which made the points look like 110. No score changed.
+- **Indicator names.** Three names in the standard table now say "Government-wide" or "Unrestricted" and use the accounting terms. The calculations are the same.
 
 ## December 27, 2026: one city button and a state filter
 
