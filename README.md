@@ -313,6 +313,12 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 
 The report filed under the town's name in the Federal Audit Clearinghouse is the Owensville-Montgomery Township Fire Protection District's, so its score (67.2) was the fire district's. The town has no FY2025 report in the archive. The opening text of the other reports was then compared with the government's name, and no other mismatch was found.
 
+### December 29, 2026: 66 cities moved to their Census county
+
+- **What was wrong.** A city's county decides which county's employment is used when the Bureau of Labor Statistics publishes none for the city itself. Counties had been taken from Zillow, which put 66 cities under a neighbouring county or another county that they reach into. They now use the county in the Census Bureau's 2026 Government Units list.
+- **Home values.** Springfield, MI, Bristol, WI, Lakewood, IL and Ivanhoe, TX had the home values of a place with the same name elsewhere in the state. They now use the home values of their county, as does Pelzer, SC, which already used a county's. If Zillow publishes a series for the city itself, that should replace the county's.
+- **Effect.** The largest changes are Bells, TN (62.5 to 72.5), Limon, CO (87.9 to 83.7) and Yoakum, TX (85.7 to 83.0). Every change is on the workbook's `Corrections` sheet. `scripts/correct.py` has a new `county` section for changes of this kind.
+
 ## December 27, 2026: one city button and a state filter
 
 The Big City and Small City buttons are now one button, Cities, Towns & Villages, and lists and detail pages use the same category. `entities.json` and the workbook still record the two size groups. A new State menu limits the map, list and totals to one state and zooms the map to it; clearing a search returns to the chosen state.

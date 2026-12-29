@@ -5,6 +5,8 @@
 FILE is JSON: {"fix":[{"st":"GA","name":"Monroe County","file":"GA Monroe County 2025.pdf","page":"8, 9, 10, 12","basis":"why",
 "fye":"2025-12-31","unp":0,...}], "remove":[{"st":"OH","name":"Lorain County","why":"reason"}]}
 A fix gives only the figures that change (keys as in WEEKLY.md). Give "fye" only if the fiscal year end changes. Scores are recalculated
+"county":[{"st":"MI","name":"Springfield","region":"Oakland County","to":"Calhoun County","fips":"26025","home":true,"basis":"why"}] changes the county and its
+jobs (unless the government has its own); "home" also uses the county's home values. "to" must be a county name as used on the map.
 "notes" in a fix, or among the values of "other", replaces the source notes shown on the public page.
 "other" and "reviews" come from the reviewer page: "other" gives any input under its entities.json name ("values"), for every scoring system,
 and "reviews" marks governments that a person has checked. Scores are recalculated
@@ -28,6 +30,7 @@ def rescore(e):
 def main():
     a=[x for x in sys.argv[1:] if x!='--save']; save='--save' in sys.argv; Q=json.load(open(a[0],encoding='utf-8')); E=w.rj('entities.json'); n0=len(E); X=w.D('data','FY2025_Fiscal_Health_Scores.xlsx'); wb=openpyxl.load_workbook(X)
     G,CO=w.reference(); day=w.NICE; cor=wb['Corrections']; aud=wb['Audit']
+    MN=lambda q:w.MO.index(ent(q)['fye'].split()[0])
     def note(e,s,r,H,x):
         """replace the source notes, on the map and in the workbook; the old text goes to the Corrections sheet"""
         old=e['notes']; e['notes']=x; h=next((h for h in ('Extraction notes','Notes') if h in H),None)
@@ -75,6 +78,23 @@ def main():
         if ch: e['notes']=(str(e['notes'] or '')+f" Corrected {day}: {', '.join(c[0] for c in ch)}.").strip()
         for k,x,y in ch+N: cor.append([e['st'],e['name'],s.title,r,k,x,y,old,sc,q.get('file'),q.get('page'),f"{q['basis']} ({day})"])
         print('corrected',e['st'],e['name'],old,'->',sc,ch+N)
+    JB=w.jobs([(q['fips'],MN(q)) for q in Q['county'] if not ent(q).get('own_jobs')]) if Q.get('county') else {}
+    for q in Q.get('county',[]):
+        e=ent(q); s,r,H=row(e); old=e['score']; i=e['inp']; m=w.MO.index(e['fye'].split()[0]); ch=[('County',e['region'],q['to'])]; own=e.get('own_jobs'); V={}
+        h='hv0' if 'hv0' in i else 'ZHVI start'; j='e0' if 'e0' in i else 'Employment start'; h1,j1={'hv0':'hv1','ZHVI start':'ZHVI end'}[h],{'e0':'e1','Employment start':'Employment end'}[j]
+        if not own: V[j],V[j1]=JB[(q['fips'],m)]
+        if q.get('home'): z=CO[(q['st'],q['to'])]['hv']; assert z[m-1] and z[m+11],'no home values'; V[h],V[h1]=z[m-1],z[m+11]
+        s.cell(r,H.get('Employment region') or H['County (employment region)']).value=q['to']; was=e['region']; e['region']=q['to']
+        for k,x in V.items():
+            if i[k]!=x: ch.append((k,i[k],x)); i[k]=x; s.cell(r,H[EC.get(k,k)]).value=x
+        e['ratio'],e['pts'],e['score']=rescore(e); sc=e['score']; n=str(e['notes'] or '')
+        n=re.sub(r"\s*Home value source: County ZHVI fallback \([^)]*\)[.;]?",'',n) if q.get('home') else n
+        if q.get('home'):
+            n+=f" Home value source: County ZHVI fallback ({q['to']})."
+            if 'Home value source' in H: s.cell(r,H['Home value source']).value=f"County ZHVI fallback ({q['to']})"
+        e['notes']=(n+f" County corrected from {was} to {q['to']} ({day}).").strip()
+        for k,x,y in ch: cor.append([e['st'],e['name'],s.title,r,k,x,y,old,sc,None,None,f"{q['basis']} ({day})"])
+        print('county',e['st'],e['name'],was,'->',q['to'],'|',old,'->',sc,'' if own is None else 'own jobs',ch[1:])
     for k in sorted({x['key'] for x in Q.get('reviews',[]) if not x.get('undone')}):
         z=[e for e in E if e['st']+'|'+e['name']==k]
         if len(z)==1 and 'Reviewed by a person' in str(z[0]['notes']): continue      # an approved review stays in every later download
