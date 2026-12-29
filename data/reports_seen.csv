@@ -366,6 +366,7 @@ GA,1073408,GA Baxley 2025.pdf,Baxley,scored,,2026-12-25
 GA,1872156,GA Blackshear 2025.pdf,Blackshear,review,scanned pages with no text: read by hand or with text recognition,2026-12-25
 GA,3628018,GA Brantley County 2025.pdf,Brantley County,review,scanned pages with no text: read by hand or with text recognition,2026-12-25
 GA,1786916,GA Cochran 2025.pdf,Cochran,scored,,2026-12-25
+GA,9545011,GA Columbus 2025.pdf,Columbus,scored,,2026-12-29
 GA,23341562,GA Dodge County 2025.pdf,Dodge County,review,expenses did not tie to a statement total; revenues did not tie to a statement total; long-term liabilities did not tie to a statement total,2026-12-25
 GA,2184018,GA Dooly County 2025.pdf,Dooly County,review,unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total,2026-12-25
 GA,7316913,GA Douglas (Report 2) 2025.pdf,Douglas,review,scanned pages with no text: read by hand or with text recognition,2026-12-25
@@ -2201,6 +2202,7 @@ LA,85076715,LA Westwego 2025.pdf,Westwego,review,expenses did not tie to a state
 LA,27349504,LA Zachary 2025.pdf,Zachary,scored,,2026-12-25
 LA,536106,LA Zwolle 2025.pdf,Zwolle,review,"two readings of expenses differ (1,746,349 and 1,880,198); two readings of revenues differ (1,612,500 and 1,392,635); General Fund assigned did not tie to a statement total",2026-12-25
 MA,4374145,MA Barnstable 2025.pdf,Barnstable,scored,,2026-12-25
+MA,730777,MA Belchertown 2025.pdf,Belchertown,scored,,2026-12-29
 MA,536522,MA Billerica 2025.pdf,Billerica,scored,,2026-12-25
 MA,4430287,MA Braintree Town 2025.pdf,Braintree Town,scored,,2026-12-25
 MA,691906,MA Brockton 2025.pdf,Brockton,scored,,2026-12-25
@@ -2217,6 +2219,7 @@ MA,1301861,MA Stoneham 2025.pdf,Stoneham,review,expenses did not tie to a statem
 MA,3858111,MA Tewksbury 2025.pdf,Tewksbury,scored,,2026-12-25
 MD,21510068,MD Bowie 2025.pdf,Bowie,review,unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total,2026-12-25
 MD,1109594,MD North East 2025.pdf,North East,scored,,2026-12-25
+MD,1637699,MD Pocomoke City 2025.pdf,Pocomoke City,scored,,2026-12-29
 ME,520434,ME Abbot 2025.pdf,Abbot,review,long-term liabilities did not tie to a statement total,2026-12-25
 ME,869039,ME Addison 2025.pdf,Addison,review,cash or state-rules basis: needs the different scoring system,2026-12-25
 ME,684689,ME Alna 2025.pdf,Alna,review,long-term liabilities did not tie to a statement total; the statement layout is unusual,2026-12-25
@@ -2822,6 +2825,7 @@ MS,326421,MS Eupora 2025.pdf,Eupora,review,the name on the cover does not match 
 MS,1794070,MS Flora 2025.pdf,Flora,review,the name on the cover does not match the file name,2026-12-25
 MS,350929,MS Forest 2025.pdf,Forest,review,the name on the cover does not match the file name,2026-12-25
 MS,253466,MS French Camp 2025.pdf,French Camp,review,the name on the cover does not match the file name,2026-12-25
+MS,507179,MS Gattman 2025.pdf,Gattman,review,scanned pages with no text: read by hand or with text recognition,2026-12-29
 MS,612265,MS Gluckstadt 2025.pdf,Gluckstadt,review,the name on the cover does not match the file name,2026-12-25
 MS,7566038,MS Hollandale 2025.pdf,Hollandale,review,the name on the cover does not match the file name,2026-12-25
 MS,1045650,MS Jefferson Davis County 2025.pdf,Jefferson Davis County,review,the name on the cover does not match the file name,2026-12-25
@@ -2831,8 +2835,10 @@ MS,783386,MS Lexington 2025.pdf,Lexington,review,the name on the cover does not 
 MS,469678,MS Lucedale 2025.pdf,Lucedale,review,the name on the cover does not match the file name,2026-12-25
 MS,1214940,MS Macon 2025.pdf,Macon,review,the name on the cover does not match the file name,2026-12-25
 MS,2414782,MS Mantachie 2025.pdf,Mantachie,review,the name on the cover does not match the file name,2026-12-25
+MS,10748281,MS Mantee 2025.pdf,Mantee,review,scanned pages with no text: read by hand or with text recognition,2026-12-29
 MS,476211,MS Marietta 2025.pdf,Marietta,review,the name on the cover does not match the file name,2026-12-25
 MS,443548,MS Marion 2025.pdf,Marion,review,the name on the cover does not match the file name,2026-12-25
+MS,10190186,MS Mayersville 2025.pdf,Mayersville,review,scanned pages with no text: read by hand or with text recognition,2026-12-29
 MS,1372447,MS Monroe County 2025.pdf,Monroe County,review,the name on the cover does not match the file name,2026-12-25
 MS,9121838,MS Moorhead 2025.pdf,Moorhead,review,scanned pages with no text: read by hand or with text recognition,2026-12-25
 MS,407235,MS Morgan City 2025.pdf,Morgan City,review,the name on the cover does not match the file name,2026-12-25
@@ -2842,6 +2848,7 @@ MS,409831,MS Philadelphia 2025.pdf,Philadelphia,review,the name on the cover doe
 MS,401554,MS Purvis 2025.pdf,Purvis,review,the name on the cover does not match the file name,2026-12-25
 MS,1014596,MS Quitman County 2025.pdf,Quitman County,review,the name on the cover does not match the file name,2026-12-25
 MS,594044,MS Richton 2025.pdf,Richton,review,cash or state-rules basis: needs the different scoring system,2026-12-25
+MS,1905628,MS Ruleville 2025.pdf,Ruleville,review,scanned pages with no text: read by hand or with text recognition,2026-12-29
 MS,468404,MS Sandersville 2025.pdf,Sandersville,review,the name on the cover does not match the file name,2026-12-25
 MS,3306204,MS Satartia 2025.pdf,Satartia,review,scanned pages with no text: read by hand or with text recognition,2026-12-25
 MS,2638791,MS Schlater 2025.pdf,Schlater,review,scanned pages with no text: read by hand or with text recognition,2026-12-25
@@ -2853,6 +2860,7 @@ MS,1087156,MS Sunflower County Board of Supervisors Inc 2025.pdf,Sunflower,skip,
 MS,1495568,MS Thaxton 2025.pdf,Thaxton,review,scanned pages with no text: read by hand or with text recognition,2026-12-25
 MS,1039789,MS Tippah County 2025.pdf,Tippah County,review,the name on the cover does not match the file name,2026-12-25
 MS,516346,MS Toccopola 2025.pdf,Toccopola,review,scanned pages with no text: read by hand or with text recognition,2026-12-25
+MS,1179662,MS Tremont 2025.pdf,Tremont,review,scanned pages with no text: read by hand or with text recognition,2026-12-29
 MS,418350,MS Union 2025.pdf,Union,review,the name on the cover does not match the file name,2026-12-25
 MS,428410,MS Utica 2025.pdf,Utica,review,the name on the cover does not match the file name,2026-12-25
 MS,390021,MS Walnut Grove 2025.pdf,Walnut Grove,review,the name on the cover does not match the file name,2026-12-25
@@ -3709,6 +3717,7 @@ TX,1079326,TX Sabine County 2025.pdf,Sabine County,review,a ratio is far outside
 TX,2217211,TX San Augustine County 2025.pdf,San Augustine County,review,unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total,2026-12-25
 TX,1360835,TX Scurry County 2025.pdf,Scurry County,review,cash or state-rules basis: needs the different scoring system,2026-12-25
 TX,2434418,TX Sour Lake 2025.pdf,Sour Lake,review,expenses did not tie to a statement total; revenues did not tie to a statement total; long-term liabilities did not tie to a statement total,2026-12-25
+TX,3030587,TX Starr County 2025.pdf,Starr County,review,unrestricted net position did not tie to a statement total; long-term liabilities did not tie to a statement total; General Fund expenditures did not tie to a statement total,2026-12-29
 TX,5797292,TX Sunnyvale 2025.pdf,Sunnyvale,review,long-term liabilities did not tie to a statement total; the statement layout is unusual,2026-12-25
 TX,12803650,TX Val Verde County 2025.pdf,Val Verde County,scored,,2026-12-25
 TX,10806145,TX Weatherford 2025.pdf,Weatherford,review,long-term liabilities did not tie to a statement total; current liabilities could not be split from long-term liabilities,2026-12-25
@@ -3912,6 +3921,7 @@ WI,1454782,WI Brodhead 2025.pdf,Brodhead,scored,,2026-12-25
 WI,782300,WI De Pere 2025.pdf,De Pere,scored,,2026-12-25
 WI,3435005,WI Fitchburg 2025.pdf,Fitchburg,scored,,2026-12-25
 WI,8395520,WI Phelps 2025.pdf,Phelps,review,cash or state-rules basis: needs the different scoring system,2026-12-25
+WI,1913088,WI Whitewater 2025.pdf,Whitewater,scored,,2026-12-29
 WV,1610064,WV Belmont 2025.pdf,Belmont,review,cash or state-rules basis: needs the different scoring system,2026-12-25
 WV,2253955,WV Bluefield 2025.pdf,Bluefield,review,General Fund expenditures did not tie to a statement total,2026-12-25
 WV,3995127,WV Clarksburg 2025.pdf,Clarksburg,review,unrestricted net position did not tie to a statement total; expenses did not tie to a statement total; revenues did not tie to a statement total,2026-12-25

@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of FY2025 fiscal health scores for 9995 US cities, towns, villages, boroughs, counties, parishes and townships (6718 Cities, Towns and Villages, 1897 Counties and 1380 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Cities, Towns & Villages, Counties or Townships (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of FY2025 fiscal health scores for 10014 US cities, towns, villages, boroughs, counties, parishes and townships (6736 Cities, Towns and Villages, 1898 Counties and 1380 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Cities, Towns & Villages, Counties or Townships (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -48,7 +48,7 @@ Financial data come from each government's ACFR for a fiscal year ending in 2025
 
 ### Governments that do not use GAAP: a different scoring system
 
-Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 1,465 governments are scored on four indicators instead: 333 in Kansas, 86 in New Jersey and 1,046 in 19 other states (AR, IA, ID, IL, IN, KY, MO, MS, ND, NE, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
+Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 1,469 governments are scored on four indicators instead: 333 in Kansas, 86 in New Jersey and 1,050 in 19 other states (AR, IA, ID, IL, IN, KY, MO, MS, ND, NE, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
 
 | Indicator | Points | 0 points at | Full points at |
 |---|---|---|---|
@@ -300,6 +300,14 @@ Stockton's report for the year ended June 30, 2025 (dated Oct. 20, 2026) was fou
 - **Not added.** The Warren file on the state's 2025 list is its 2024 report.
 - **Scoring tables.** The page now shows the standard system's five indicators as well as the cash-basis system's four, each with a total of 100. The New Jersey property value scale used to have its own row, which made the points look like 110. No score changed.
 - **Indicator names.** Three names in the standard table now say "Government-wide" or "Unrestricted" and use the accounting terms. The calculations are the same. The tables now say "No points at or below"; the liabilities rows are marked "at or above", because more liabilities earn fewer points.
+
+### December 29, 2026: 19 governments whose reports had been in the wrong folder
+
+- **Added on the standard method.** Columbus, GA, Starr County, TX, Belchertown, MA, Pocomoke City, MD, Whitewater, WI, and ten Puerto Rico municipios: Añasco, Cidra, Coamo, Corozal, Loíza, Manatí, Naguabo, Santa Isabel, Utuado and Yauco. Their reports had been filed with special districts or schools in the archive.
+- **Puerto Rico.** Home values are the island-wide FHFA index. The auditors gave an adverse opinion on the government-wide statements of Yauco, no opinion on those of Coamo, Santa Isabel and Utuado, and qualified opinions on those of Añasco, Cidra, Corozal, Loíza and Naguabo, mostly over pension or capital asset figures. Only Manatí's were unqualified. The General Fund opinions of Loíza, Santa Isabel, Utuado and Yauco were also qualified. The pages describe these problems. Manatí's long-term liabilities are the lines on its Statement of Net Position ($38.2 million); the total in its note is $35.9 million.
+- **Added on the cash-basis method.** Ruleville, Gattman, Mantee and Tremont, MS. Ruleville's and Tremont's pension liabilities come from the state's June 30, 2025 schedule. Gattman, Mantee and Tremont are marked unaudited because their statements were only compiled.
+- **Ruleville.** Its General Fund balance leaves out $5,974 of restricted money, so it is -$1,266.
+- **Not added.** Mayersville, MS. Its accountant found altered bank statements and misappropriated money, and did not audit the figures.
 
 ## December 27, 2026: one city button and a state filter
 
