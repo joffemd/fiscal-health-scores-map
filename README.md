@@ -316,6 +316,7 @@ The report filed under the town's name in the Federal Audit Clearinghouse is the
 ### December 29, 2026: 66 cities moved to their Census county
 
 - **What was wrong.** A city's county decides which county's employment is used when the Bureau of Labor Statistics publishes none for the city itself. Counties had been taken from Zillow, which put 66 cities under a neighbouring county or another county that they reach into. They now use the county in the Census Bureau's 2026 Government Units list.
+- **Virginia.** Two more were corrected the same day: Saint Paul is in Wise County, not Russell County, and Falls Church is an independent city, so it uses its own employment and not Fairfax County's.
 - **Home values.** Springfield, MI, Bristol, WI, Lakewood, IL and Ivanhoe, TX had the home values of a place with the same name elsewhere in the state. They now use the home values of their county, as does Pelzer, SC, which already used a county's. If Zillow publishes a series for the city itself, that should replace the county's.
 - **Effect.** The largest changes are Bells, TN (62.5 to 72.5), Limon, CO (87.9 to 83.7) and Yoakum, TX (85.7 to 83.0). Every change is on the workbook's `Corrections` sheet. `scripts/correct.py` has a new `county` section for changes of this kind.
 
