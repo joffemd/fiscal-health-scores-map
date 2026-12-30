@@ -320,6 +320,17 @@ The report filed under the town's name in the Federal Audit Clearinghouse is the
 - **Home values.** Springfield, MI, Bristol, WI, Lakewood, IL and Ivanhoe, TX had the home values of a place with the same name elsewhere in the state. They now use the home values of their county, as does Pelzer, SC, which already used a county's. If Zillow publishes a series for the city itself, that should replace the county's.
 - **Effect.** The largest changes are Bells, TN (62.5 to 72.5), Limon, CO (87.9 to 83.7) and Yoakum, TX (85.7 to 83.0). Every change is on the workbook's `Corrections` sheet. `scripts/correct.py` has a new `county` section for changes of this kind.
 
+### December 30, 2026: six stressed scores corrected
+
+The figures behind the scores below 50, and those of 99 or more, were compared again with the reports in the archive. Six scores changed. The old and new figures are on the workbook's `Corrections` sheet.
+
+- **District of Columbia** (37.6 to 62.4). The report is in thousands, and the committed General Fund balance of $3,491 million had not been multiplied by 1,000.
+- **Jim Wells County, TX** (48.2 to 54.1). Unrestricted net position of $11.8 million had been read as $11.
+- **Milwaukee County, WI** (36.8 to 34.0). $40.0 million listed as restricted had been counted as committed.
+- **Reno, NV** (45.3 to 46.2). The figures were those of fiscal year 2024.
+- **Natchez, MS** (28.5 to 27.4). Four figures had been misread from the scanned pages.
+- **Springfield, MA** (44.9 to 45.1). Long-term liabilities included warrants payable and counted workers' compensation twice.
+
 ## December 27, 2026: one city button and a state filter
 
 The Big City and Small City buttons are now one button, Cities, Towns & Villages, and lists and detail pages use the same category. `entities.json` and the workbook still record the two size groups. A new State menu limits the map, list and totals to one state and zooms the map to it; clearing a search returns to the chosen state.
