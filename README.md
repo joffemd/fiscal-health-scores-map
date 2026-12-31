@@ -368,6 +368,29 @@ The figures behind the scores below 50, and those of 99 or more, were compared a
 
 The Big City and Small City buttons are now one button, Cities, Towns & Villages, and lists and detail pages use the same category. `entities.json` and the workbook still record the two size groups. A new State menu limits the map, list and totals to one state and zooms the map to it; clearing a search returns to the chosen state.
 
+### December 31, 2026: test on 11 cities with a credit event
+
+The current scoring system was applied to the last fiscal year that ended before each event, with home values and jobs for the same 12 months. These scores are not on the map. The About page summarizes the result.
+
+| City | Event | Fiscal year end | Score |
+|---|---|---|---|
+| Fairfield, AL | Chapter 9, May 2020 | Sept. 30, 2019 | 20.0 |
+| Chester, PA | Chapter 9, Nov. 2022 | Dec. 31, 2021 | 20.0 |
+| Harvey, IL | sought distressed status, Oct. 2025 | April 30, 2021 (latest found) | 20.0 |
+| Sterlington, LA | missed debt payments, Dec. 2018 | Dec. 31, 2017 | 21.6 |
+| New Orleans, LA | needed a loan to meet payroll, Oct. 2025 | Dec. 31, 2024 | 22.7 |
+| Jeanerette, LA | state fiscal administrator, March 2018 | June 30, 2017 | 23.9 |
+| West Haven, CT | Tier IV state oversight, May 2022 | June 30, 2021 | 26.4 |
+| Hartford, CT | state oversight, 2017 | June 30, 2017 | 34.9 |
+| Bogalusa, LA | vote for a fiscal administrator, Jan. 2025 | Dec. 31, 2022 (latest found) | 46.5 |
+| Clayton, LA | vote for a fiscal administrator, Oct. 2018 | June 30, 2018 | 47.9 |
+| Highland Park, MI | asked for a state financial review, April 2023 | June 30, 2022 | 59.7 |
+
+- **Checks.** The figures were read from the statements themselves, except Hartford's, which were compared with the management discussion in the same report.
+- **Late audits.** The audits for Fairfield, Chester, Jeanerette, West Haven, Hartford, Bogalusa and Clayton were finished after the event. The auditors gave no opinion on Sterlington or Jeanerette, or on most of Chester's statements.
+- **Not scored.** Clarence, LA (no 2017 or 2018 report), Newville, PA (no audit since 2015) and Marion, OH (latest audit found is 2021, cash basis, qualified).
+- **Limits.** The cities were picked because they had trouble, so this does not measure false alarms.
+
 ## Links to the reports
 
 A government's page has a "View the financial report (PDF)" button when its report is in the project's shared OneDrive folder. `scripts/links.py` picks the file and links it only if at least two of the published figures for that government appear in it (read by text recognition when the PDF is a scan). A few scans that could not be read are linked by file name alone. On December 25, 2026, all 8,854 governments had a link. The result of the check for every government is in `data/link_check.json`, and `data/reports_needed.csv` lists the governments without a link.
