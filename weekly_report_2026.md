@@ -2,9 +2,11 @@
 
 Saved.
 
-## Scored (1)
+## Scored (3)
 
-- Elmendorf, TX: 71.5 (population 2,683; TX Elmendorf 2026.pdf)
+- Bridgeport, CT: 25.6 (population 151,599; CT Bridgeport 2026.pdf)
+- Stratford, CT: 28.5 (population 53,610; CT Stratford 2026.pdf)
+- Stafford, CT: 64.3 (population 11,692; CT Stafford 2026.pdf)
 
 ## Off the late filers list (0)
 

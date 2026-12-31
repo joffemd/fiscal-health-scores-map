@@ -18,6 +18,14 @@ def load(p):
     r=csv.reader(open(p,encoding='utf-8')); h=next(r); i=h.index(START); return h[i:],[(dict(zip(h[:i],x)),[round(float(v)) if v else 0 for v in x[i:]]) for x in r]
 bare=lambda s: re.sub(r' \(.*','',s)
 cz=lambda s: nz(re.sub(r'\b(county|parish|borough|census area|municipality)\b','',s or '',flags=re.I))
+def ct(out,cn):
+    """Connecticut: the code of Greater Bridgeport, and a home value series for the Capitol region, where Zillow has none: the average of its towns"""
+    for g in out.values():
+        if g['st']=='CT' and g['region']=='Greater Bridgeport Planning Region': g['fips']='09120'
+    r='Capitol Planning Region'; T=[g['hv'] for g in out.values() if g['st']=='CT' and g['region']==r and g.get('hv') and all(g['hv'])]
+    for x in cn:
+        if x[0]=='CT' and x[1]==r and not x[2].get('hv') and T: x[2]['hv']=[round(sum(v)/len(T)) for v in zip(*T)]
+    return len(T)
 def main(folder):
     months,City=load(os.path.join(folder,'City.csv')); m2,Cty=load(os.path.join(folder,'County.csv')); assert months==m2
     K={(m['State'],cz(m['RegionName'])):(v,m['StateCodeFIPS']+m['MunicipalCodeFIPS']) for m,v in Cty if any(v)}
@@ -58,6 +66,7 @@ def main(folder):
     for g in out.values():
         if (g['st'],g['region']) not in have:
             k=K.get((g['st'],cz(g['region']))); have.add((g['st'],g['region'])); cn.append([g['st'],g['region'],dict(loc=None,hv=k[0] if k else None)])
+    ct(out,cn)
     j=dict(note=f'Every general purpose government. hv: Zillow Home Value Index by month from "first"; 0 where Zillow has none. Built {w.NICE}.',first=START[:7],last=months[-1][:7],counties=cn,governments=list(out.values()))
     with open(w.D('data','reference_all.json.gz'),'wb') as o: o.write(gzip.compress(json.dumps(j,separators=(',',':')).encode(),9,mtime=0))
     print(len(out),'governments,',len(cn),'counties, months',j['first'],'to',j['last'],dict(n)); print('not placed',len(lost),lost[:20])
