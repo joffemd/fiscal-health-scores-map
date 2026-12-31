@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of the latest available fiscal health scores for 10523 US cities, towns, villages, boroughs, counties, parishes and townships (6948 Cities, Towns and Villages, 1898 Counties and 1677 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Cities, Towns & Villages, Counties or Townships (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of the latest available fiscal health scores for 10535 US cities, towns, villages, boroughs, counties, parishes and townships (6960 Cities, Towns and Villages, 1898 Counties and 1677 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Cities, Towns & Villages, Counties or Townships (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -410,3 +410,11 @@ Checking the links also found scores that rested on the wrong file. On December 
 - **Court cases.** The text of about 16,500 FY2025 reports was searched for judgments, verdicts and settlements of $250,000 or more and at least 10 percent of General Fund spending. The matches were read, and 13 have a note: cases still unpaid or under appeal when the report was finished, or paid after year end. Claims that no court has ruled on are left out, whatever the plaintiff asks for. Reports for fiscal year 2026 have not been searched.
 - **Corrected.** Watertown, CT (45.2 to 40.9). The $35.3 million it owed the City of Waterbury under a court judgment was shown in accrued items and had been missed. Long-term claims payable of $3.1 million was added, and $1.3 million that matched no line of the statement was taken out.
 - **Parker, CO.** The score is unchanged at 89.9. Its $35.2 million provision for claims has been counted since December 26, 2026, and the source note that said otherwise was reworded.
+
+### December 31, 2026: 12 governments found during the late filers check
+
+- **Added.** Twelve governments whose fiscal year 2025 reports turned up on their own or public meeting websites while late filers were being checked: Hayden and Hailey, ID; Cortlandt, Plattsburgh, the towns of Plattsburgh, Lewiston and Chester (Orange County), Arcadia, Newstead and Eden, NY; New London, NH; and the town of Manchester, VT. The map now shows 10,535.
+- **How they were read.** An automated reader took the figures from the web copy of each report. Each was used only after its liability lines, net position, opening balance plus change, and General Fund balance lines added up. No figure was checked by a person.
+- **No report links yet.** The reports are not in the `General Purpose` archive.
+- **Two general funds.** Chester and Arcadia, NY report a second general fund for the area outside the village. The scores use the town-wide General Fund only.
+- **Waiting.** North Lebanon Township, PA has its figures ready but no county employment yet. Employment for all twelve is the county's until BLS can be asked for local figures.
