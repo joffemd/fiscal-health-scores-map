@@ -391,6 +391,10 @@ The current scoring system was applied to the last fiscal year that ended before
 - **Not scored.** Clarence, LA (no 2017 or 2018 report), Newville, PA (no audit since 2015) and Marion, OH (latest audit found is 2021, cash basis, qualified).
 - **Limits.** The cities were picked because they had trouble, so this does not measure false alarms.
 
+### December 31, 2026: score labels
+
+The labels for the three score bands are now Healthy (70 and up), Fair (50 to 69.9) and Vulnerable (below 50). They were Healthy, Watch and Stressed. "Stressed" suggested a crisis under way, and "watch" has other meanings in credit ratings and in Ohio law. No scores, cutoffs or colors changed.
+
 ## Links to the reports
 
 A government's page has a "View the financial report (PDF)" button when its report is in the project's shared OneDrive folder. `scripts/links.py` picks the file and links it only if at least two of the published figures for that government appear in it (read by text recognition when the PDF is a scan). A few scans that could not be read are linked by file name alone. On December 25, 2026, all 8,854 governments had a link. The result of the check for every government is in `data/link_check.json`, and `data/reports_needed.csv` lists the governments without a link.
