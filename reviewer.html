@@ -93,7 +93,9 @@ const M={
  KS:[['Liabilities / total receipts',40,2.5,.1,I=>S('debt','pen','comp')(I)/I.rec,'x'],['General Fund cash / spending',40,.02,.4,I=>I.uc/I.gfx,'%'],['Home value change',10,-.07,.03,HV('hv0','hv1'),'%'],['Employment change',10,-.1,0,HV('e0','e1'),'%']],
  CB:[['Liabilities / total revenue',40,2.5,.1,I=>S('debt','pen','opeb','comp')(I)/I.rev,'x'],['General Fund balance / spending',40,.02,.4,I=>I.fb/I.gfx,'%'],['Home value change',10,-.07,.03,HV('hv0','hv1'),'%'],['Employment change',10,-.1,0,HV('e0','e1'),'%']],
  NJ:[['Liabilities / own revenue',40,2.5,.1,I=>S('nd','pen','opeb','comp')(I)/I.rev,'x'],['Fund balance / own spending',40,.02,.4,I=>I.fb/I.spend,'%'],['Taxable property value change',10,-.2,.1,HV('ev0','ev1'),'%'],['Employment change',10,-.1,0,HV('e0','e1'),'%']]};
-const calc=(alt,I)=>{const r=M[alt||'GAAP'].map(m=>{const v=m[4](I);return{n:m[0],w:m[1],v,f:m[5],p:pts(v,m[1],m[2],m[3])}});return{r,s:Math.round(r.reduce((a,x)=>a+x.p,0)*10)/10}};
+// General Fund reserves slide to half the scale between 250,000 and 1,000,000 people
+const sizeF=n=>!n||n<=250000?1:Math.max(.5,1-.5*Math.log(n/250000)/Math.log(4));
+const calc=(alt,I,pop)=>{const r=M[alt||'GAAP'].map((m,k)=>{const v=m[4](I);return{n:m[0],w:m[1],v,f:m[5],p:pts(!alt&&k===2?v/sizeF(pop):v,m[1],m[2],m[3])}});return{r,s:Math.round(r.reduce((a,x)=>a+x.p,0)*10)/10}};
 const LAB={KS:{uc:'General Fund cash, unencumbered',gfx:'General Fund spending',rec:'Receipts, all funds',debt:'Long-term debt',pen:'Pension liability',comp:'Unused employee leave'},CB:{fb:'General Fund balance',gfx:'General Fund spending',rev:'Revenue, all funds',debt:'Total debt',pen:'Pension liability',opeb:'Retiree health liability',comp:'Unused employee leave'},NJ:{fb:'Fund balance, Current Fund',spend:'Own spending',rev:'Own revenue',nd:'Net debt',pen:'Pension liability',opeb:'Retiree health liability',comp:'Unused employee leave',ev0:'Taxable property value, 2022',ev1:'Taxable property value, 2025'},
  GAAP:{'Unrestricted net position':'Unrestricted net position','Gov-wide expenses':'Government-wide expenses','Gov-wide revenues':'Government-wide revenues','Total long-term liabilities':'Total long-term liabilities','GF expenditures':'General Fund expenditures','GF committed':'General Fund committed balance','GF assigned':'General Fund assigned balance','GF unassigned':'General Fund unassigned balance','ZHVI start':'Zillow home value, start','ZHVI end':'Zillow home value, end','Employment start':'Employment, start','Employment end':'Employment, end'}};
 for(const k of['KS','CB','NJ']){if(k!=='NJ')Object.assign(LAB[k],{hv0:'Zillow home value, start',hv1:'Zillow home value, end'});Object.assign(LAB[k],{e0:'Employment, start',e1:'Employment, end'})}
@@ -114,7 +116,7 @@ const TX={pages:'Report pages',notes:'Source notes'},tidy=s=>String(s??'').repla
 // notes grow when a correction is published, so an edit still applies if text was only added after the part it replaced
 const noteNow=(cur,[a,b])=>{const c=tidy(cur),o=tidy(a),n=tidy(b);return c===o?b:o&&c.startsWith(o)&&!c.startsWith(n)?n+c.slice(o.length):null};
 // a saved change counts only while the figure it replaced is still in use, so it stops counting once it is published
-function now(e,L=live(e)){const I={...e.inp},v={};let pages=e.pages??null,notes=e.notes??null;for(const r of L)for(const[k,c]of Object.entries(r.changes)){if(k==='notes'){const t=noteNow(notes,c);if(t!==null)notes=v.notes=t;continue}if((k==='pages'?pages:I[k]??null)!==(c[0]??null))continue;v[k]=c[1];if(k==='pages')pages=c[1];else I[k]=c[1]}return{I,pages,notes,v,...calc(e.alt,I)}}
+function now(e,L=live(e)){const I={...e.inp},v={};let pages=e.pages??null,notes=e.notes??null;for(const r of L)for(const[k,c]of Object.entries(r.changes)){if(k==='notes'){const t=noteNow(notes,c);if(t!==null)notes=v.notes=t;continue}if((k==='pages'?pages:I[k]??null)!==(c[0]??null))continue;v[k]=c[1];if(k==='pages')pages=c[1];else I[k]=c[1]}return{I,pages,notes,v,...calc(e.alt,I,e.pop)}}
 const shares=(a,b)=>Object.keys(a.changes).some(k=>k in b.changes);
 function parse(s){let t=s.replace(/[$,\s]/g,'').replace(/−/g,'-');if(!t)return null;if(/^\(.*\)$/.test(t))t='-'+t.slice(1,-1);return /^-?\d*\.?\d+$/.test(t)?+t:NaN}
 function shown(){
@@ -144,7 +146,7 @@ function read(a){
   for(const x of a.querySelectorAll('[data-k]')){const k=x.dataset.k,F=x.closest('.field'),w=F.querySelector('.was');let v,err='';
     if(TX[k]){v=x.value.trim()||null;if(x.value===x.defaultValue)v=c[k]??null;else if(k==='notes'&&!v)err='Source notes cannot be blank.'}else{v=x.value===nf(c.I[k])?c.I[k]:parse(x.value);const l=LAB[e.alt||'GAAP'][k];if(Number.isNaN(v))err=l+' is not a number.';else if(v==null&&!BLANK.includes(k))err=l+' cannot be blank.';else if(DEN.includes(k)&&v<=0)err=l+' must be more than zero.';else I[k]=v}
     const old=TX[k]?c[k]??null:c.I[k]??null,d=!err&&v!==old;if(d)ch[k]=[old,v];if(err)bad=bad||err;F.classList.toggle('chg',d);F.classList.toggle('err',!!err);w.hidden=!d;w.textContent=!d?'':k==='notes'?'changed':'was '+(k==='pages'?old??'blank':nf(old)||'blank')}
-  return{e,c,I,ch,bad,n:calc(e.alt,I)}}
+  return{e,c,I,ch,bad,n:calc(e.alt,I,e.pop)}}
 function live2(a){const r=read(a),any=Object.keys(r.ch).length>0;a.querySelector('.msg').textContent=r.bad;if(!r.bad){a.querySelector('[data-new]').textContent=r.n.s.toFixed(1);a.querySelector('[data-rows]').innerHTML=rows(r.n)}
   a.querySelector('[data-save]').disabled=!any||!!r.bad;a.querySelector('[data-reset]').disabled=!any&&!r.bad;a.querySelector('[data-ok]').disabled=any||!!r.bad;return r}
 // compares the boxes with what the card first showed, so another person's save does not look like an edit
@@ -197,7 +199,7 @@ function openReport(ev,share){
       if(w.closed)clearInterval(iv);else if(there||Date.now()-t0>2e4){clearInterval(iv);setTimeout(go,/%2[36B]/.test(u)?9000:1500)}},250);
 }
 // every published score must come out the same here; the page refuses to start otherwise
-const selfTest=()=>E.filter(e=>Math.abs(calc(e.alt,e.inp).s-e.score)>.1001);
+const selfTest=()=>E.filter(e=>Math.abs(calc(e.alt,e.inp,e.pop).s-e.score)>.1001);
 const data=()=>Promise.all([fetch('data/fy2025.json').then(r=>r.json()),fetch('report_links.json').then(r=>r.json())]).then(([a,b])=>{E=a;for(const e of E)if(/ City$/.test(e.cat))e.cat='City, town or village';REP=b;const bad=selfTest();if(bad.length){$('cards').innerHTML=`<div class="card"><h2>The scoring rules on this page are out of date</h2><p>${bad.length} published scores do not match, starting with ${esc(bad[0].name)}, ${bad[0].st}. Update the page before reviewing.</p></div>`;return false}
   $('st').innerHTML+=[...new Set(E.map(e=>e.st))].sort().map(s=>`<option>${s}</option>`).join('');$('cat').innerHTML+=[...new Set(E.map(e=>e.cat))].sort().map(s=>`<option>${esc(s)}</option>`).join('');return true});
 const when=x=>x?.toDate?x.toDate().toISOString():null;

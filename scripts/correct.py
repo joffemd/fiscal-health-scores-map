@@ -24,7 +24,7 @@ COL={'KS':EC|{'uc':'Unencumbered cash, General Fund','gfx':'General Fund expendi
 def rescore(e):
     """ratio, points and score of any government from its inputs"""
     i=e['inp']; z=lambda *k: sum(i.get(x) or 0 for x in k); a=e.get('alt')
-    if not a: return w.score({k:i[w.INP[k]] for k in w.K},(i['ZHVI start'],i['ZHVI end']),(i['Employment start'],i['Employment end']))
+    if not a: return w.score({k:i[w.INP[k]] for k in w.K},(i['ZHVI start'],i['ZHVI end']),(i['Employment start'],i['Employment end']),e['pop'])
     rt={'KS':lambda:[z('debt','pen','comp')/i['rec'],i['uc']/i['gfx'],i['hv1']/i['hv0']-1],'CB':lambda:[z('debt','pen','opeb','comp')/i['rev'],i['fb']/i['gfx'],i['hv1']/i['hv0']-1],'NJ':lambda:[z('nd','pen','opeb','comp')/i['rev'],i['fb']/i['spend'],i['ev1']/i['ev0']-1]}[a]()+[i['e1']/i['e0']-1]
     rt=[round(x,8) for x in rt]; pt=[round(min(max(0,(q-lo)/((hi-lo)/wt)),wt),6) for q,(wt,lo,hi) in zip(rt,ALTN if a=='NJ' else ALTP)]; return rt,pt,round(sum(pt),1)
 def main():
@@ -58,7 +58,7 @@ def main():
                 if k in e: e[k]={'fye':f'{w.MO[m]} {d.day}, {w.Y}','months':mon}[k]
         for k,x in new.items():
             if e['inp'][k] is None or abs(e['inp'][k]-x)>.5: ch.append((k,e['inp'][k],x)); e['inp'][k]=x; s.cell(r,H[k]).value=x
-        i=e['inp']; v={k:i[w.INP[k]] for k in w.K}; rt,pt,sc=w.score(v,(i['ZHVI start'],i['ZHVI end']),(i['Employment start'],i['Employment end']))
+        i=e['inp']; v={k:i[w.INP[k]] for k in w.K}; rt,pt,sc=w.score(v,(i['ZHVI start'],i['ZHVI end']),(i['Employment start'],i['Employment end']),e['pop'])
         assert len(rt)==len(e['ratio'])==5 and len(pt)==len(e['pts'])==5; e['ratio'],e['pts'],e['score']=rt,pt,sc
         for k in H:
             if k and k.startswith('LTL: ') and 'ltl' in q: s.cell(r,H[k]).value=None

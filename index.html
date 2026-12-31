@@ -157,6 +157,7 @@ th[aria-sort=descending] button::after{content:" ↓"}
     <section id="standard">
       <h2>How the standard scoring system works</h2>
       <p>Governments that report under GAAP, the standard accounting rules, are scored on five indicators worth 100 points in total. Each indicator earns points on a straight line between the two values shown. The General Fund balance counts committed, assigned and unassigned portions, and leaves out restricted and non-spendable portions.</p>
+      <p><strong>Large governments may need smaller reserves.</strong> The Government Finance Officers Association (GFOA) recommends General Fund reserves of at least two months of revenue or spending, about 17%. That is the middle of our scale. <a href="https://www.gfoa.org/materials/fund-balance-guidelines-for-the-general-fund" style="color:inherit">GFOA adds</a> that much less may be enough for the largest governments, but gives no figure. We made this choice: above 250,000 people the scale slides down with population, and from 1,000,000 people it is half as high, with no points at 1%, half the points at 8.5% and full points at 16%.</p>
       <div class="scroll"><table class="stack"><thead><tr><th>Indicator</th><th class="n">Points</th><th class="n">No points at or below</th><th class="n">Full points at</th></tr></thead><tbody id="srows"></tbody></table></div>
     </section>
     <section id="method">
@@ -210,6 +211,7 @@ dd.ex{grid-column:1/-1;text-align:start;font-weight:400;margin:2px 0 8px}
 .rep small{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
 .rep a:hover{text-decoration:underline}
 .gist{grid-column:1/-1;margin:0;max-width:70ch;font-size:17px}
+.peers{grid-column:1/-1;font-size:16px;max-width:75ch}.peers ul{margin:6px 0 0;padding-left:20px}.peers li{margin:3px 0}.szn{margin:4px 0 0;font-size:13px;color:var(--mute)}.szn a{color:inherit}
 .key{color:var(--mute);font-size:14px;margin:0 0 8px}
 .notes{margin-top:20px}
 .notes p{margin:.4em 0 0;max-width:80ch}
@@ -230,7 +232,7 @@ footer .wrap{padding-bottom:64px}
 <footer class="band">
   <div class="wrap">
     <p><strong>Demonstration project:</strong> inputs have not been fully checked and should not be relied upon. Questions or corrections: <a href="mailto:marc@publicsectorcredit.org" style="color:inherit">marc@publicsectorcredit.org</a>.</p>
-    <p>Method: five metrics scored linearly between a zero-point and a full-point value and capped (Warning Signs method): unrestricted net position / expenses (20), long-term liabilities / revenues (30), General Fund committed + assigned + unassigned balance / GF expenditures (30), one-year home value change (10) and one-year employment change (10). The 1,668 governments that do not report under GAAP are scored on <a href="#method" style="color:inherit">four different indicators</a>.</p>
+    <p>Method: five metrics scored linearly between a zero-point and a full-point value and capped (Warning Signs method): unrestricted net position / expenses (20), long-term liabilities / revenues (30), General Fund committed + assigned + unassigned balance / GF expenditures (30, on a lower scale above 250,000 people), one-year home value change (10) and one-year employment change (10). The 1,668 governments that do not report under GAAP are scored on <a href="#method" style="color:inherit">four different indicators</a>.</p>
     <p>Sources: annual financial reports of cities, towns, villages, boroughs, counties, parishes and townships for fiscal years ending in 2025 and 2026 (California entities from the supplied extraction file; others hand- or script-extracted from acfrs.reason.org, plus a supplied fiscal-health-inputs.csv for the CSV additions), Zillow Home Value Index, and BLS Local Area Unemployment Statistics. Kansas and New Jersey: 2025 regulatory-basis reports, and New Jersey Division of Taxation equalized valuations for 2022 and 2025. Other non-GAAP states: 2025 cash-basis or regulatory reports and, where noted, state retirement system reports. Puerto Rico: municipio financial statements for the year ended June 30, 2025, and the FHFA house price index for the whole island, because Zillow does not cover it. Six municipios (Cataño, Cayey, Guayama, Salinas, Toa Alta and Vega Baja) do not report a pension liability; we estimate it from their retiree benefit payments, and their pages say so. Big cities are those with a 2024 Census population of 100,000 or more. The smaller-cities sample was extracted more lightly than the large-city sample, and CSV figures are used as supplied, except that for 233 CSV entities lacking long-term liabilities those were extracted by script from the ACFR's Statement of Net Position and not individually reviewed.</p>
   <p id="center">This site is a project of the <a href="https://projects.propublica.org/nonprofits/organizations/465149449" style="color:inherit">Center for Municipal Finance</a>, a 501(c)(3) nonprofit in Walnut Creek, California.</p>
   </div>
@@ -246,6 +248,9 @@ const P=[
  {name:'GF reserves / GF expenditures',w:30,min:0.02,max:0.32,fmt:'pct'},
  {name:'Home value change',w:10,min:-0.07,max:0.03,fmt:'pct'},
  {name:'Employment change',w:10,min:-0.1,max:0,fmt:'pct'}];
+// General Fund reserves: the scale is full size up to 250,000 people and slides to half size at 1,000,000 (the same rule as size() in scripts/weekly.py)
+const sizeF=n=>!n||n<=250000?1:Math.max(.5,1-.5*Math.log(n/250000)/Math.log(4));
+const scaleOf=(e,p,i)=>e.alt||i!==2?p:{...p,min:p.min*sizeF(e.pop),max:p.max*sizeF(e.pop)};
 const PA={
  KS:[{name:'Liabilities / total receipts',w:40,min:2.5,max:0.1,fmt:'x'},{name:'General Fund cash / General Fund spending',w:40,min:0.02,max:0.4,fmt:'pct'},P[3],P[4]],
  CB:[{name:'Liabilities / total revenue',w:40,min:2.5,max:0.1,fmt:'x'},{name:'General Fund balance / General Fund spending',w:40,min:0.02,max:0.4,fmt:'pct'},P[3],P[4]],
@@ -262,7 +267,7 @@ const ABOUT=[
  {s:'General Fund reserves',t:[
   'What it measures: savings in the General Fund, the main account that pays for everyday services such as police, parks and administration, compared with one year of General Fund spending.',
   'Why it matters: these reserves cover the gap when revenue drops or a large bill arrives.',
-  'Reading it: 17% is about two months of spending. Below 2% earns no points. We count committed, assigned and unassigned balances. We leave out money that cannot be spent, such as inventory, and money restricted by outside rules.']},
+  'Reading it: 17% is about two months of spending and earns half the points in places with up to 250,000 people. Larger places are held to a lower scale. We count committed, assigned and unassigned balances. We leave out money that cannot be spent, such as inventory, and money restricted by outside rules.']},
  {s:'home values',t:[
   'What it measures: the change in the typical home value over the year that ended in the last month of the fiscal year, from the Zillow Home Value Index. If Zillow has no figure for a place, we use its county. Zillow does not cover Puerto Rico, so all municipios use one island-wide index from the Federal Housing Finance Agency.',
   'Why it matters: property taxes are a main source of local revenue, and home values show where the tax base is heading.',
@@ -510,20 +515,31 @@ function compare(n){
     <div class="pair">${[A,B].map(e=>`<div class="big ${band(e.score)}" style="background:${COL[band(e.score)]}"><div><b>${e.score.toFixed(1)}</b><span>${BANDNAME[band(e.score)]}</span><br><span>FY ${e.fy}</span></div></div>`).join('<span aria-hidden="true">\u2192</span>')}</div></div>${body}`;
   for(const [id,k] of [['ya','a'],['yb','b']])if($(id))$(id).onchange=ev=>{cmp[k]=+ev.target.value;if(cmp.a===cmp.b)cmp[k==='a'?'b':'a']=Y.find(y=>y!==cmp[k]);if(cmp.a>cmp.b)[cmp.a,cmp.b]=[cmp.b,cmp.a];compare(n)};
 }
+// Where the score stands among governments of the same kind that are scored the same way, for the same choice of year
+const PB=[0,5000,25000,100000,250000,Infinity],PL=['fewer than 5,000 people','5,000 to 24,999 people','25,000 to 99,999 people','100,000 to 249,999 people','250,000 or more people'],KIND={[CITY]:'cities, towns and villages',County:'counties',Township:'townships'};
+function peers(e){
+  const all=(e===E[e.id]?E:E.map(n=>yearOf(n,e.fy)).filter(Boolean)).filter(x=>x.cat===e.cat&&(x.alt||'')===(e.alt||'')),kind=KIND[e.cat];if(!kind)return '';
+  const line=(L,t)=>{if(L.length<20)return '';const m=L.filter(x=>x.score<e.score).length,p=100*m/L.length,n=L.length.toLocaleString('en-US');
+    return `<li>${!m?'Lowest score':p<1?'Scored in the lowest 1%':`Scored higher than <strong>${Math.floor(p)}%</strong>`} of the ${n} ${kind} ${t}</li>`};
+  const k=e.pop?PB.findIndex(b=>e.pop<b)-1:-1;
+  const a=e.alt==='CB'?line(all.filter(x=>x.st===e.st),`in ${STATE[e.st]} scored with this system`):line(all,e.alt?`in ${STATE[e.st]} scored with this system`:'on the standard system');
+  const b=!e.alt&&k>=0?line(all.filter(x=>x.pop>=PB[k]&&x.pop<PB[k+1]),'with '+PL[k]):'',c=e.alt?'':line(all.filter(x=>x.st===e.st),`in ${STATE[e.st]}`);
+  return a||b||c?`<div class="peers"><strong>Compared with similar governments</strong><ul>${b}${c}${a}</ul></div>`:''}
 function detail(e){
   const b=band(e.score),I=e.inp,PP=PA[e.alt]||P,AB=ABA[e.alt]||ABOUT,pc=PP.map((p,i)=>(e.pts[i]??0)/p.w);
-  const rows=PP.map((p,i)=>{
+  const rows=PP.map((p0,i)=>{
+    const p=scaleOf(e,p0,i),small=p.max!==p0.max;
     const v=e.ratio[i],pts=e.pts[i]??0,lo=Math.min(p.min,p.max),hi=Math.max(p.min,p.max);
     return `<div class="m"><div class="mt"><span><strong>${p.name}</strong>${info(p.name,'x'+i)}</span><em>${pts.toFixed(1)} of ${p.w} pts</em></div>
       <div class="ex" id="x${i}" hidden>${AB[i].t.map(t=>{const c=t.indexOf(':');return `<p><strong>${t.slice(0,c+1)}</strong>${t.slice(c+1)}</p>`}).join('')}</div>
       <div class="val${v<0&&p.w>10?' neg':''}">${fmtR(v,p.fmt)}</div>
       <div class="track" aria-label="${pts.toFixed(1)} of ${p.w} points"><div class="fill" style="width:max(6px,${(pts/p.w*100).toFixed(1)}%);background:${COL[band(pc[i]*100)]}"></div></div>
-      <div class="scale"><span>0 pts at ${fmtR(p.min,p.fmt)}</span><span>full at ${fmtR(p.max,p.fmt)}</span></div></div>`}).join('');
+      <div class="scale"><span>0 pts at ${fmtR(p.min,p.fmt)}</span><span>full at ${fmtR(p.max,p.fmt)}</span></div>${small?'<p class="szn">This scale is lower than the usual 2.0% to 32.0% because of the population. <a href="#standard">Why</a></p>':''}</div>`}).join('');
   const dl=a=>'<dl>'+a.map(([k,v])=>{const t=TERMS[k],id='t'+k.replace(/\W/g,'');return `<dt>${k}${t?info(k,id):''}</dt><dd${String(v)[0]==='−'?' class="neg"':''}>${esc(v)}</dd>${t?`<dd class="ex" id="${id}" hidden>${t}</dd>`:''}`}).join('')+'</dl>';
   $('dbody').innerHTML=yearBar(e,e.fy)+`
     <div class="dhead"><div><h2>${esc(e.name)}</h2>
       <div class="meta">${esc(e.st)} · ${esc(e.cat)}${e.pop?' · population '+e.pop.toLocaleString('en-US'):''} · fiscal year ended ${esc(e.fye)}</div>${chg(e)?`<p class="meta">${chg(e).d?`Score ${chg(e).d>0?'up':'down'} ${Math.abs(chg(e).d).toFixed(1)} from`:'Same score as'} fiscal year ${chg(e).y}</p>`:''}${E[e.id].fy!==e.fy?`<p class="meta">This is an older score. The newest is for fiscal year ${E[e.id].fy}.</p>`:''}${e.newer?`<p class="meta">A fiscal year ${e.newer} report is available but has not been scored yet.</p>`:''}<p class="rep" id="rep" hidden></p></div>
-      <div class="big ${b}" style="background:${COL[b]}"><div><b>${e.score.toFixed(1)}</b><span>${BANDNAME[b]}</span><br><span>FY ${e.fy}</span></div></div><p class="gist">${gist(pc,AB)}</p></div>
+      <div class="big ${b}" style="background:${COL[b]}"><div><b>${e.score.toFixed(1)}</b><span>${BANDNAME[b]}</span><br><span>FY ${e.fy}</span></div></div><p class="gist">${gist(pc,AB)}</p>${peers(e)}</div>
     ${e.alt?`<div class="altbox" role="note"><strong>${ALT[e.alt].h}</strong><p>${ALT[e.alt].t} <a href="#method" style="color:inherit">How it works</a></p></div>`:''}
     ${e.una?`<div class="altbox" role="note"><strong>${e.una==='draft'?'This score is based on a draft report':'This score is based on unaudited data'}</strong><p>${UNA[e.una]||UNA.none} ${e.una==='draft'?'':'The figures may change once an audit is complete.'}</p></div>`:''}
     <div class="grid2">
@@ -568,7 +584,7 @@ $('fy').addEventListener('change',async ev=>{const v=ev.target.value;if(v&&!HIST
 $('bands').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;on[t.dataset.b]=!on[t.dataset.b];t.setAttribute('aria-pressed',on[t.dataset.b]);refresh()});
 $('altchip').addEventListener('click',ev=>{alt=!alt;ev.currentTarget.setAttribute('aria-pressed',alt);refresh()});
 const mrow=(n,p,q)=>{const v=k=>fmtR(p[k],p.fmt)+(q?`<br><span class="nj">New Jersey: ${fmtR(q[k],q.fmt)}</span>`:'');return `<tr style="cursor:default"><td>${n}</td><td class="n">${p.w}</td><td class="n">${v('min')}${p.min>p.max?'<br><span class="nj">at or above</span>':''}</td><td class="n">${v('max')}</td></tr>`},mtot=a=>`<tr class="mtot" style="cursor:default"><td>Total</td><td class="n">${a.reduce((x,p)=>x+p.w,0)}</td><td class="n"></td><td class="n"></td></tr>`;
-$('srows').innerHTML=['Government-wide unrestricted net position divided by expenses','Government-wide long-term liabilities divided by revenue','Unrestricted General Fund balance divided by General Fund expenditures','Home value change, one year','Employment change, one year'].map((n,k)=>mrow(n,P[k])).join('')+mtot(P);
+$('srows').innerHTML=['Government-wide unrestricted net position divided by expenses','Government-wide long-term liabilities divided by revenue','Unrestricted General Fund balance divided by General Fund expenditures','Home value change, one year','Employment change, one year'].map((n,k)=>k===2?mrow(n,P[k]).replace('2.0%','2.0%<br><span class="nj">1.0% from 1,000,000 people</span>').replace('32.0%','32.0%<br><span class="nj">16.0% from 1,000,000 people</span>'):mrow(n,P[k])).join('')+mtot(P);
 $('mrows').innerHTML=mrow('Liabilities compared with revenue',PA.KS[0])+mrow('Fund balance compared with spending',PA.KS[1])+mrow('Home value change, one year<br><span class="nj">New Jersey: taxable property value change, 2022 to 2025</span>',PA.KS[2],PA.NJ[2])+mrow('Employment change, one year',PA.KS[3])+mtot(PA.KS);
 $('sort').addEventListener('change',ev=>{so=+ev.target.value;list()});
 $('heads').addEventListener('click',ev=>{const t=ev.target.closest('th');if(!t||!t.dataset.k)return;const k=t.dataset.k;so=SORTS.findIndex(s=>s[0]===k&&s[1]===(SORTS[so][0]===k?-SORTS[so][1]:k==='pop'||k==='chg'?-1:1));list()});

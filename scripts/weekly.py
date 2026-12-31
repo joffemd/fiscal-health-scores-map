@@ -10,7 +10,7 @@ renamed file is not read twice. Needs pdftotext and the Python package openpyxl.
 import sys,os
 if not sys.flags.utf8_mode:
     import subprocess; sys.exit(subprocess.call([sys.executable,'-X','utf8',*sys.argv]))
-import argparse,copy,csv,datetime,gzip,json,re,shutil,subprocess,urllib.request,collections as C
+import argparse,copy,csv,datetime,gzip,json,math,re,shutil,subprocess,urllib.request,collections as C
 from multiprocessing import Pool
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(HERE,'extract'))
 def tool(name,*places):
@@ -133,9 +133,12 @@ def jobs(need):
 
 # ---------- scoring ----------
 PRM=[(20,-.2,1),(30,2.5,.5),(30,.02,.32),(10,-.07,.03),(10,-.1,0)]
-def score(v,hv,em):
+BIG=(250000,1000000,.5)   # General Fund reserves: the scale is full size up to 250,000 people and half size from 1,000,000 (GFOA: the largest governments may need less)
+def size(pop):
+    a,b,f=BIG; return 1. if not pop or pop<=a else max(f,1-(1-f)*math.log(pop/a)/math.log(b/a))
+def score(v,hv,em,pop):
     rt=[v['unp']/v['exp'],v['ltl']/v['rev'],(v['asg']+v['una']+(v.get('com') or 0))/v['gfx'],hv[1]/hv[0]-1,em[1]/em[0]-1]
-    pt=[min(max(0,(q-lo)/((hi-lo)/w)),w) for q,(w,lo,hi) in zip(rt,PRM)]
+    pt=[min(max(0,(q-lo)/((hi-lo)/w)),w) for q,(w,lo,hi) in zip(rt[:2]+[rt[2]/size(pop)]+rt[3:],PRM)]
     return rt,pt,round(sum(pt),1)
 def prepare(rows,G,CO):
     """add population, place, home values and jobs. Returns ready rows and [(row, reason)]"""
@@ -150,7 +153,7 @@ def prepare(rows,G,CO):
         em=J.get((g['fips'],m)); loc=g.get('loc') or c.get('loc')
         w=[n for n,x in (('home values',hv),('county jobs',em),('a map position',loc),('a population',g['pop'])) if not x]
         if w: held.append((r,'figures are ready, but there is no '+' or '.join(w))); continue
-        rt,pt,sc=score(r['v'],hv,em); ok.append(dict(r,g=g,hv=hv,src=src,em=em,loc=loc,approx=not g.get('loc') and g['type']!='County',rt=rt,pt=pt,score=sc))
+        rt,pt,sc=score(r['v'],hv,em,g['pop']); ok.append(dict(r,g=g,hv=hv,src=src,em=em,loc=loc,approx=not g.get('loc') and g['type']!='County',rt=rt,pt=pt,score=sc))
     return ok,held
 def add(rows):
     import openpyxl
@@ -159,7 +162,7 @@ def add(rows):
     while ws.cell(F0,1).value is None: F0-=1
     T0=max(F0,5)   # row 5 of a new year's sheet holds the formulas and no government yet
     if F0<5: F0=4
-    P=wb['Parameters']; prm=[tuple(P.cell(r,c).value for c in(2,3,4)) for r in range(4,9)]; assert all(abs(a-b)<1e-9 for x,y in zip(prm,PRM) for a,b in zip(x,y)),'the workbook parameters differ from PRM in weekly.py'
+    P=wb['Parameters']; prm=[tuple(P.cell(r,c).value for c in(2,3,4)) for r in range(4,9)]; assert all(abs(a-b)<1e-9 for x,y in zip(prm,PRM) for a,b in zip(x,y)),'the workbook parameters differ from PRM in weekly.py'; assert tuple(P.cell(r,2).value for r in(14,15,16))==BIG,'the size scale in the workbook differs from BIG in weekly.py'
     k=F0; added=[]
     for r in sorted(rows,key=lambda r:(r['g']['st'],r['g']['name'])):
         g=r['g']
