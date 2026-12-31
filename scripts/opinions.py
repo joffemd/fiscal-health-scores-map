@@ -6,7 +6,7 @@ Run it after links.py. It looks in each linked report for an independent auditor
 data/opinion_check.json, so later runs read only new reports. With --save it sets "una" in entities.json, which makes the site show a
 note: "label" if the report calls its own statements unaudited or only compiled, "none" if it has no auditor's opinion.
 "look" means that no opinion was found in the text but some pages are pictures, so the opinion may be on one of them. Those get no
-note until a person looks and changes the answer in data/opinion_check.json to "opinion (by hand)", "none (by hand)" or "label (by hand)"."""
+note until a person looks and changes the answer in data/opinion_check.json to "opinion (by hand)", "none (by hand)", "label (by hand)" or "draft (by hand)" (a report marked as a draft)."""
 import sys,os
 if not sys.flags.utf8_mode:
     import subprocess; sys.exit(subprocess.call([sys.executable,'-X','utf8',*sys.argv]))
@@ -32,7 +32,7 @@ def check(a):
     except Exception as e: return k,'look'
 def main():
     ap=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument('archive'); ap.add_argument('--save',action='store_true'); ap.add_argument('--minutes',type=float,default=600); ap.add_argument('--jobs',type=int,default=max(1,(os.cpu_count() or 2)-1)); a=ap.parse_args()
-    cp=w.D('data','opinion_check.json'); old=w.rj('data/opinion_check.json') if os.path.exists(cp) else {}; L=w.rj('report_links.json')['files']; t0=time.time()
+    cp=w.D('data',w.per('opinion_check.json')); old=w.rj('data/'+w.per('opinion_check.json')) if os.path.exists(cp) else {}; L=w.rj(w.per('report_links.json'))['files']; t0=time.time()
     done={k:v for k,v in old.items() if L.get(k)==v[0]}; todo=[(k,os.path.join(a.archive,'General Purpose',k[:2],f)) for k,f in L.items() if k not in done]; print('to check:',len(todo),flush=True)
     def keep():
         with open(cp,'w',encoding='utf-8',newline='\n') as o: o.write('{\n'+',\n'.join(json.dumps(k,ensure_ascii=False)+':'+json.dumps(v,ensure_ascii=False) for k,v in sorted(done.items()))+'\n}\n')
@@ -43,10 +43,10 @@ def main():
             if time.time()-t0>a.minutes*60: pool.terminate(); break
     keep(); print(dict(C.Counter(v[1] for v in done.values()))); print('look at by hand:',[k for k,v in done.items() if v[1]=='look'][:60])
     if a.save:
-        E=w.rj('entities.json')
+        E=w.rj(w.STORE)
         for e in E:
             r=(done.get(f"{e['st']}|{e['name']}") or ['',''])[1].split(' ')[0]; e.pop('una',None)
-            if r in('label','none'): e['una']=r
-        with open(w.D('entities.json'),'w',encoding='utf-8',newline='\n') as o: o.write('[\n'+',\n'.join(json.dumps(e,separators=(',',':')) for e in E)+'\n]\n')
+            if r in('label','none','draft'): e['una']=r
+        w.save(E)
         print('marked unaudited:',sum('una' in e for e in E))
 if __name__=='__main__': main()

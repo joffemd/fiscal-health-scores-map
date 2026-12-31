@@ -11,6 +11,10 @@ These instructions are for Claude Code running on Marc's Windows laptop, after t
 - LibreOffice is optional. With it, the script recalculates the workbook and checks that every workbook score equals the map score. Without it, the workbook calculates when it is opened in Excel, and that check is skipped.
 - Internet access to `api.bls.gov` for county employment not already in `data/county_jobs.csv`.
 
+## Fiscal years
+
+The commands below work on fiscal year 2025. For another year add `--year 2026` right after the script's name and give that year's archive, for example `python scripts/weekly.py --year 2026 "C:\Users\joffe\OneDrive\ACFR_2026" --save`. Files of other years carry the year in their names (`report_links_2026.json`, `weekly_report_2026.md`). Every save rebuilds `entities.json` with each government's newest scored year. After scoring a later year, run `python scripts/compare.py --year 2026` and read the large changes by hand. The report button for a year works only after its General Purpose folder is shared and the link is added to `SHARES` in `scripts/links.py`. The reviewer page still works on the FY2025 records.
+
 ## Steps
 
 1. Recheck the Federal Audit Clearinghouse and the state repositories for reports that arrived since last week. In PowerShell:

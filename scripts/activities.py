@@ -8,6 +8,8 @@ position. It prints a government when the published figures differ, with the pag
 include special and extraordinary items when the report shows them outside general revenues, and this reading leaves them out.
 TEXT_FOLDER holds one .txt.gz per report. It changes nothing."""
 import re,gzip,os,json,sys
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'extract'))
+from fy import STORE,per
 from concurrent.futures import ProcessPoolExecutor
 CS=[]   # text folders, from the command line
 def fix(l):
@@ -91,8 +93,8 @@ def job(a):
     CS[:]=a[1]; return settle(a[0])
 def main():
     if len(sys.argv)<2: sys.exit(__doc__)
-    ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J=lambda n: json.load(open(os.path.join(ROOT,n),encoding='utf-8')); F=J('report_links.json')['files']
-    E=[e for e in J('entities.json') if not e.get('alt') and e['st']+'|'+e['name'] in F]; ok=no=0; bad=[]
+    ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J=lambda n: json.load(open(os.path.join(ROOT,n),encoding='utf-8')); F=J(per('report_links.json'))['files']
+    E=[e for e in J(STORE) if not e.get('alt') and e['st']+'|'+e['name'] in F]; ok=no=0; bad=[]
     with ProcessPoolExecutor(max(1,(os.cpu_count() or 4)-3)) as p:
         for e,r in zip(E,p.map(job,[(F[e['st']+'|'+e['name']],sys.argv[1:]) for e in E],chunksize=20)):
             if not r or 'gen' not in r[5]: no+=1; continue

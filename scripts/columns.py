@@ -8,6 +8,8 @@ one column (governmental activities without business-type activities) or the sum
 Fund balance is stored as zero. A flag is a reason to look at the page, not proof of an error: a component unit may sit beside the
 primary government, and a few balances really are zero. TEXT_FOLDER holds one .txt.gz per report. It changes nothing."""
 import sys,os,re,json,gzip
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'extract'))
+from fy import STORE,per
 from concurrent.futures import ProcessPoolExecutor
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def nums(l):
@@ -36,8 +38,8 @@ def one(a):
     return nm,sorted(out)
 def main():
     if len(sys.argv)<2: sys.exit(__doc__)
-    J=lambda n: json.load(open(os.path.join(ROOT,n),encoding='utf-8')); F=J('report_links.json')['files']; Q=[]
-    for e in J('entities.json'):
+    J=lambda n: json.load(open(os.path.join(ROOT,n),encoding='utf-8')); F=J(per('report_links.json'))['files']; Q=[]
+    for e in J(STORE):
         k=e['st']+'|'+e['name']; i=e['inp']
         if e.get('alt') or k not in F: continue
         Q.append((e['st']+' '+e['name'],F[k],i['Unrestricted net position'],i['Gov-wide revenues']-i['Gov-wide expenses'],i['Total long-term liabilities'],(i['GF assigned'] or 0) or (i['GF unassigned'] or 0) or (i.get('GF committed') or 0),sys.argv[1:]))

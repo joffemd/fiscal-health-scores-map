@@ -4,8 +4,9 @@ import sys,os,re,json,subprocess,tempfile,collections as C
 from multiprocessing import Pool
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from filenames import *
-import gzip,statements,liabilities,simple,third
+import gzip,statements,liabilities,simple,third,facing
 from tidy import tidy,spaced
+from fy import Y,STORE
 TEXT=[d for d in os.environ.get('REPORT_TEXT','').split(';') if d]   # optional folders of saved text (NAME.txt.gz); one whose name starts with ocr holds text recognition
 PDFTOTEXT=os.environ.get('PDFTOTEXT','pdftotext')
 K=('unp','exp','rev','ltl','gfx','asg','una','com')
@@ -109,7 +110,7 @@ def one(a):
         x=tidy(x); open(t,'w',encoding='utf-8').write(x)
         pg=x.split('\f'); r['c']=len(x); r['pg']=len(pg)
         if len(x)<8000 or len(x)/max(len(pg),1)<150: r['s']='scan'; r['cov']=re.sub(r'\s+',' ',x)[:200]; return r
-        r['aud']=bool(re.search(r'independent\s+auditor|auditor.{0,3}s\s+report|we\s+have\s+audited',x,re.I)); r['d25']=C.Counter(m.lower() for m in re.findall(r'\b((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+(?:28|29|30|31)),?\s*2025\b',x,re.I)).most_common(3); r['stm']=sum(1 for q in pg if len(re.findall(r'\d,\d{3}',q))>=15 and re.search(r'balance\s+sheet|statements?\s+of\s+(net\s+position|assets|revenues|cash\s+receipts)|combined\s+statement',q[:900],re.I))
+        r['aud']=bool(re.search(r'independent\s+auditor|auditor.{0,3}s\s+report|we\s+have\s+audited',x,re.I)); r['d25']=C.Counter(m.lower() for m in re.findall(r'\b((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+(?:28|29|30|31)),?\s*'+Y+r'\b',x,re.I)).most_common(3); r['stm']=sum(1 for q in pg if len(re.findall(r'\d,\d{3}',q))>=15 and re.search(r'balance\s+sheet|statements?\s+of\s+(net\s+position|assets|revenues|cash\s+receipts)|combined\s+statement',q[:900],re.I))
         r['cov']=re.sub(r'\s+',' ',x)[:420]; low=x[:150000].lower()
         r['stc']=C.Counter({s:len(re.findall(r'\b'+v+r'\b',low)) for s,v in STN.items()}).most_common(3)
         if 'washington' in name.lower() and st!='WA': r['stc']=[q for q in r['stc'] if q[0]!='WA']   # Washington County is not the state
@@ -118,6 +119,8 @@ def one(a):
         r['alt']=alt(pg); r['part']=partial(x)
         try: r['T']=third.run(x)
         except Exception as e: r['T']={}
+        try: r['F']=facing.run(pg)
+        except Exception as e: r['F']=None
         r['cov']=cover(x,r['T'].get('pages') or ())
         try: o=statements.run(t)
         except Exception as e: r['s']='err '+repr(e)[:60]; return r
@@ -143,7 +146,7 @@ def one(a):
         r['so']=so[:9]
     return r
 def main(root,out):
-    E=json.load(open(REPO+'entities.json')); done=set()
+    E=json.load(open(REPO+STORE,encoding='utf-8')); done=set()
     for e in E:
         for u in find(e['st'],e['name'],e['region'])[:1]: done.add(u['pid'])
     have=set()

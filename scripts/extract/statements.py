@@ -1,5 +1,6 @@
 """Read the seven financial inputs from the text of an ACFR (pdftotext -layout) and tie them to statement totals."""
 import re,sys,json
+from fy import Y,Z
 NUM=re.compile(r'(?<![\w.,/])(\$?\s?\(?\s?\$?\s?-?\d{1,3}(?:,\s?\d{3})+(?:\.\d\d?)?\s?\)?|\$?\s?\(?\$?-?\d+(?:\.\d\d)?\)?|\$?\s?[-–—]{1,3})(?=\s|$|\$)')
 def toks(line):
     out=[]
@@ -70,7 +71,7 @@ def snp_(pages,strict):
         if BAD.search(h) or re.search(r'activities\s*$',h.split('\n')[0],re.I) and 0: continue
         if isnarr(p): continue
         if re.search(r'management.{0,3}s\s+discussion|assets\s+exceeded|as noted earlier|financial analysis',head(p,8),re.I) or re.search(r'(city|county|town|village|case of).{0,40}assets\s+exceeded',re.sub(r'\s+',' ',p),re.I): continue
-        if re.search(r'highlights|table a-|dollar change|percent',head(p,12),re.I) or (re.search('2024',head(p,12)) and re.search('change|governmental activities.*total',head(p,12),re.I) and re.search(r'2025\s+2024|2024\s+2025',head(p,14))) or len(re.sub(r'\s+',' ',lines(p)[0]))>110: continue
+        if re.search(r'highlights|table a-|dollar change|percent',head(p,12),re.I) or (re.search(Z,head(p,12)) and re.search('change|governmental activities.*total',head(p,12),re.I) and re.search(Y+r'\s+'+Z+'|'+Z+r'\s+'+Y,head(p,14))) or len(re.sub(r'\s+',' ',lines(p)[0]))>110: continue
         if strict and re.search(r'\bfunds?\b|\bauthority\b.*\bauthority\b|water|sewer',head(p,11),re.I) : continue
         for w in (1,2,3):
             if i+w>len(pages): break

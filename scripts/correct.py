@@ -28,7 +28,7 @@ def rescore(e):
     rt={'KS':lambda:[z('debt','pen','comp')/i['rec'],i['uc']/i['gfx'],i['hv1']/i['hv0']-1],'CB':lambda:[z('debt','pen','opeb','comp')/i['rev'],i['fb']/i['gfx'],i['hv1']/i['hv0']-1],'NJ':lambda:[z('nd','pen','opeb','comp')/i['rev'],i['fb']/i['spend'],i['ev1']/i['ev0']-1]}[a]()+[i['e1']/i['e0']-1]
     rt=[round(x,8) for x in rt]; pt=[round(min(max(0,(q-lo)/((hi-lo)/wt)),wt),6) for q,(wt,lo,hi) in zip(rt,ALTN if a=='NJ' else ALTP)]; return rt,pt,round(sum(pt),1)
 def main():
-    a=[x for x in sys.argv[1:] if x!='--save']; save='--save' in sys.argv; Q=json.load(open(a[0],encoding='utf-8')); E=w.rj('entities.json'); n0=len(E); X=w.D('data','FY2025_Fiscal_Health_Scores.xlsx'); wb=openpyxl.load_workbook(X)
+    a=[x for x in sys.argv[1:] if x!='--save']; save='--save' in sys.argv; Q=json.load(open(a[0],encoding='utf-8')); E=w.rj(w.STORE); n0=len(E); X=w.D('data',w.BOOK); wb=openpyxl.load_workbook(X)
     G,CO=w.reference(); day=w.NICE; cor=wb['Corrections']; aud=wb['Audit']
     MN=lambda q:w.MO.index(ent(q)['fye'].split()[0])
     def note(e,s,r,H,x):
@@ -51,11 +51,11 @@ def main():
         if q.get('fye'):
             d=datetime.date.fromisoformat(q['fye']); m=d.month; g=next(g for g in G.values() if g['st']==e['st'] and g['name']==e['name'] and g['region']==e['region']) if any(g['st']==e['st'] and g['name']==e['name'] for g in G.values()) else None
             c=CO.get((e['st'],e['region'])) or {}; h=(g or {}).get('hv') or c.get('hv'); fips=(g or {}).get('fips') or q['fips']; j=w.jobs([(fips,m)])[(fips,m)]; assert h and h[m-1] and h[m+11],'no home values'
-            new|={'ZHVI start':h[m-1],'ZHVI end':h[m+11],'Employment start':j[0],'Employment end':j[1]}; e.pop('own_jobs',None); mon=f'{w.MO[m][:3]} 2024 to {w.MO[m][:3]} 2025'
-            for k,x in (('Fiscal year end',f'{w.MO[m]} {d.day}, 2025'),('FYE month',f'2025-{m:02d}'),('Change months',mon)):
+            new|={'ZHVI start':h[m-1],'ZHVI end':h[m+11],'Employment start':j[0],'Employment end':j[1]}; e.pop('own_jobs',None); mon=f'{w.MO[m][:3]} {w.Z} to {w.MO[m][:3]} {w.Y}'
+            for k,x in (('Fiscal year end',f'{w.MO[m]} {d.day}, {w.Y}'),('FYE month',f'{w.Y}-{m:02d}'),('Change months',mon)):
                 if k in H: s.cell(r,H[k]).value=x
             for k in ('fye','months'):
-                if k in e: e[k]={'fye':f'{w.MO[m]} {d.day}, 2025','months':mon}[k]
+                if k in e: e[k]={'fye':f'{w.MO[m]} {d.day}, {w.Y}','months':mon}[k]
         for k,x in new.items():
             if e['inp'][k] is None or abs(e['inp'][k]-x)>.5: ch.append((k,e['inp'][k],x)); e['inp'][k]=x; s.cell(r,H[k]).value=x
         i=e['inp']; v={k:i[w.INP[k]] for k in w.K}; rt,pt,sc=w.score(v,(i['ZHVI start'],i['ZHVI end']),(i['Employment start'],i['Employment end']))
@@ -107,6 +107,5 @@ def main():
     for i,e in enumerate(E): e['id']=i
     if not save: print('Look only: nothing was changed.'); return
     wb.save(X); w.recalc(X,E)
-    with open(w.D('entities.json'),'w',encoding='utf-8',newline='\n') as o: o.write('[\n'+',\n'.join(json.dumps(e,separators=(',',':')) for e in E)+'\n]\n')
-    w.counts(n0,E); print('saved',n0,'->',len(E))
+    w.save(E); print('saved',n0,'->',len(E))
 if __name__=='__main__': main()

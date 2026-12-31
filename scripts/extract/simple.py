@@ -2,6 +2,7 @@
 import re,os,sys,json,collections as C
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import liabilities
+from fy import Y
 NUM=re.compile(r'\(?\s?\$?\s?\(?-?\d{1,3}(?:\s?,\s?\d{3})+(?:\.\d\d)?\)?|\(?-?\d+(?:\.\d\d)?\)?|(?<=\s)[-–—]+(?=\s|$)')
 def split(l):
     """label, [(value,end)]"""
@@ -147,7 +148,7 @@ def run(f):
             if re.match('totalexpenditures|totalcurrentexpenditures$',q) and x is None: x=abs(r[0][0])
             if re.match('totalrevenues?|total$|totaloperatingrevenue',q) and R is None: R=r[0][0]
             if re.match('(excess|revenuesover|deficiency|over)',q) and X is None: X=r[0][0]
-            if re.match('fundbalances?.*|.*endofyear|ending|.*end(of)?|.*2025',q) and tf is not None and abs(r[0][0]-tf)<=2: ok=True
+            if re.match('fundbalances?.*|.*endofyear|ending|.*end(of)?|.*'+Y,q) and tf is not None and abs(r[0][0]-tf)<=2: ok=True
             if q.startswith('total') and R is not None and r[0][0]!=R: Tt.append(abs(r[0][0]))
         if not x and ok and R and X is not None:
             z=[y for y in Tt if abs(R-y-X)<=2 and y>0]; x=z[0] if z else None

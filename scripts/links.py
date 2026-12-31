@@ -16,8 +16,9 @@ from multiprocessing import Pool
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import weekly as w
 # The view-only OneDrive share of the General Purpose folder, and that folder's path. If the share is replaced, change SHARE and run again.
-SHARE='https://1drv.ms/f/c/d5650a072ef63a6f/IgCszl9i9TSYTJmS3BA-mRmvAcyzALAaCxGXmOjIaQnNMUs?e=9nBh4W'
-FOLDER='/personal/d5650a072ef63a6f/Documents/ACFR_2025/General Purpose'
+SHARES={2025:'https://1drv.ms/f/c/d5650a072ef63a6f/IgCszl9i9TSYTJmS3BA-mRmvAcyzALAaCxGXmOjIaQnNMUs?e=9nBh4W'}   # add a year when its General Purpose folder is shared by link; until then its reports get no button
+SHARE=SHARES.get(w.FY,'')
+FOLDER='/personal/d5650a072ef63a6f/Documents/ACFR_'+w.Y+'/General Purpose'
 SKIP={'e0','e1','hv0','hv1','ev0','ev1','coll','psrc','Employment start','Employment end','ZHVI start','ZHVI end','Gov-wide revenues','Total long-term liabilities'}
 def text(p,a=None,b=None):
     try: return subprocess.run([w.PDF,'-layout','-enc','UTF-8',*(['-f',str(a),'-l',str(b)] if a else []),p,'-'],capture_output=True,timeout=120).stdout.decode('utf-8','ignore')
@@ -66,13 +67,13 @@ NOT=re.compile(r'school|college|hospital|medical|library|housing|water|sewer|fir
 def sq(x): return re.sub(r'\W','',x.lower())
 def unit(f):
     """Census units a file name could mean, read the same way as weekly.py"""
-    st=f[:2]; f1=re.sub(r'\s*\(Report \d+\)|(?<=2025) \(\d\) 2025(?=\.pdf)','',f); s,n=w.clean(f1); q=re.match(r'^(.+?) \(([^)]*?(?:County|Parish|Region))\)',f1[3:]); m=re.match(r'^(.*\b(?:township|town|city|village)\b),\s*(.+ county)$',n,re.I)
+    st=f[:2]; f1=re.sub(r'\s*\(Report \d+\)|(?<='+w.Y+r') \(\d\) '+w.Y+r'(?=\.pdf)','',f); s,n=w.clean(f1); q=re.match(r'^(.+?) \(([^)]*?(?:County|Parish|Region))\)',f1[3:]); m=re.match(r'^(.*\b(?:township|town|city|village)\b),\s*(.+ county)$',n,re.I)
     return w.find(st,q[1],q[2]) if q else w.find(s,m[1],m[2]) if m else w.find(s,n)
 def main():
     ap=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument('archive'); ap.add_argument('--minutes',type=float,default=600); ap.add_argument('--again',action='store_true'); ap.add_argument('--jobs',type=int,default=max(1,(os.cpu_count() or 2)-1)); a=ap.parse_args()
     if not w.PDF: sys.exit('pdftotext was not found. See WEEKLY.md')
-    t0=time.time(); E=w.rj('entities.json'); P=w.D('report_links.json')
-    cp=w.D('data','link_check.json'); done=json.load(open(cp,encoding='utf-8')) if os.path.exists(cp) and not a.again else {}
+    t0=time.time(); E=w.rj(w.STORE); P=w.D(w.per('report_links.json'))
+    cp=w.D('data',w.per('link_check.json')); done=json.load(open(cp,encoding='utf-8')) if os.path.exists(cp) and not a.again else {}
     root=os.path.join(a.archive,'General Purpose'); F={st:[f for f in os.listdir(os.path.join(root,st)) if f.lower().endswith('.pdf')] for st in sorted(os.listdir(root)) if os.path.isdir(os.path.join(root,st))}
     BY=C.defaultdict(list)
     for st,L in F.items():
@@ -85,7 +86,7 @@ def main():
         if r and r[0] and r[0] in have: continue
         m=re.search(r'\b'+e['st']+r' [^/;:]*?\.pdf',str(e['notes'])+' '+str(e['pages'])); named=m[0] if m else None
         z=w.find(e['st'],e['name'],e['region'])[:1]; base=re.sub(r' \(.*','',e['name'])
-        c=[named,f"{e['st']} {e['name']} 2025.pdf",f"{e['st']} {base} 2025.pdf",f"{e['st']} {base} ({e['region']}) 2025.pdf",f"{e['st']} {base} County 2025.pdf",f"{e['st']} City of {base} 2025.pdf"]+(BY[z[0]['pid']] if z else [])
+        c=[named,f"{e['st']} {e['name']} {w.Y}.pdf",f"{e['st']} {base} {w.Y}.pdf",f"{e['st']} {base} ({e['region']}) {w.Y}.pdf",f"{e['st']} {base} County {w.Y}.pdf",f"{e['st']} City of {base} {w.Y}.pdf"]+(BY[z[0]['pid']] if z else [])
         k=sq(re.sub(r' (County|Township|Parish|Borough|Town|Village)$','',base)); near=sorted((f for f in have if len(k)>3 and k in sq(f[3:]) and not NOT.search(f)),key=len)
         c=[f for f in dict.fromkeys(c+near) if f in have][:8]
         if r and r[1]==len(c) and not r[0]: continue
@@ -95,7 +96,7 @@ def main():
     jobs.sort(key=lambda j:len(j[5])>0)   # governments without a candidate file finish at once
     print('to check:',len(jobs),flush=True); n=0
     def save():
-        with open(w.D('data','reports_needed.csv'),'w',encoding='utf-8-sig',newline='') as o:
+        with open(w.D('data',w.per('reports_needed.csv')),'w',encoding='utf-8-sig',newline='') as o:
             q=csv.writer(o); q.writerow(['State','Government','Type','Population','Problem'])
             for e in sorted(E,key=lambda e:-(e['pop'] or 0)):
                 r=done.get(f"{e['st']}|{e['name']}")

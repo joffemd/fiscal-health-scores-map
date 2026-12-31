@@ -1,5 +1,6 @@
 """Rebuild long-term liabilities by sorting every liability line and requiring the lines to add to total liabilities."""
 import re,json,os,sys,collections as C
+from fy import Y,Z
 _C={}
 def T(f):
     if f not in _C: _C.clear(); _C[f]=open(f,encoding='utf-8',errors='ignore').read().split('\f')
@@ -183,8 +184,8 @@ def run(f,unp=None):
         else: r=solve(L,al=os.path.basename(f).startswith('AL '))
         if not r: continue
         if not re.search(r'accompanying|integral part|notes to|see (independent|note)',t[i]+(t[i+1] if i+1<len(t) else ''),re.I) and sum(1 for a in r['cls'] if a[2])<8: continue
-        if sum(1 for a in r['cls'] if a[2])<4 and re.search(r'\b2024\b.*\b2025\b|\b2025\b.*\b2024\b|table\s+\d|million',t[i],re.I): continue
-        if re.search(r'long.?term liab',' '.join(a[1] for a in r['cls']),re.I) and sum(1 for a in r['cls'] if a[2])<=4 and re.search(r'2024',t[i]): continue
+        if sum(1 for a in r['cls'] if a[2])<4 and re.search(r'\b'+Z+r'\b.*\b'+Y+r'\b|\b'+Y+r'\b.*\b'+Z+r'\b|table\s+\d|million',t[i],re.I): continue
+        if re.search(r'long.?term liab',' '.join(a[1] for a in r['cls']),re.I) and sum(1 for a in r['cls'] if a[2])<=4 and re.search(Z,t[i]): continue
         k=1
         if unp is not None:
             u=f"{abs(int(unp)):,}"; u2=f"{abs(round(unp/1000)):,}"

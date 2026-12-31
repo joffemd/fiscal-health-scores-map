@@ -8,7 +8,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0]=[
 def main():
     if len(sys.argv)<2: sys.exit(__doc__)
     import correct as c
-    L=json.load(open(os.path.join(ROOT,'entities.json'),encoding='utf-8')); E={(e['st'],e['name'],e['region']):e for e in L}; bad=[]; seen=set(); err=0
+    L=json.load(open(os.path.join(ROOT,c.w.STORE),encoding='utf-8')); E={(e['st'],e['name'],e['region']):e for e in L}; bad=[]; seen=set(); err=0
     for e in L:
         if not e.get('alt'): e['inp'].setdefault('GF committed',0)
         s=c.rescore(e)[2]

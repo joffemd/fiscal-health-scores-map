@@ -1,10 +1,11 @@
-# Weekly update, December 29, 2026
+# Weekly update, December 30, 2026
 
 Saved.
 
-## Scored (1)
+## Scored (2)
 
-- Starr County, TX: 85.4 (population 66,587; TX Starr County 2025.pdf)
+- Magnolia, TX: 68.5 (population 6,506; TX Magnolia 2025.pdf)
+- Rusk, TX: 23.9 (population 5,553; TX Rusk 2025.pdf)
 
 ## Off the late filers list (0)
 
