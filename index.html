@@ -157,8 +157,10 @@ th[aria-sort=descending] button::after{content:" ↓"}
     <section id="standard">
       <h2>How the standard scoring system works</h2>
       <p>Governments that report under GAAP, the standard accounting rules, are scored on five indicators worth 100 points in total. Each indicator earns points on a straight line between the two values shown. The General Fund balance counts committed, assigned and unassigned portions, and leaves out restricted and non-spendable portions.</p>
-      <p><strong>Large governments may need smaller reserves.</strong> The Government Finance Officers Association (GFOA) recommends General Fund reserves of at least two months of revenue or spending, about 17%. That is the middle of our scale. <a href="https://www.gfoa.org/materials/fund-balance-guidelines-for-the-general-fund" style="color:inherit">GFOA adds</a> that much less may be enough for the largest governments, but gives no figure. We made this choice: above 250,000 people the scale slides down with population, and full points take 26% at 500,000 people and 20% from 1,000,000 people.</p>
+      <p><strong>Large governments may need smaller reserves.</strong> The Government Finance Officers Association (GFOA) recommends General Fund reserves of at least two months of revenue or spending, about 17%. That is the middle of our scale. <a href="https://www.gfoa.org/materials/fund-balance-guidelines-for-the-general-fund" style="color:inherit">GFOA adds</a> that much less may be enough for the largest governments, but gives no figure. The lower scales in the second table are our choice.</p>
       <div class="scroll"><table class="stack"><thead><tr><th>Indicator</th><th class="n">Points</th><th class="n">No points at or below</th><th class="n">Full points at</th></tr></thead><tbody id="srows"></tbody></table></div>
+      <h3 style="margin:26px 0 10px">General Fund reserve scale by population</h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>Population</th><th class="n">No points at or below</th><th class="n">Half points at</th><th class="n">Full points at</th></tr></thead><tbody id="rrows"></tbody></table></div>
     </section>
     <section id="method">
       <h2>Some governments use a different scoring system</h2>
@@ -248,9 +250,9 @@ const P=[
  {name:'GF reserves / GF expenditures',w:30,min:0.02,max:0.32,fmt:'pct'},
  {name:'Home value change',w:10,min:-0.07,max:0.03,fmt:'pct'},
  {name:'Employment change',w:10,min:-0.1,max:0,fmt:'pct'}];
-// General Fund reserves: the scale is full size up to 250,000 people and slides to 62.5% of that at 1,000,000 (the same rule as size() in scripts/weekly.py)
-const sizeF=n=>!n||n<=250000?1:Math.max(.625,1-.375*Math.log(n/250000)/Math.log(4));
-const scaleOf=(e,p,i)=>e.alt||i!==2?p:{...p,min:p.min*sizeF(e.pop),max:p.max*sizeF(e.pop)};
+// General Fund reserves: no points at, and full points at, by population (the same table as TIERS in scripts/weekly.py)
+const RT=[[0,.02,.32],[250001,.018,.29],[500001,.016,.26],[750001,.014,.23],[1000000,.012,.2]],reserve=n=>RT.filter(t=>(n||0)>=t[0]).pop();
+const scaleOf=(e,p,i)=>e.alt||i!==2?p:{...p,min:reserve(e.pop)[1],max:reserve(e.pop)[2]};
 const PA={
  KS:[{name:'Liabilities / total receipts',w:40,min:2.5,max:0.1,fmt:'x'},{name:'General Fund cash / General Fund spending',w:40,min:0.02,max:0.4,fmt:'pct'},P[3],P[4]],
  CB:[{name:'Liabilities / total revenue',w:40,min:2.5,max:0.1,fmt:'x'},{name:'General Fund balance / General Fund spending',w:40,min:0.02,max:0.4,fmt:'pct'},P[3],P[4]],
@@ -584,7 +586,8 @@ $('fy').addEventListener('change',async ev=>{const v=ev.target.value;if(v&&!HIST
 $('bands').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;on[t.dataset.b]=!on[t.dataset.b];t.setAttribute('aria-pressed',on[t.dataset.b]);refresh()});
 $('altchip').addEventListener('click',ev=>{alt=!alt;ev.currentTarget.setAttribute('aria-pressed',alt);refresh()});
 const mrow=(n,p,q)=>{const v=k=>fmtR(p[k],p.fmt)+(q?`<br><span class="nj">New Jersey: ${fmtR(q[k],q.fmt)}</span>`:'');return `<tr style="cursor:default"><td>${n}</td><td class="n">${p.w}</td><td class="n">${v('min')}${p.min>p.max?'<br><span class="nj">at or above</span>':''}</td><td class="n">${v('max')}</td></tr>`},mtot=a=>`<tr class="mtot" style="cursor:default"><td>Total</td><td class="n">${a.reduce((x,p)=>x+p.w,0)}</td><td class="n"></td><td class="n"></td></tr>`;
-$('srows').innerHTML=['Government-wide unrestricted net position divided by expenses','Government-wide long-term liabilities divided by revenue','Unrestricted General Fund balance divided by General Fund expenditures','Home value change, one year','Employment change, one year'].map((n,k)=>k===2?mrow(n,P[k]).replace('2.0%','2.0%<br><span class="nj">1.3% from 1,000,000 people</span>').replace('32.0%','32.0%<br><span class="nj">20.0% from 1,000,000 people</span>'):mrow(n,P[k])).join('')+mtot(P);
+$('srows').innerHTML=['Government-wide unrestricted net position divided by expenses','Government-wide long-term liabilities divided by revenue','Unrestricted General Fund balance divided by General Fund expenditures','Home value change, one year','Employment change, one year'].map((n,k)=>k===2?mrow(n,P[k]).replace('2.0%','2.0%<br><span class="nj">lower above 250,000 people</span>').replace('32.0%','32.0%<br><span class="nj">lower above 250,000 people</span>'):mrow(n,P[k])).join('')+mtot(P);
+$('rrows').innerHTML=RT.map((t,i)=>{const n=x=>x.toLocaleString('en-US'),u=RT[i+1]&&n(RT[i+1][0]-1);return `<tr style="cursor:default"><td>${!i?'Up to '+u:u?n(t[0])+' to '+u:n(t[0])+' or more'}</td>${[t[1],(t[1]+t[2])/2,t[2]].map(x=>`<td class="n">${fmtR(x,'pct')}</td>`).join('')}</tr>`}).join('');
 $('mrows').innerHTML=mrow('Liabilities compared with revenue',PA.KS[0])+mrow('Fund balance compared with spending',PA.KS[1])+mrow('Home value change, one year<br><span class="nj">New Jersey: taxable property value change, 2022 to 2025</span>',PA.KS[2],PA.NJ[2])+mrow('Employment change, one year',PA.KS[3])+mtot(PA.KS);
 $('sort').addEventListener('change',ev=>{so=+ev.target.value;list()});
 $('heads').addEventListener('click',ev=>{const t=ev.target.closest('th');if(!t||!t.dataset.k)return;const k=t.dataset.k;so=SORTS.findIndex(s=>s[0]===k&&s[1]===(SORTS[so][0]===k?-SORTS[so][1]:k==='pop'||k==='chg'?-1:1));list()});

@@ -133,12 +133,12 @@ def jobs(need):
 
 # ---------- scoring ----------
 PRM=[(20,-.2,1),(30,2.5,.5),(30,.02,.32),(10,-.07,.03),(10,-.1,0)]
-BIG=(250000,1000000,.625)   # General Fund reserves: the scale is full size up to 250,000 people and 62.5% of that from 1,000,000 (GFOA: the largest governments may need less)
-def size(pop):
-    a,b,f=BIG; return 1. if not pop or pop<=a else max(f,1-(1-f)*math.log(pop/a)/math.log(b/a))
+# General Fund reserves: no points at, and full points at, by population (GFOA: the largest governments may need less than two months)
+TIERS=((0,.02,.32),(250001,.018,.29),(500001,.016,.26),(750001,.014,.23),(1000000,.012,.20))
+def reserve(pop): return [t for t in TIERS if (pop or 0)>=t[0]][-1][1:]
 def score(v,hv,em,pop):
     rt=[v['unp']/v['exp'],v['ltl']/v['rev'],(v['asg']+v['una']+(v.get('com') or 0))/v['gfx'],hv[1]/hv[0]-1,em[1]/em[0]-1]
-    pt=[min(max(0,(q-lo)/((hi-lo)/w)),w) for q,(w,lo,hi) in zip(rt[:2]+[rt[2]/size(pop)]+rt[3:],PRM)]
+    pt=[min(max(0,(q-lo)/((hi-lo)/w)),w) for q,(w,lo,hi) in zip(rt,PRM[:2]+[(PRM[2][0],*reserve(pop))]+PRM[3:])]
     return rt,pt,round(sum(pt),1)
 def prepare(rows,G,CO):
     """add population, place, home values and jobs. Returns ready rows and [(row, reason)]"""
@@ -162,7 +162,7 @@ def add(rows):
     while ws.cell(F0,1).value is None: F0-=1
     T0=max(F0,5)   # row 5 of a new year's sheet holds the formulas and no government yet
     if F0<5: F0=4
-    P=wb['Parameters']; prm=[tuple(P.cell(r,c).value for c in(2,3,4)) for r in range(4,9)]; assert all(abs(a-b)<1e-9 for x,y in zip(prm,PRM) for a,b in zip(x,y)),'the workbook parameters differ from PRM in weekly.py'; assert tuple(P.cell(r,2).value for r in(14,15,16))==BIG,'the size scale in the workbook differs from BIG in weekly.py'
+    P=wb['Parameters']; prm=[tuple(P.cell(r,c).value for c in(2,3,4)) for r in range(4,9)]; assert all(abs(a-b)<1e-9 for x,y in zip(prm,PRM) for a,b in zip(x,y)),'the workbook parameters differ from PRM in weekly.py'; assert tuple(tuple(P.cell(r,c).value for c in(2,3,4)) for r in range(15,20))==TIERS,'the reserve scales in the workbook differ from TIERS in weekly.py'
     k=F0; added=[]
     for r in sorted(rows,key=lambda r:(r['g']['st'],r['g']['name'])):
         g=r['g']

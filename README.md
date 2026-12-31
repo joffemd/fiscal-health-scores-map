@@ -39,11 +39,21 @@ Five metrics, each scored linearly between a zero-point and a full-point value a
 |---|---|---|---|
 | Unrestricted net position / total expenses | 20 | −20% | 100% |
 | Long-term liabilities / total revenues | 30 | 2.5× | 0.5× |
-| General Fund committed + assigned + unassigned balance / GF expenditures | 30 | 2% (1.25% from 1,000,000 people) | 32% (20% from 1,000,000 people) |
+| General Fund committed + assigned + unassigned balance / GF expenditures | 30 | 2%, lower above 250,000 people | 32%, lower above 250,000 people |
 | One-year change in Zillow Home Value Index | 10 | −7% | +3% |
 | One-year change in BLS LAUS employment of the municipality, or of its county where BLS publishes no local figure | 10 | −10% | 0% |
 
-The General Fund scale depends on population. The Government Finance Officers Association recommends unrestricted reserves of at least two months of revenue or spending, about 17%, which is the middle of the scale. A footnote adds that much less may be appropriate for states and the largest governments, without a figure. The size of the scale here is a judgment: full up to 250,000 people, 62.5% of that from 1,000,000 people, and in between it slides evenly on a logarithmic scale, 1 − 0.375 × ln(population / 250,000) / ln 4. Both ends of the scale are multiplied by that size, so full points take 26% at 500,000 people and 20% from 1,000,000. `size()` in `scripts/weekly.py`, `sizeF()` in `index.html` and `reviewer.html`, and cells B14 to B16 of `Parameters` in each workbook hold the rule. Cash-basis scores do not use it. Adopted December 31, 2026: 131 scores changed (128 for FY2025 and 3 for FY2026), all upward; the workbook sheet `Reserve scale Dec 31 2026` lists them.
+The General Fund scale depends on population:
+
+| Population | 0 points at | Half points at | Full points at |
+|---|---|---|---|
+| Up to 250,000 | 2.0% | 17.0% | 32.0% |
+| 250,001 to 500,000 | 1.8% | 15.4% | 29.0% |
+| 500,001 to 750,000 | 1.6% | 13.8% | 26.0% |
+| 750,001 to 999,999 | 1.4% | 12.2% | 23.0% |
+| 1,000,000 or more | 1.2% | 10.6% | 20.0% |
+
+The Government Finance Officers Association recommends unrestricted reserves of at least two months of revenue or spending, about 17%, which is the middle of the first scale. A footnote adds that much less may be appropriate for states and the largest governments, without a figure, so the lower scales are a judgment. `TIERS` in `scripts/weekly.py`, `RT` in `index.html` and `reviewer.html`, and rows 15 to 19 of `Parameters` in each workbook hold the table and must agree. Cash-basis scores do not use it. Adopted December 31, 2026: 131 scores changed (128 for FY2025 and 3 for FY2026), all upward; the workbook sheet `Reserve scale Dec 31 2026` lists them.
 
 Financial data come from each government's ACFR for a fiscal year ending in 2025 (California from a supplied extraction file; others extracted from reports posted at acfrs.reason.org or the `ACFR_2025/General Purpose` archive). The smaller-cities sample was extracted by script and spot-reviewed, a lighter check than the large-city sample. The 93 "CSV additions" (`Additional Entities`) use financial inputs as supplied in `fiscal-health-inputs.csv` (cities and counties with every required field, a reported long-term liability total and a fiscal year ending in 2025); where that file overlapped hand-extracted entities its figures matched, except that its long-term liabilities ran about 5 to 8 percent lower. A further 233 CSV entities lacked a long-term liability total; for those, the 2025 ACFR was pulled from the acfrs.reason.org archive and long-term liabilities were computed by script as Statement of Net Position total liabilities less short-term payables (sheet `LTL Extracted`).
 
