@@ -16,7 +16,7 @@ from multiprocessing import Pool
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import weekly as w
 # The view-only OneDrive share of the General Purpose folder, and that folder's path. If the share is replaced, change SHARE and run again.
-SHARES={2025:'https://1drv.ms/f/c/d5650a072ef63a6f/IgCszl9i9TSYTJmS3BA-mRmvAcyzALAaCxGXmOjIaQnNMUs?e=9nBh4W'}   # add a year when its General Purpose folder is shared by link; until then its reports get no button
+SHARES={2025:'https://1drv.ms/f/c/d5650a072ef63a6f/IgCszl9i9TSYTJmS3BA-mRmvAcyzALAaCxGXmOjIaQnNMUs?e=9nBh4W',2026:'https://1drv.ms/f/c/d5650a072ef63a6f/IgCt_ux0U0z2Qqr8ZXpFAGiSAfLLPZYU6P2mwr0HudkKu18?e=v9AKpK'}   # add a year when its General Purpose folder is shared by link; until then its reports get no button
 SHARE=SHARES.get(w.FY,'')
 FOLDER='/personal/d5650a072ef63a6f/Documents/ACFR_'+w.Y+'/General Purpose'
 SKIP={'e0','e1','hv0','hv1','ev0','ev1','coll','psrc','Employment start','Employment end','ZHVI start','ZHVI end','Gov-wide revenues','Total long-term liabilities'}
