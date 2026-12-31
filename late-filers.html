@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Suspected Late Filers</title>
 <meta name="claude:search" content="A sortable, searchable table of US cities and counties suspected of being late with their fiscal year 2025 audits. Each row gives population, fiscal year end, federal due date, days past due, how late the 2024 audit was, and what was found. A companion page to the Fiscal Health Scores map.">
-<meta name="description" content="US cities and counties of 50,000 or more residents for which we found no fiscal year 2025 audit after the federal due date had passed.">
+<meta name="description" content="US cities and counties of 10,000 or more residents for which we found no fiscal year 2025 audit after the federal due date had passed.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fiscalhealth.publicsectorcredit.org/late-filers.html">
 <meta property="og:title" content="Suspected Late Filers">
-<meta property="og:description" content="US cities and counties of 50,000 or more residents for which we found no fiscal year 2025 audit after the federal due date had passed.">
+<meta property="og:description" content="US cities and counties of 10,000 or more residents for which we found no fiscal year 2025 audit after the federal due date had passed.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@marcjoffe">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,7 +47,7 @@ header p{color:#c9d3ee;max-width:70ch;margin:.7em 0 0}
 <header class="band"><div class="wrap">
 <a href="https://fiscalhealth.publicsectorcredit.org/">← Fiscal health map</a>
 <h1>Suspected Late Filers</h1>
-<p id="dek">We found no fiscal year 2025 audit for these cities and counties. The usual federal due date has passed for all of them, and all have at least 50,000 residents.</p>
+<p id="dek">We found no fiscal year 2025 audit for these cities and counties. The usual federal due date has passed for all of them, and all have at least 10,000 residents.</p>
 <div class="demo" role="note"><strong>Suspected, not confirmed.</strong> A report may exist that we did not find, and some governments have extensions. If your government has issued its 2025 audit, please send it to <a href="mailto:marc@publicsectorcredit.org?subject=Suspected%20Late%20Filers%20correction">marc@publicsectorcredit.org</a> and we will correct this page.</div>
 </div></header>
 <style>
@@ -77,14 +77,18 @@ th[aria-sort=descending] button::after{content:" ↓"}
 <main class="band"><div class="wrap">
 <div class="bar">
 <input id="q" type="search" placeholder="Search a government" aria-label="Search by name or state" autocomplete="off">
+<label>Size <select id="size"><option value="">All sizes</option><option value="b">50,000 or more</option><option value="s">10,000 to 49,999</option></select></label>
 <label>Sort by <select id="sort"></select></label>
 <p id="count" aria-live="polite"></p>
 </div>
 <div class="scroll"><table class="stack"><thead><tr id="heads"></tr></thead><tbody id="rows"></tbody></table></div>
 <section id="notes">
 <h2>How we made this list</h2>
-<p>We started with cities and counties of 50,000 or more residents that were missing from the map. We looked for a 2025 audit in the Federal Audit Clearinghouse and in our own collection of reports. For some governments we also checked their own website, their state auditor's website or the news. The notes in the table say what we found. Where there is no note, we did not check the government's own website.</p>
-<p>We compiled the list on December 24, 2026. As new reports reach our collection, we take those governments off it.</p>
+<p>We started with cities and counties that were missing from the map and looked for a 2025 audit in the Federal Audit Clearinghouse and in our own collection of reports.</p>
+<p><strong>50,000 or more residents.</strong> For some of these governments we also checked their own website, their state auditor's website or the news. The notes in the table say what we found.</p>
+<p><strong>10,000 to 49,999 residents.</strong> We list only governments whose 2024 audit reached the clearinghouse at least 90 days after its due date, because so many places of this size file late by a few days or pass below the federal threshold. We did not check most of their websites. New England and New York towns are included. Other townships are not.</p>
+<p>Where there is no note, assume we did not check the government's own website.</p>
+<p>We compiled the list on December 24, 2026, and added places with fewer than 50,000 residents on December 31. As new reports reach our collection, we take those governments off it.</p>
 <p id="gone" hidden></p>
 <p>In nearly every case the 2024 audit reached the clearinghouse at least three months after its due date. That record is a main reason we suspect a delay this year. "None found" means we found no 2024 filing there.</p>
 <p><strong>The federal due date.</strong> Governments that spend enough federal money must submit a single audit within nine months after their fiscal year ends, or sooner if the auditor finishes earlier. The threshold is $750,000 in a year, or $1 million for fiscal years beginning on or after October 1, 2024. We did not confirm that each government passed the threshold in 2025. States set their own deadlines, which can be earlier or later.</p>
@@ -94,17 +98,17 @@ th[aria-sort=descending] button::after{content:" ↓"}
 <script>
 {
 let R=[];
-const FY={J:['June 30, 2025','2026-03-31'],S:['Sept. 30, 2025','2026-06-30'],D:['Dec. 31, 2025','2026-09-30']};
+const FY={A:['Apr. 30, 2025','2026-01-31'],M:['May 31, 2025','2026-02-28'],O:['Oct. 31, 2025','2026-07-31'],N:['Nov. 30, 2025','2026-08-31'],J:['June 30, 2025','2026-03-31'],S:['Sept. 30, 2025','2026-06-30'],D:['Dec. 31, 2025','2026-09-30']};
 const $=i=>document.getElementById(i);let AS=0;const day0=s=>Date.parse(s);
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036fʻ'.]/g,'').toLowerCase();
 const day=s=>new Date(s+'T00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'});
 const past=r=>Math.round((AS-Date.parse(FY[r[4]][1]))/864e5);
 const C=[['Government',r=>fold(r[0]),1],['State',r=>r[1],1],['Population',r=>r[3],-1],['Fiscal year end',r=>FY[r[4]][1],1],['Federal due date',r=>FY[r[4]][1],1],['Days past due',past,-1],['2024 audit, days late',r=>r[6]??-1,-1]];
-let k=2,d=-1,q='';
+let k=2,d=-1,q='',z='';
 $('heads').innerHTML=C.map((c,i)=>`<th${[2,5,6].includes(i)?' class="n"':''} data-k="${i}"><button type="button">${c[0]}</button></th>`).join('');
 $('sort').innerHTML=[0,1,2,5,6].map(i=>`<option value="${i}">${C[i][0]}</option>`).join('');
 function draw(){
-  const f=C[k][1],L=R.filter(r=>fold(r[0]+' '+r[1]).includes(q)).sort((a,b)=>{const x=f(a),y=f(b);return (x<y?-1:x>y?1:0)*d||b[3]-a[3]});
+  const f=C[k][1],L=R.filter(r=>fold(r[0]+' '+r[1]).includes(q)&&(!z||(r[3]>=5e4)===(z==='b'))).sort((a,b)=>{const x=f(a),y=f(b);return (x<y?-1:x>y?1:0)*d||b[3]-a[3]});
   $('rows').innerHTML=L.map(r=>`<tr><td><b>${r[0]}</b>${r[7]?`<small>${r[7]}${r[8]?` <a href="${r[8]}">Source</a>`:''}</small>`:''}</td><td>${r[1]}</td><td class="n">${r[3].toLocaleString('en-US')}</td><td>${FY[r[4]][0]}</td><td>${day(FY[r[4]][1])}</td><td class="n">${past(r)}</td><td class="n">${r[6]??'None found'}</td></tr>`).join('');
   $('count').textContent=L.length===R.length?`${R.length} governments`:`${L.length} of ${R.length} governments`;
   for(const t of $('heads').children)+t.dataset.k===k?t.setAttribute('aria-sort',d>0?'ascending':'descending'):t.removeAttribute('aria-sort');
@@ -112,9 +116,10 @@ function draw(){
 }
 $('heads').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const n=+t.parentNode.dataset.k;d=n===k?-d:C[n][2];k=n;draw()});
 $('sort').addEventListener('change',e=>{k=+e.target.value;d=C[k][2];draw()});
+$('size').addEventListener('change',e=>{z=e.target.value;draw()});
 $('q').addEventListener('input',e=>{q=fold(e.target.value.trim());draw()});
 fetch('late-filers.json').then(r=>r.json()).then(j=>{R=j.rows;AS=Date.parse(j.updated);const n=R.length,big=d=>new Date(d+'T00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'long',day:'numeric',year:'numeric'});
-  $('dek').textContent=`We found no fiscal year 2025 audit for these ${n} cities and counties as of ${big(j.updated)}. The usual federal due date has passed for all of them. All have at least 50,000 residents, and together they serve about ${(R.reduce((a,r)=>a+r[3],0)/1e6).toFixed(1)} million people.`;
+  $('dek').textContent=`We found no fiscal year 2025 audit for these ${n} cities and counties as of ${big(j.updated)}. The usual federal due date has passed for all of them. All have at least 10,000 residents, and together they serve about ${(R.reduce((a,r)=>a+r[3],0)/1e6).toFixed(1)} million people.`;
   if(j.removed.length){$('gone').hidden=false;$('gone').textContent='Taken off the list after a 2025 report turned up: '+j.removed.map(r=>`${r[0]}, ${r[1]} (${day(r[2])})`).join('; ')+'.'}
   draw()}).catch(()=>{$('count').textContent='The list could not be loaded. Please reload the page.'});
 }

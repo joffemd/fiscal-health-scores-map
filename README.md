@@ -8,13 +8,14 @@ An interactive map of the latest available fiscal health scores for 10523 US cit
 
 - `index.html` – the whole app (HTML, CSS and JavaScript; loads D3 7.8.5 and topojson 3.0.2 from cdnjs).
 - `about.html` – About page, written by Marc Joffe and linked from the map.
-- `late-filers.html` and `late-filers.json` – "Suspected Late Filers": cities and counties of 50,000 or more residents with no FY2025 audit found, first compiled on Dec. 24, 2026 (67 governments). `scripts/weekly.py` takes a government off the list when its 2025 report turns up.
+- `late-filers.html` and `late-filers.json` – "Suspected Late Filers": cities and counties of 10,000 or more residents with no FY2025 audit found, first compiled on Dec. 24, 2026 (67 governments of 50,000 or more) and extended to smaller places on Dec. 31, 2026 (225 in all). `scripts/weekly.py` takes a government off the list when its 2025 report turns up.
 - `scripts/weekly.py` – the weekly update: reads new reports in the archive, scores those whose figures all tie out, and updates the late filers list. See `WEEKLY.md`.
 - `data/local_jobs.json` – employment of the municipalities that BLS covers (about 25,000 people or more, and all New England towns), downloaded and applied by `scripts/employment.py`.
 - `reviewer.html` – sign-in page where approved reviewers change scoring inputs and comment on them. Reviews are kept in Firebase, not in this repository, and `firestore.rules` is the copy of its access rules. An approver downloads the approved changes, and `scripts/correct.py` applies them.
 - `data/reference_unscored.json.gz`, `data/county_jobs.csv` – home values, map positions, populations and county employment that `weekly.py` uses for governments not yet on the map.
 - `data/fy2025.json`, `data/fy2026.json` – the records of each fiscal year, with `data/FY2026_Fiscal_Health_Scores.xlsx` as the FY2026 workbook. `scripts/latest.py` builds `entities.json` from them.
 - `data/reference_all.json.gz` – names, positions, populations and monthly home values from January 2022, built by `scripts/reference.py`.
+- `court-cases.json` – notes on large judgments, verdicts and settlements disclosed in FY2025 reports, shown on the government's page for that year. They never change a score.
 - `history.json` – the older years of governments that have more than one.
 - `entities.json` – one record per government, for its newest scored year: location, inputs, ratios, points, score and source notes.
 - `states.json` – US state boundaries (us-atlas 3.0.1, `states-10m.json`).
@@ -400,3 +401,9 @@ The labels for the three score bands are now Healthy (70 and up), Fair (50 to 69
 A government's page has a "View the financial report (PDF)" button when its report is in the project's shared OneDrive folder. `scripts/links.py` picks the file and links it only if at least two of the published figures for that government appear in it (read by text recognition when the PDF is a scan). A few scans that could not be read are linked by file name alone. On December 25, 2026, all 8,854 governments had a link. The result of the check for every government is in `data/link_check.json`, and `data/reports_needed.csv` lists the governments without a link.
 
 Checking the links also found scores that rested on the wrong file. On December 25, 2026, Fulton County, GA and Collin County, TX were rescored from their FY2025 reports (the earlier figures came from another entity's report and from an FY2023 report). Tacoma, WA, York County, ME and Waynesville, MO were updated to the versions of their reports now in the archive. A duplicate entry for Doña Ana County, NM was removed.
+
+### December 31, 2026: late filers from 10,000 people, and court cases
+
+- **Late filers.** Added 165 governments, almost all of 10,000 to 49,999 people. Each had a FY2024 filing in the Federal Audit Clearinghouse at least 90 days late, and no FY2025 or FY2026 report in the clearinghouse (searched live on December 31, 2026), the state sources or the archive. Townships outside New England and New York are left out. Monroe County, PA, Troy, NY and Etowah County, AL came off because their 2025 audits were filed on December 29 and 30.
+- **How reliable.** A web search for 13 of the added governments found one (Dover, NH) that had presented its 2025 audit without a federal filing. It was left out. Others like it probably remain.
+- **Court cases.** The text of about 16,500 FY2025 reports was searched for judgments, verdicts and settlements of $250,000 or more and at least 10 percent of General Fund spending. The matches were read, and 13 have a note: cases still unpaid or under appeal when the report was finished, or paid after year end. Claims that no court has ruled on are left out, whatever the plaintiff asks for. Reports for fiscal year 2026 have not been searched.

@@ -469,6 +469,7 @@ function gist(pc,AB){
   const p=x=>x===1000?'full points':x===0?'no points':Math.min(99,Math.max(1,Math.round(x/10)))+'% of possible points';
   return `<strong>Strongest:</strong> ${pick(hi)} (${p(hi)}). <strong>${lo<700?'Weakest':'Lowest'}:</strong> ${pick(lo)} (${p(lo)}).`;
 }
+let COURT={};   // court-cases.json: large judgments and verdicts disclosed in the reports. Notes only, they never change a score
 const REP={};   // report_links.json (2025), report_links_2026.json ...: which file in that year's shared OneDrive folder holds each report
 const repURL=(d,f)=>{const u=encodeURIComponent,dir=d.folder+'/'+f.slice(0,2);
   return `https://onedrive.live.com/?redeem=${btoa(d.share).replace(/=+$/,'')}&id=${u(dir+'/'+f)}&parent=${u(dir)}&listurl=${u(d.folder.split('/').slice(0,4).join('/'))}&migratedtospo=true&ga=1`};
@@ -544,6 +545,7 @@ function detail(e){
       <div class="big ${b}" style="background:${COL[b]}"><div><b>${e.score.toFixed(1)}</b><span>${BANDNAME[b]}</span><br><span>FY ${e.fy}</span></div></div><p class="gist">${gist(pc,AB)}</p>${peers(e)}</div>
     ${e.alt?`<div class="altbox" role="note"><strong>${ALT[e.alt].h}</strong><p>${ALT[e.alt].t} <a href="#method" style="color:inherit">How it works</a></p></div>`:''}
     ${e.una?`<div class="altbox" role="note"><strong>${e.una==='draft'?'This score is based on a draft report':'This score is based on unaudited data'}</strong><p>${UNA[e.una]||UNA.none} ${e.una==='draft'?'':'The figures may change once an audit is complete.'}</p></div>`:''}
+    ${COURT[e.st+'|'+e.name]?.fy===e.fy?(c=>`<div class="altbox" role="note"><strong>${esc(c.h)}</strong><p>${esc(c.t)}</p><p class="nj">Source: ${/,/.test(c.p)?'pages':'page'} ${esc(c.p)} of the report. This note does not change the score.</p></div>`)(COURT[e.st+'|'+e.name]):''}
     <div class="grid2">
       <div class="card"><h3>How the score adds up</h3><p class="key">Bar colors show each indicator on its own: green for 70% or more of its points, yellow for 50% to 69%, red for less than 50%. Tap <b>i</b> for a plain explanation.</p>${rows}
         <div class="sum"><span>Total score</span><span>${e.score.toFixed(1)} of 100</span></div></div>
@@ -602,7 +604,7 @@ $('back').addEventListener('click',()=>{location.hash='map'});
 window.addEventListener('hashchange',route);
 let roT=0;const ro=new ResizeObserver(()=>{cancelAnimationFrame(roT);roT=requestAnimationFrame(()=>{if($('detail').style.display!=='block')draw()})});ro.observe($('map'));
 
-Promise.all([fetch('states.json').then(r=>r.json()),fetch('entities.json').then(r=>r.json())]).then(([topo,ents])=>{
+Promise.all([fetch('states.json').then(r=>r.json()),fetch('entities.json').then(r=>r.json()),fetch('court-cases.json').then(r=>r.json()).catch(()=>({}))]).then(([topo,ents,court])=>{COURT=court;
   states=topojson.feature(topo,topo.objects.states);{const f=states.features.find(f=>f.id==='72');if(f)f.geometry.coordinates=f.geometry.coordinates.filter(p=>p[0].every(c=>c[0]>-67.5))}E=ents;for(const e of E)if(/ City$/.test(e.cat))e.cat=CITY;
   $('state').innerHTML+=[...new Set(E.map(e=>e.st))].sort((a,b)=>COLL.compare(STATE[a],STATE[b])).map(s=>`<option value="${s}">${STATE[s]}</option>`).join('');st=$('state').value;{const n={};for(const e of E)for(const y of yearsOf(e))n[y]=(n[y]||0)+1;$('fy').innerHTML+=Object.keys(n).sort().reverse().map(y=>`<option value="${y}">Fiscal year ${y} (${n[y].toLocaleString('en-US')})</option>`).join('');fy='';$('fy').value=''}$('dek').textContent=`Latest available fiscal health scores for ${E.length.toLocaleString('en-US')} US cities, towns, villages, boroughs, counties, parishes and townships, built from each government's annual financial report plus Zillow home values and BLS employment. Each score comes from the government's newest report that could be scored, for fiscal year 2025 or 2026. Scores run 0 to 100; below 50 signals financial vulnerability. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.`;$('loading').remove();refresh();route();
 }).catch(err=>{$('loading').textContent='The map data could not be loaded. Please reload the page.'});

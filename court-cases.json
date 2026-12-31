@@ -1,0 +1,80 @@
+{
+ "MI|Peninsula Township": {
+  "fy": 2025,
+  "h": "Court judgment of about $49 million, on appeal",
+  "t": "In July 2025 a federal court entered a judgment of about $49 million against the township in a lawsuit by local wineries over its zoning rules. The wineries also asked for about $2 million in attorney fees. The township has appealed. It recorded no liability, so this score does not reflect the judgment.",
+  "p": "9, 31"
+ },
+ "MO|Branson": {
+  "fy": 2025,
+  "h": "Court judgment of $36 million, on appeal",
+  "t": "In November 2025 a court entered a judgment of $35,981,917 against the city in a dispute with a landowner over water service. The judgment is not covered by insurance. The city has appealed, does not have to pay while the appeal is pending, and expects to win. It recorded no liability, so this score does not reflect the judgment.",
+  "p": "68, 69"
+ },
+ "KY|Meade County": {
+  "fy": 2025,
+  "h": "Jury verdict of $24 million, on appeal",
+  "t": "In April 2026 a verdict awarded a plaintiff $24 million in damages from the county. The county has appealed and says the cost cannot be estimated. The report shows no amount for it, so this score does not reflect the verdict.",
+  "p": "24"
+ },
+ "WA|Clallam County": {
+  "fy": 2025,
+  "h": "Jury verdict of $27.9 million",
+  "t": "In September 2026 a jury returned a verdict that the county expected to lead to a judgment of $27,875,600. The county belongs to a risk pool and says its insurance and reserves are enough to cover its pending claims. The debt used for this score does not include the verdict.",
+  "p": "48"
+ },
+ "NY|Harrison (Village)": {
+  "fy": 2025,
+  "h": "Court award of $7 million, on appeal",
+  "t": "A court awarded a property owner $6.958 million, plus interest, beyond the $13.65 million the Town/Village had already paid for land it took. Both sides have appealed. The Town/Village considers a further loss probable but recorded no added liability, so this score does not reflect the award.",
+  "p": "76"
+ },
+ "CA|Baldwin Park": {
+  "fy": 2025,
+  "h": "Legal settlement of $9.35 million after year end",
+  "t": "In November 2025, after the year covered by this report, the city agreed to a $9,350,000 legal settlement and paid it from its General Fund reserve. It then moved $6 million from another fund to help refill the reserve. The General Fund reserve used for this score is from before the payment.",
+  "p": "139"
+ },
+ "CO|Parker": {
+  "fy": 2025,
+  "h": "Claim of about $35 million after a jury verdict",
+  "t": "In May 2026 a jury returned a $24 million verdict against a former town employee in a police misconduct case, and state law requires the town to pay what insurance does not. With interest and fees, the town recorded a liability of $35.2 million and set aside the same amount in its General Fund. The final amount may differ.",
+  "p": "35, 38, 73"
+ },
+ "WA|Cle Elum": {
+  "fy": 2025,
+  "h": "In bankruptcy after a $22 million award",
+  "t": "An arbitrator awarded a developer $22,230,175 in November 2024, and attorney fees of about $2.3 million were added later. The city filed for Chapter 9 bankruptcy on June 24, 2025, and says it cannot pay. The award is included in the debt used for this score.",
+  "p": "39, 46"
+ },
+ "LA|Abita Springs": {
+  "fy": 2025,
+  "h": "Final judgment of $6.3 million, unpaid",
+  "t": "A court awarded a developer $4.9 million plus $1,422,611 in attorney fees, and the ruling became final in November 2022. When the report was finished, the town had not set aside money or adopted a schedule to pay it. The liability is included in this score.",
+  "p": "11, 12, 47"
+ },
+ "IL|Hawthorn Woods": {
+  "fy": 2025,
+  "h": "Legal case with a $7 million liability",
+  "t": "The village recorded a $7 million liability for a lawsuit in 2025. Its report calls it a judgment in one place and a settlement in another. The liability is included in this score.",
+  "p": "24, 65, 70"
+ },
+ "TN|Hardeman County": {
+  "fy": 2025,
+  "h": "Court order to pay $4.6 million in legal fees",
+  "t": "On September 30, 2025, a judge ordered the county to pay $4,592,317 in attorney fees and costs in a case over unpaid leave. The county had already settled the damages for $2,573,758. The amount is recorded in the General Fund and is included in this score.",
+  "p": "66, 84"
+ },
+ "CT|Watertown": {
+  "fy": 2025,
+  "h": "Court judgment over water and sewer charges",
+  "t": "In June 2025 an appeals court upheld an $18.8 million judgment for the City of Waterbury over unpaid water and sewer charges. With later charges and interest, the town owed $35.3 million on June 30, 2025. It has since issued bonds to pay it off.",
+  "p": "26, 70"
+ },
+ "MO|Parkville": {
+  "fy": 2025,
+  "h": "Court judgment of $0.7 million, on appeal",
+  "t": "In May 2025 a court entered a judgment of $743,738 against the city. The city has appealed and does not expect it to affect its ability to meet its obligations. It recorded a liability of $900,000, including court costs, which is included in this score.",
+  "p": "47"
+ }
+}
