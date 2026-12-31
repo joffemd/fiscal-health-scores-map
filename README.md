@@ -415,7 +415,7 @@ Checking the links also found scores that rested on the wrong file. On December 
 
 - **Added.** Twelve governments whose fiscal year 2025 reports turned up on their own or public meeting websites while late filers were being checked: Hayden and Hailey, ID; Cortlandt, Plattsburgh, the towns of Plattsburgh, Lewiston and Chester (Orange County), Arcadia, Newstead and Eden, NY; New London, NH; and the town of Manchester, VT. The map now shows 10,535.
 - **How they were read.** An automated reader took the figures from the web copy of each report. Each was used only after its liability lines, net position, opening balance plus change, and General Fund balance lines added up. No figure was checked by a person.
-- **No report links yet.** The reports are not in the `General Purpose` archive.
+- **Report links.** Marc added the twelve PDFs to the `General Purpose` archive the same day. `scripts/links.py` found the published figures in each one, and `scripts/opinions.py` found an auditor's opinion in each.
 - **Two general funds.** Chester and Arcadia, NY report a second general fund for the area outside the village. The scores use the town-wide General Fund only.
 - **Waiting.** North Lebanon Township, PA has its figures ready but no county employment yet. Employment for all twelve is the county's until BLS can be asked for local figures.
 
