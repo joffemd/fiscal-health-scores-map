@@ -51,6 +51,13 @@ The commands below work on fiscal year 2025. For another year add `--year 2026` 
    Then check the page: run `python -m http.server 8000`, open http://localhost:8000 and http://localhost:8000/late-filers.html, and confirm that the map loads and the new governments can be found by search and show a "View the financial report" button.
 8. Commit everything, including `weekly_report.md`, and push to `main`. If the push is refused because someone else pushed first, do not merge data files by hand: run `git fetch` and `git reset --hard origin/main`, then start again at step 3.
 9. Give Marc a short summary: how many were scored, who came off the late list, and which late filers still need a look.
+10. Clean up the history, **starting January 9, 2027** (a separate session does the first cleanup on January 2). Marc approved this as a weekly step on December 31, 2026. Do it only if the update is finished and confirmed: the push in step 8 went through, the GitHub Pages deploy succeeded, and the live site shows this week's changes. Skip it, and say so, if the update was stopped, or if another session is still pushing or has an open pull request.
+
+        pip install git-filter-repo
+        python scripts/purge.py
+        python scripts/purge.py --go
+
+    The first `purge.py` only says what it would do. It drops old workbook versions, keeping the current one and the last of each week, and deletes branches already merged into `main`, after making a backup beside the repository. If it prints STOPPED, change nothing by hand and tell Marc. It never deletes a branch whose work is not in `main`: name such a branch to Marc and ask. Afterward check that the live site still loads, and add the size before and after to the summary.
 
 Never change files in the archive as part of this update. The claude.ai copy of the map is not updated by this process; Marc can ask Claude to sync it. The picture shown when the site is shared (`social-card.png`) is not redrawn either, so its count can lag.
 
