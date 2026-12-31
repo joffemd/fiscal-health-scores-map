@@ -487,6 +487,9 @@ const UNA={draft:'The copy of the report we used is marked as a draft. It includ
 const yearBar=(e,on)=>{const n=E[e.id],Y=yearsOf(n);if(Y.length<2)return '';
   const b=(h,l,p)=>`<a class="ychip" href="#${h}"${p?' aria-current="page"':''}>${l}</a>`;
   return `<nav class="years" aria-label="Fiscal year">${Y.map((y,i)=>b('e-'+n.id+(i?'-'+y:''),'Fiscal year '+y+(i?'':' (latest)'),y===on)).join('')}${b('e-'+n.id+'-compare','Compare years',on==='compare')}</nav>`};
+// Words for a change in dollars: a percentage only where both years are positive, because percentages of negative figures mislead
+const chg=(a,b)=>{if(Math.round(a)===Math.round(b))return '';const p=r=>(Math.round(Math.abs(r-1)*1000)/10).toFixed(1)+'%';
+  return a>0&&b>0?(b>a?'+':'\u2212')+p(b/a):a<0&&b<0?`Deficit ${b<a?'grew':'shrank'} ${p(b/a)}`:a<0&&b>0?'Deficit to surplus':a>0&&b<0?'Surplus to deficit':''};
 let cmp=null;
 function compare(n){
   const Y=yearsOf(n);if(!cmp||cmp.id!==n.id)cmp={id:n.id,a:Y[1],b:Y[0]};
@@ -500,7 +503,7 @@ function compare(n){
     body+=`<p class="gist">${ch.length?`<strong>What moved the score most:</strong> ${ch.slice(0,2).map(x=>`${esc(x.n)} (${sg(x.d,pf)} points)`).join(', ')}.`:'No indicator changed.'}</p>
     <div class="card" style="margin-top:18px"><h3>Points by indicator</h3><div class="scroll"><table class="stack">${head('Indicator')}<tbody>${PP.map((p,i)=>row(`${p.name}<br><span class="nj">${fmtR(A.ratio[i],p.fmt)} to ${fmtR(B.ratio[i],p.fmt)}</span>`,`${pf(A.pts[i]??0)} of ${p.w}`,`${pf(B.pts[i]??0)} of ${p.w}`,sg(Math.round(((B.pts[i]??0)-(A.pts[i]??0))*10)/10,pf))).join('')}<tr class="mtot" style="cursor:default"><td>Total score</td><td class="n">${pf(A.score)}</td><td class="n">${pf(B.score)}</td><td class="n">${sg(Math.round((B.score-A.score)*10)/10,pf)}</td></tr></tbody></table></div></div>`;
     const x=fin(A),y=fin(B);
-    body+=`<div class="card" style="margin-top:20px"><h3>Financial data</h3><div class="scroll"><table class="stack">${head('Figure')}<tbody>${y.map((q,i)=>{const o=(x.find(z=>z[0]===q[0])||[])[1]??'\u2014',a=(x.find(z=>z[0]===q[0])||[])[2],b=q[2];return row(esc(q[0]),esc(o),esc(q[1]),a==null||b==null?(o===q[1]?'0':'\u2014'):sg(b-a,money)+(a>0&&b>0&&Math.round(a)!==Math.round(b)?`<br><span class="nj">${sg(Math.round((b/a-1)*1000)/10,v=>v.toFixed(1)+'%')}</span>`:''))}).join('')}</tbody></table></div></div>`;
+    body+=`<div class="card" style="margin-top:20px"><h3>Financial data</h3><div class="scroll"><table class="stack">${head('Figure')}<tbody>${y.map((q,i)=>{const o=(x.find(z=>z[0]===q[0])||[])[1]??'\u2014',a=(x.find(z=>z[0]===q[0])||[])[2],b=q[2];return row(esc(q[0]),esc(o),esc(q[1]),a==null||b==null?(o===q[1]?'0':'\u2014'):sg(b-a,money)+(w=>w?`<br><span class="nj">${w}</span>`:'')(chg(a,b)))}).join('')}</tbody></table></div></div>`;
   }else body=`<div class="altbox" role="note"><strong>These two scores cannot be compared directly</strong><p>The reports for the two years are on different accounting bases, so they are scored with different systems.</p></div>`;
   $('dbody').innerHTML=yearBar(n,'compare')+`<div class="dhead"><div><h2>${esc(n.name)}</h2><div class="meta">${esc(n.st)} \u00b7 ${esc(n.cat)}</div>${Y.length>2?`<p class="meta">Compare ${pick('ya',cmp.a)} with ${pick('yb',cmp.b)}</p>`:''}</div>
     <div class="pair">${[A,B].map(e=>`<div class="big ${band(e.score)}" style="background:${COL[band(e.score)]}"><div><b>${e.score.toFixed(1)}</b><span>${BANDNAME[band(e.score)]}</span><br><span>FY ${e.fy}</span></div></div>`).join('<span aria-hidden="true">\u2192</span>')}</div></div>${body}`;
