@@ -8,7 +8,7 @@ An interactive map of the latest available fiscal health scores for 10535 US cit
 
 - `index.html` – the whole app (HTML, CSS and JavaScript; loads D3 7.8.5 and topojson 3.0.2 from cdnjs).
 - `about.html` – About page, written by Marc Joffe and linked from the map.
-- `late-filers.html` and `late-filers.json` – "Suspected Late Filers": cities and counties of 10,000 or more residents with no FY2025 audit found, first compiled on Dec. 24, 2026 (67 governments of 50,000 or more) and extended to smaller places on Dec. 31, 2026 (225 in all). `scripts/weekly.py` takes a government off the list when its 2025 report turns up.
+- `late-filers.html` and `late-filers.json` – "Suspected Late Filers": cities and counties of 10,000 or more residents with no FY2025 audit found, first compiled on Dec. 24, 2026 (67 governments of 50,000 or more) and extended to smaller places on Dec. 31, 2026 (295 in all). `scripts/weekly.py` takes a government off the list when its 2025 report turns up.
 - `scripts/weekly.py` – the weekly update: reads new reports in the archive, scores those whose figures all tie out, and updates the late filers list. See `WEEKLY.md`.
 - `scripts/purge.py` – drops old workbook versions from the repository's history and deletes merged branches, after a backup. The last step of the weekly update.
 - `data/local_jobs.json` – employment of the municipalities that BLS covers (about 25,000 people or more, and all New England towns), downloaded and applied by `scripts/employment.py`.
@@ -418,3 +418,9 @@ Checking the links also found scores that rested on the wrong file. On December 
 - **No report links yet.** The reports are not in the `General Purpose` archive.
 - **Two general funds.** Chester and Arcadia, NY report a second general fund for the area outside the village. The scores use the town-wide General Fund only.
 - **Waiting.** North Lebanon Township, PA has its figures ready but no county employment yet. Employment for all twelve is the county's until BLS can be asked for local figures.
+
+### December 31, 2026: 70 late filers with no 2024 or 2025 federal filing
+
+- **Added.** Seventy governments of 10,000 or more people whose newest filing in the Federal Audit Clearinghouse covers fiscal year 2023 or earlier. The first list had missed them because it started from FY2024 filings. The list now has 295.
+- **Rule.** Marc decided on December 31, 2026 that a government with no filing in the clearinghouse is counted as late, so its own website need not be searched. Of the 70, 29 had no other evidence of lateness, and for 21 of those the government's website was not opened.
+- **Left out.** Hayden, ID (2025 audit found) and nine counties believed to be audited two years at a time: Yankton, Clay, Oglala Lakota and Lake, SD; Bates, Cedar, Perry and Mississippi, MO; and Ramsey, ND. Perry and Mississippi, MO are assumed from similar counties.
