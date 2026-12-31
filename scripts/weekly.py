@@ -133,7 +133,7 @@ def jobs(need):
 
 # ---------- scoring ----------
 PRM=[(20,-.2,1),(30,2.5,.5),(30,.02,.32),(10,-.07,.03),(10,-.1,0)]
-BIG=(250000,1000000,.5)   # General Fund reserves: the scale is full size up to 250,000 people and half size from 1,000,000 (GFOA: the largest governments may need less)
+BIG=(250000,1000000,.625)   # General Fund reserves: the scale is full size up to 250,000 people and 62.5% of that from 1,000,000 (GFOA: the largest governments may need less)
 def size(pop):
     a,b,f=BIG; return 1. if not pop or pop<=a else max(f,1-(1-f)*math.log(pop/a)/math.log(b/a))
 def score(v,hv,em,pop):
