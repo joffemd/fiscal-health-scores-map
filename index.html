@@ -368,7 +368,8 @@ const loadHist=()=>loadHist.p=loadHist.p||fetch('history.json').then(r=>r.json()
 const chg=e=>{const n=E[e.id],L=[[n.fy,n.score,n.alt],...(n.prev||[])],p=L.find(x=>x[0]<e.fy);return p&&(p[2]||'')===(e.alt||'')?{d:Math.round((e.score-p[1])*10)/10,y:p[0]}:null};
 const chgT=c=>c?(c.d>0?'+':c.d<0?'\u2212':'')+Math.abs(c.d).toFixed(1):'\u2014';
 const link=e=>'e-'+e.id+(E[e.id].fy===e.fy?'':'-'+e.fy);
-const visible=()=>pool().filter(e=>inView(e)&&on[band(e.score)]&&(!q||fold(e.name+' '+e.st+(e.st==='PR'?' puerto rico':'')).includes(q)));
+const noComma=s=>s.replace(/,/g,' ').replace(/\s+/g,' ').trim(),hay=e=>noComma(fold(e.name+' '+e.st+(e.st==='PR'?' puerto rico':'')));
+const visible=()=>pool().filter(e=>inView(e)&&on[band(e.score)]&&(!q||hay(e).includes(q)));
 
 function kpis(){
   const L=pool().filter(inView);
@@ -572,7 +573,9 @@ $('mrows').innerHTML=mrow('Liabilities compared with revenue',PA.KS[0])+mrow('Fu
 $('sort').addEventListener('change',ev=>{so=+ev.target.value;list()});
 $('heads').addEventListener('click',ev=>{const t=ev.target.closest('th');if(!t||!t.dataset.k)return;const k=t.dataset.k;so=SORTS.findIndex(s=>s[0]===k&&s[1]===(SORTS[so][0]===k?-SORTS[so][1]:k==='pop'||k==='chg'?-1:1));list()});
 $('dbody').addEventListener('click',ev=>{const t=ev.target.closest('.i');if(!t)return;const o=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o);$(t.getAttribute('aria-controls')).hidden=!o});
-$('q').addEventListener('input',ev=>{q=fold(ev.target.value.trim());draw();list();svg.selectAll('circle').classed('hot',!!q);zoomToMatches()});
+$('q').addEventListener('input',ev=>{q=noComma(fold(ev.target.value));draw();list();svg.selectAll('circle').classed('hot',!!q);zoomToMatches()});
+// Enter opens the government when the search leaves one, or when just one has exactly the name typed
+$('q').addEventListener('keydown',ev=>{if(ev.key!=='Enter'||ev.isComposing||!q)return;const V=visible(),X=V.length===1?V:V.filter(e=>[e.name,e.name+' '+e.st].some(s=>noComma(fold(s))===q));if(X.length===1){ev.preventDefault();location.hash=link(X[0])}});
 $('more').addEventListener('click',()=>{showAll=!showAll;list()});
 $('rows').addEventListener('click',ev=>{const t=ev.target.closest('tr');if(t)location.hash=t.dataset.id});
 $('rows').addEventListener('keydown',ev=>{const t=ev.target.closest('tr');if(t&&ev.key==='Enter')location.hash=t.dataset.id});
