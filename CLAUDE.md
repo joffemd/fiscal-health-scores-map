@@ -8,3 +8,5 @@
 - Every script works on fiscal year 2025 unless it is given `--year 2026`.
 - Report links come only from `report_links.json`, which `scripts/links.py` writes. They use the view-only OneDrive share of `General Purpose` (Marc approved this December 25, 2026). Do not link to any other folder, and do not upload the PDFs. If the share changes, edit `SHARE` in `scripts/links.py` and run it again.
 - `links.py` reads `General Purpose` file names, so moving or renaming files there breaks links until it is run again.
+- Marc wants the workbook always in step with the site (December 31, 2026): commit the workbook together with every score change, however small. Do not hold it for a weekly save.
+- Old workbook versions are purged from the history from time to time. After a purge, a copy made earlier must be reset to `origin/main` (see step 2 of `WEEKLY.md`). Never merge or push the old history back.

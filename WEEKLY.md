@@ -24,6 +24,7 @@ The commands below work on fiscal year 2025. For another year add `--year 2026` 
 
    It downloads only reports the archive does not have, names them and files them. `--skip WEB` leaves out the web search. It can take several hours, because a few state sites are slow; let it finish. Never run two at once. The report is `local_state\logs\<latest run>\report.html`. If a state failed, go on with the rest and name that state in the summary.
 2. Get the latest version: `git checkout main`, then `git pull`. Stop and tell Marc if there are local changes you did not make.
+   The history of `main` may be rewritten now and then to drop old versions of the workbook (the first time is planned for just after the January 2, 2027 update). If `git pull` then says the branches have diverged, never merge or push the old history. Check that `git status` is clean and that this copy has no commits of its own that were never pushed, then run `git fetch` and `git reset --hard origin/main`.
 3. Look first, changing nothing:
 
        python scripts/weekly.py "C:\Users\joffe\OneDrive\ACFR_2025"
