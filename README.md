@@ -345,6 +345,12 @@ The figures behind the scores below 50, and those of 99 or more, were compared a
 - **Employment.** 159 governments use county employment until BLS figures for the municipality are downloaded. BLS shows employment falling about 7% in the typical Michigan county and 5% in Connecticut in the year to June 2026, which lowers scores there by 3 to 5 points on average.
 - **Checks.** Every score was compared with FY2025, and the largest changes were read against the reports. Seven were corrected: Belleville, IL, Anderson County, TN, Dinwiddie County, VA, and Calumet, Plainwell, Trenton and Allen Park, MI. Most had taken in a component unit or left out a fund type.
 
+
+### December 30, 2026: 28 scanned Illinois townships (Batch 10)
+
+- **Added.** 28 Illinois townships with a fiscal year ended March 31, 2025, from scanned reports: 27 on the cash-basis method and Fenton Township on the standard method. The map now shows 10,520 governments.
+- **Checks.** Every report figure was read by OCR and then matched against a second OCR reading or the page image; Wilton Township's receipts were corrected to $364,266. Home values and jobs match the figures used for other townships in the same counties. None of the reports shows a pension plan. No figure was checked by a person.
+
 ## December 27, 2026: one city button and a state filter
 
 The Big City and Small City buttons are now one button, Cities, Towns & Villages, and lists and detail pages use the same category. `entities.json` and the workbook still record the two size groups. A new State menu limits the map, list and totals to one state and zooms the map to it; clearing a search returns to the chosen state.
