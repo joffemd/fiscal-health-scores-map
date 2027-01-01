@@ -84,10 +84,11 @@ header p{color:#c9d3ee;max-width:70ch;margin:.6em 0 0}
 #map{display:block;width:100%;height:auto}
 #map .st{fill:var(--land);stroke:var(--panel);stroke-width:1;vector-effect:non-scaling-stroke}
 #map circle{stroke:var(--border);cursor:pointer}
-#map .co{fill:var(--land);stroke:var(--panel);stroke-width:.5;vector-effect:non-scaling-stroke;cursor:zoom-in;outline:none}
-#map .co.sc{cursor:pointer}
-#map .sb,#map .hv{fill:none;stroke:var(--panel);stroke-width:1.6;vector-effect:non-scaling-stroke;pointer-events:none}
-#map .sb.sel,#map .hv{stroke:var(--ink)}#map .hv{stroke-width:2}
+#map.cty{cursor:zoom-in}#map.cty.on{cursor:pointer}
+#map .land{fill:var(--land)}
+#map .cb,#map .sb,#map .hv{fill:none;stroke:var(--panel);stroke-width:.5;vector-effect:non-scaling-stroke}
+#map .sb{stroke-width:1.6}#map .sl,#map .hv{stroke:var(--ink)}#map .hv{stroke-width:2}
+#map .co{pointer-events:none}
 #map .st{cursor:zoom-in}
 #map .prl{fill:var(--ink);opacity:.7;text-anchor:middle;pointer-events:none}
 .zoomwrap{position:sticky;top:12px;height:0;z-index:5}
@@ -398,7 +399,7 @@ const zoom=d3.zoom().scaleExtent([1,40])
   .on('zoom',ev=>{zg.attr('transform',ev.transform);K=ev.transform.k;restyle();tip.style.opacity=0});
 svg.call(zoom);
 let hintT;function flashHint(){const h=$('zhint');h.style.opacity=1;clearTimeout(hintT);hintT=setTimeout(()=>h.style.opacity=0,1200)}
-function restyle(){gc.selectAll('circle').attr('r',R/Math.pow(K,0.8)).attr('stroke-width',d=>d.alt?R*0.62/Math.pow(K,0.8):1.2/K);gs.selectAll('path').attr('stroke-width',1/K);svg.selectAll('pattern').attr('patternTransform',`rotate(45) scale(${1/K})`);gs.selectAll('text').attr('font-size',11/Math.pow(K,0.85))}
+function restyle(){if(!ctyOn)gc.selectAll('circle').attr('r',R/Math.pow(K,0.8)).attr('stroke-width',d=>d.alt?R*0.62/Math.pow(K,0.8):1.2/K);gs.selectAll('path').attr('stroke-width',1/K);svg.selectAll('pattern').attr('patternTransform',`rotate(45) scale(${1/K/(CTY?CTY.k:1)})`);gs.selectAll('text').attr('font-size',11/Math.pow(K,0.85))}
 function zoomTo(pts,maxK,pad=Math.max(30,W0*0.04),ms=650){
   if(!pts.length)return;
   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
@@ -415,37 +416,71 @@ function zoomHome(ms=650){
 $('zin').addEventListener('click',()=>svg.transition().duration(300).call(zoom.scaleBy,2));
 $('zout').addEventListener('click',()=>svg.transition().duration(300).call(zoom.scaleBy,0.5));
 $('zreset').addEventListener('click',()=>svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity));
-// county outlines (counties.json, from Census files), loaded the first time the Counties filter is used
+// county outlines (counties.json, made by scripts/counties.py), loaded the first time the Counties filter is used.
+// They come already projected and are drawn as a few large paths, one per color, so that slow computers can keep up
 let CTY=null;
-const loadCty=()=>loadCty.p=loadCty.p||fetch('counties.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(t=>{
-  const code=Object.fromEntries(Object.entries(STATE).map(([k,n])=>[n,k])),ab={};for(const f of states.features)ab[f.id]=code[f.properties.name];
-  const ent={};for(const e of E)if(e.cat==='County')ent[e.st+'|'+e.name]=e.id;
-  const o=t.objects.counties,F=topojson.feature(t,o).features;
-  for(const f of F){f.st=ab[f.id.slice(0,2)];f.eid=ent[f.st+'|'+f.properties.n]}
-  CTY={F,has:new Set(F.map(f=>f.eid).filter(i=>i!==undefined)),lines:topojson.mesh(t,o,(a,b)=>a!==b&&a.id.slice(0,2)!==b.id.slice(0,2)),
-    outline:s=>topojson.mesh(t,{type:'GeometryCollection',geometries:o.geometries.filter(g=>ab[g.id.slice(0,2)]===s)},(a,b)=>a===b)};
-  const defs=svg.append('defs');for(const k in COL){const p=defs.append('pattern').attr('id','h'+k).attr('width',6).attr('height',6).attr('patternUnits','userSpaceOnUse').attr('patternTransform',`rotate(45) scale(${1/K})`);p.append('rect').attr('width',6).attr('height',6).style('fill','var(--panel)');p.append('rect').attr('width',3.6).attr('height',6).attr('fill',COL[k])}
-}).then(()=>{if(sample==='County'&&$('detail').style.display!=='block')draw()}).catch(()=>{loadCty.p=null});
-function drawCty(V,path){
-  const show=sample==='County'&&CTY;
-  if(sample==='County'&&!CTY)loadCty();
-  $('nd').hidden=!!show;$('nz').textContent=show?'a gray county':'a state';$('nc').hidden=$('ng').hidden=!show;
-  gk.style('display',show?null:'none');gs.selectAll('path.st').style('display',f=>show&&f.id!=='72'?'none':null);
-  if(!show)return V;
-  if(CTY.w!==W0){CTY.w=W0;for(const f of CTY.F)f.d=path(f);CTY.ld=path(CTY.lines);CTY.sel={}}
-  const by=new Map(V.map(d=>[d.id,d])),hv=()=>gk.select('.hv');
-  const lab=(f,d)=>d?null:`<b>${esc(f.properties.n)}, ${f.st}</b>${f.properties.x?'No separate county government':f.eid===undefined?'Not scored yet':(fy?'No score for this year, or hidden':'Hidden')+' by the filters'}`;
-  const over=function(ev,f){const d=by.get(f.eid);hv().attr('d',f.d);showTip(this,d,lab(f,d),ev.type==='focus'?null:ev)},out=()=>{hv().attr('d',null);tip.style.opacity=0};
-  gk.selectAll('path.co').data(CTY.F,f=>f.id).join('path').attr('d',f=>f.d).each(function(f){
-    const d=by.get(f.eid);this.setAttribute('class',d?'co sc':'co');this.style.fill=d?(d.alt?`url(#h${band(d.score)})`:COL[band(d.score)]):'';
-    if(d){this.setAttribute('tabindex',0);this.setAttribute('role','link');this.setAttribute('aria-label',`${d.name}, ${d.st}: score ${d.score.toFixed(0)}${d.alt?', different scoring system':''}`)}
-    else for(const a of ['tabindex','role','aria-label'])this.removeAttribute(a)})
-    .on('mouseenter mousemove focus',over).on('mouseleave blur',out)
-    .on('click',(ev,f)=>{const d=by.get(f.eid);if(d)location.hash=link(d);else{const s=states.features.find(s=>s.id===f.id.slice(0,2));if(s)zoomTo(bounds(s),20)}})
-    .on('keydown',(ev,f)=>{const d=by.get(f.eid);if(d&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();location.hash=link(d)}});
-  gk.selectAll('path.sb').data([CTY.ld,st?CTY.sel[st]=CTY.sel[st]||path(CTY.outline(st)):null]).join('path').attr('class',(_,i)=>i?'sb sel':'sb').attr('d',d=>d).raise();
-  gk.selectAll('path.hv').data([0]).join('path').attr('class','hv').attr('d',null).raise();
-  return V.filter(d=>!CTY.has.has(d.id));
+const loadCty=()=>loadCty.p=loadCty.p||fetch('counties.json?v=2').then(r=>{if(!r.ok)throw 0;return r.json()}).then(t=>{
+  const code=Object.fromEntries(Object.entries(STATE).map(([k,n])=>[n,k])),ab={},ent={},sides=t.a.map(()=>[]);
+  for(const f of states.features)ab[f.id]=code[f.properties.name];
+  for(const e of E)if(e.cat==='County')ent[e.st+'|'+e.name]=e.id;
+  // each line as path steps, forwards and backwards
+  const fw=t.a.map(a=>{let d='';for(let i=2;i<a.length;i+=2)d+=a[i]+' '+a[i+1]+' ';return d}),
+    bw=t.a.map(a=>{let d='';for(let i=a.length-2;i>1;i-=2)d+=-a[i]+' '+-a[i+1]+' ';return d}),
+    end=t.a.map(a=>{let x=a[0],y=a[1];for(let i=2;i<a.length;i+=2){x+=a[i];y+=a[i+1]}return [x,y]});
+  const F=t.c.map(([id,n,x,rings])=>{
+    const s=ab[id.slice(0,2)];let d='',b=[1/0,1/0,-1/0,-1/0];
+    const pts=rings.map(r=>{const P=[];d+='M'+(r[0]<0?end[~r[0]]:t.a[r[0]].slice(0,2)).join(' ')+'l';
+      for(const i of r){const a=t.a[i<0?~i:i];sides[i<0?~i:i].push(s);d+=i<0?bw[~i]:fw[i];
+        let [X,Y]=i<0?end[~i]:a;P.push(X,Y);if(i<0)for(let k=a.length-2;k>1;k-=2)P.push(X-=a[k],Y-=a[k+1]);else for(let k=2;k<a.length;k+=2)P.push(X+=a[k],Y+=a[k+1])}
+      d+='z';for(let k=0;k<P.length;k+=2){b[0]=Math.min(b[0],P[k]);b[1]=Math.min(b[1],P[k+1]);b[2]=Math.max(b[2],P[k]);b[3]=Math.max(b[3],P[k+1])}return P});
+    return {id,n,x,st:s,eid:ent[s+'|'+n],d,b,pts}});
+  const line=ok=>t.a.map((a,i)=>ok(sides[i])?'M'+a[0]+' '+a[1]+'l'+fw[i]:'').join('');
+  CTY={u:t.s,F,sel:{},line,has:new Set(F.map(f=>f.eid).filter(i=>i!==undefined))};
+  const defs=svg.append('defs');for(const k in COL){const p=defs.append('pattern').attr('id','h'+k).attr('width',6).attr('height',6).attr('patternUnits','userSpaceOnUse');p.append('rect').attr('width',6).attr('height',6).style('fill','var(--panel)');p.append('rect').attr('width',3.6).attr('height',6).attr('fill',COL[k])}
+  gk.append('path').attr('class','co land').attr('d',F.map(f=>f.d).join(''));
+  for(const k of ['g','y','r','hg','hy','hr'])gk.append('path').attr('class','co c-'+k).attr('fill-rule','evenodd').style('fill',k[1]?`url(#${k})`:COL[k]);
+  gk.append('path').attr('class','co cb').attr('d',line(s=>s.length>1&&s[0]===s[1]));
+  gk.append('path').attr('class','co sb').attr('d',line(s=>s.length>1&&s[0]!==s[1]));
+  gk.append('path').attr('class','co sb sl');gk.append('path').attr('class','co hv');
+});
+// the county under the pointer
+function ctyAt(ev){
+  const [X,Y]=d3.pointer(ev,gk.node());
+  return CTY.F.find(f=>{const b=f.b;if(X<b[0]||X>b[2]||Y<b[1]||Y>b[3])return false;let t=false;
+    for(const P of f.pts)for(let i=0,j=P.length-2;i<P.length;j=i,i+=2)if((P[i+1]>Y)!==(P[j+1]>Y)&&X<(P[j]-P[i])*(Y-P[i+1])/(P[j+1]-P[i+1])+P[i])t=!t;return t});
+}
+let ctyOn=false,ctyHov=null,ctyBy=new Map();
+function ctyOver(f,ev){
+  const d=f&&ctyBy.get(f.eid);svg.classed('on',!!d);
+  if(f!==ctyHov){ctyHov=f;gk.select('.hv').attr('d',f?f.d:null)}
+  if(!f){tip.style.opacity=0;return}
+  showTip(svg.node(),d,d?null:`<b>${esc(f.n)}, ${f.st}</b>${f.x?'No separate county government':f.eid===undefined?'Not scored yet':(fy?'No score for this year, or hidden':'Hidden')+' by the filters'}`,ev);
+}
+svg.on('pointermove.cty',ev=>{if(ctyOn&&!ev.buttons)ctyOver(ev.target.closest('.st')?null:ctyAt(ev)||null,ev)}).on('pointerleave.cty',()=>{if(ctyOn)ctyOver(null)})
+  .on('click.cty',ev=>{if(!ctyOn||ev.target.closest('.st'))return;const f=ctyAt(ev);if(!f)return;const d=ctyBy.get(f.eid);
+    if(d)location.hash=link(d);else{const s=states.features.find(s=>s.id===f.id.slice(0,2));if(s)zoomTo(bounds(s),20)}});
+// true once the shapes are on the map (or still loading); the dots are then left alone
+function drawCty(us){
+  const want=sample==='County'&&!loadCty.bad;ctyOn=!!(want&&CTY);
+  if(want&&!CTY)loadCty().then(()=>{if($('detail').style.display!=='block')draw()}).catch(()=>{loadCty.bad=true;draw()});
+  svg.classed('cty',ctyOn);$('nd').hidden=ctyOn;$('nc').hidden=$('ng').hidden=!ctyOn;$('nz').textContent=ctyOn?'a gray county':'a state';
+  gk.style('display',ctyOn?null:'none');if(ctyOn)gc.remove();else if(!gc.node().parentNode)zg.node().append(gc.node());gc.attr('opacity',want&&!ctyOn?.3:null);
+  gs.selectAll('path.st').style('display',f=>ctyOn&&f.id!=='72'?'none':null);
+  if(!ctyOn)return want;
+  CTY.k=us.scale()/CTY.u;const [x,y]=us.translate();gk.attr('transform',`translate(${x},${y}) scale(${CTY.k})`);
+  const V=visible(),D={};ctyBy=new Map(V.map(d=>[d.id,d]));
+  for(const f of CTY.F){const d=ctyBy.get(f.eid);if(d){const k=(d.alt?'h':'')+band(d.score);D[k]=(D[k]||'')+f.d}}
+  for(const k of ['g','y','r','hg','hy','hr'])gk.select('.c-'+k).attr('d',D[k]||null);
+  gk.select('.sl').attr('d',st?CTY.sel[st]=CTY.sel[st]||CTY.line(s=>(s[0]===st)!==(s[1]===st)):null);
+  ctyHov=null;gk.select('.hv').attr('d',null);return true;
+}
+// projection and state outlines, worked out again only when the map changes size
+let GEO=null;
+function geo(W,H){
+  const us=d3.geoAlbersUsa().fitExtent([[6,6],[W-6,H-6]],states),box=[[W*0.875,H*0.90],[W-8,H-8]];
+  const pr=d3.geoMercator().fitExtent(box,{type:'MultiPoint',coordinates:[[-67.28,17.92],[-65.22,18.53]]}),usPath=d3.geoPath(us),prPath=d3.geoPath(pr);
+  const path=f=>f.id==='72'?prPath(f):usPath(f),D=new Map(states.features.map(f=>[f,path(f)]));path.bounds=f=>(f.id==='72'?prPath:usPath).bounds(f);
+  return {W,us,box,path,d:f=>D.get(f),proj:p=>p[1]<19&&p[0]>-68&&p[0]<-65?pr(p):us(p)};
 }
 function draw(){
   if(!states)return;
@@ -453,15 +488,14 @@ function draw(){
   const resized=W!==W0;if(resized){W0=W;H0=H;svg.call(zoom.transform,d3.zoomIdentity)}
   svg.attr('viewBox',`0 0 ${W} ${H}`).attr('height',H);
   zoom.translateExtent([[0,0],[W,H]]).extent([[0,0],[W,H]]);
-  const us=d3.geoAlbersUsa().fitExtent([[6,6],[W-6,H-6]],states),box=[[W*0.875,H*0.90],[W-8,H-8]];
-  const pr=d3.geoMercator().fitExtent(box,{type:'MultiPoint',coordinates:[[-67.28,17.92],[-65.22,18.53]]}),usPath=d3.geoPath(us),prPath=d3.geoPath(pr);
-  proj=p=>p[1]<19&&p[0]>-68&&p[0]<-65?pr(p):us(p);
-  const path=f=>f.id==='72'?prPath(f):usPath(f);path.bounds=f=>(f.id==='72'?prPath:usPath).bounds(f);bounds=path.bounds;
-  gs.selectAll('path.st').data(states.features).join('path').attr('class',f=>st&&f.properties.name===STATE[st]?'st sel':'st').attr('d',path)
+  if(!GEO||GEO.W!==W)GEO=geo(W,H);
+  const {us,box,path}=GEO;proj=GEO.proj;bounds=path.bounds;
+  gs.selectAll('path.st').data(states.features).join('path').attr('class',f=>st&&f.properties.name===STATE[st]?'st sel':'st').attr('d',GEO.d)
     .on('click',(ev,f)=>{const b=path.bounds(f);zoomTo([b[0],b[1]],20)});
   gs.selectAll('text').data(['Puerto Rico']).join('text').attr('class','prl').attr('x',(box[0][0]+box[1][0])/2).attr('y',box[0][1]-5).style('display',W<600?'none':null).text(d=>d);
   const r=R=Math.max(3.2,Math.min(6,W/170));
-  const V=drawCty(visible().sort((a,b)=>b.score-a.score),path);
+  if(drawCty(us)){restyle();if(resized&&st)zoomHome(0);return}
+  const V=visible().sort((a,b)=>b.score-a.score);
   gc.selectAll('circle').data(V,d=>d.id).join('circle')
     .attr('cx',d=>(proj([d.lon,d.lat])||[-99,-99])[0]).attr('cy',d=>(proj([d.lon,d.lat])||[-99,-99])[1])
     .attr('r',r).attr('class',d=>d.alt?'alt':null).style('--c',d=>COL[band(d.score)]).attr('fill',d=>COL[band(d.score)]).attr('tabindex',0).attr('role','link')
