@@ -138,6 +138,7 @@ th[aria-sort=descending] button::after{content:" ↓"}
   <div class="wrap">
     <div class="bar">
       <div class="seg" id="samples" role="group" aria-label="Category"></div>
+      <button type="button" class="chip" id="shp" style="display:none">Show county shapes</button>
       <div class="seg" id="bands" role="group" aria-label="Score band"></div>
       <button type="button" class="chip" id="altchip" aria-pressed="true"><span class="ring"></span>Different scoring</button>
       <select id="state" aria-label="State"><option value="">All states</option></select>
@@ -416,9 +417,9 @@ function zoomHome(ms=650){
 $('zin').addEventListener('click',()=>svg.transition().duration(300).call(zoom.scaleBy,2));
 $('zout').addEventListener('click',()=>svg.transition().duration(300).call(zoom.scaleBy,0.5));
 $('zreset').addEventListener('click',()=>svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity));
-// county outlines (counties.json, made by scripts/counties.py), loaded the first time the Counties filter is used.
+// county outlines (counties.json, made by scripts/counties.py), loaded the first time the county shapes button is used.
 // They come already projected and are drawn as a few large paths, one per color, so that slow computers can keep up
-let CTY=null;
+let CTY=null,shapes=false;      // dots are the default; the button under Counties turns the shapes on
 const loadCty=()=>loadCty.p=loadCty.p||fetch('counties.json?v=2').then(r=>{if(!r.ok)throw 0;return r.json()}).then(t=>{
   const code=Object.fromEntries(Object.entries(STATE).map(([k,n])=>[n,k])),ab={},ent={},sides=t.a.map(()=>[]);
   for(const f of states.features)ab[f.id]=code[f.properties.name];
@@ -461,7 +462,7 @@ svg.on('pointermove.cty',ev=>{if(ctyOn&&!ev.buttons)ctyOver(ev.target.closest('.
     if(d)location.hash=link(d);else{const s=states.features.find(s=>s.id===f.id.slice(0,2));if(s)zoomTo(bounds(s),20)}});
 // true once the shapes are on the map (or still loading); the dots are then left alone
 function drawCty(us){
-  const want=sample==='County'&&!loadCty.bad;ctyOn=!!(want&&CTY);
+  const want=sample==='County'&&shapes&&!loadCty.bad;$('shp').style.display=sample==='County'&&!loadCty.bad?'':'none';$('shp').textContent=shapes?'Show dots':'Show county shapes';ctyOn=!!(want&&CTY);
   if(want&&!CTY)loadCty().then(()=>{if($('detail').style.display!=='block')draw()}).catch(()=>{loadCty.bad=true;draw()});
   svg.classed('cty',ctyOn);$('nd').hidden=ctyOn;$('nc').hidden=$('ng').hidden=!ctyOn;$('nz').textContent=ctyOn?'a gray county':'a state';
   gk.style('display',ctyOn?null:'none');if(ctyOn)gc.remove();else if(!gc.node().parentNode)zg.node().append(gc.node());gc.attr('opacity',want&&!ctyOn?.3:null);
@@ -654,10 +655,11 @@ async function route(){
   else{document.title='Fiscal Health Scores for US Local Governments';tip.style.opacity=0;draw();if(/^#(method|standard)$/.test(location.hash))$(location.hash.slice(1)).scrollIntoView()}
 }
 
-$('samples').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;sample=t.dataset.s;for(const x of $('samples').children)x.setAttribute('aria-pressed',x===t);refresh()});
+$('samples').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;sample=t.dataset.s;shapes=false;for(const x of $('samples').children)x.setAttribute('aria-pressed',x===t);refresh()});
 $('state').addEventListener('change',ev=>{st=ev.target.value;showAll=false;refresh();zoomHome()});
 $('fy').addEventListener('change',async ev=>{const v=ev.target.value;if(v&&!HIST)await loadHist();if($('fy').value!==v)return;fy=v;showAll=false;refresh()});
 $('bands').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;on[t.dataset.b]=!on[t.dataset.b];t.setAttribute('aria-pressed',on[t.dataset.b]);refresh()});
+$('shp').addEventListener('click',()=>{shapes=!shapes;draw()});
 $('altchip').addEventListener('click',ev=>{alt=!alt;ev.currentTarget.setAttribute('aria-pressed',alt);refresh()});
 const mrow=(n,p,q)=>{const v=k=>fmtR(p[k],p.fmt)+(q?`<br><span class="nj">New Jersey: ${fmtR(q[k],q.fmt)}</span>`:'');return `<tr style="cursor:default"><td>${n}</td><td class="n">${p.w}</td><td class="n">${v('min')}${p.min>p.max?'<br><span class="nj">at or above</span>':''}</td><td class="n">${v('max')}</td></tr>`},mtot=a=>`<tr class="mtot" style="cursor:default"><td>Total</td><td class="n">${a.reduce((x,p)=>x+p.w,0)}</td><td class="n"></td><td class="n"></td></tr>`;
 $('srows').innerHTML=['Government-wide unrestricted net position divided by expenses','Government-wide long-term liabilities divided by revenue','Unrestricted General Fund balance divided by General Fund expenditures','Home value change, one year','Employment change, one year'].map((n,k)=>k===2?mrow(n,P[k]).replace('2.0%','2.0%<br><span class="nj">lower above 250,000 people</span>').replace('32.0%','32.0%<br><span class="nj">lower above 250,000 people</span>'):mrow(n,P[k])).join('')+mtot(P);
