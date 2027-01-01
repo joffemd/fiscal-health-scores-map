@@ -5,7 +5,11 @@
 Reads data/fy2025.json, data/fy2026.json and so on. A government keeps its place in the list when a newer year is added, so links to its
 page (#e-123) go on working. The older years go to history.json, which the page reads when someone picks a year. "fy" is the year of the score shown and "prev" the older scores, newest first. "newer" is a later year whose
 report is in the archive but could not be scored yet (data/waiting_YEAR.json, written by weekly.py). Every script that saves a
-year runs this, so there is normally no need to run it by hand."""
+year runs this, so there is normally no need to run it by hand.
+A score from a report for fiscal year 2024 or earlier loses points only if the government is on the late filers list (late-filers.json), which
+gives the evidence that its 2025 report is past due: 5 points if its latest report is for 2024, 10 if it is older. "fin" is then the financial
+score, "ded" the points taken off, and "score" the total, never below 0. There is no deduction if a 2025 or later report is in hand, scored or not.
+The yearly files keep the financial scores. Taking a government off the late list removes its deduction the next time this runs."""
 import sys,os,json,glob,re
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 key=lambda e:(e['st'],e['name'])
@@ -29,6 +33,15 @@ def merge(Y,order=(),wait={},hist=None):
         R.append(e)
         if len(h)>1 and hist is not None: hist[str(i)]=[{k:v for k,v in x.items() if k not in('id','lat','lon','cat')} for x in h[1:]]
     return R
+def deduct(R):
+    """take points off old scores of governments whose 2025 report is past due"""
+    old=[e for e in R if e['fy']<2025 and max(e['fy'],e.get('newer',0))<2025]
+    if not old: return
+    sys.path.insert(0,os.path.join(ROOT,'scripts')); import weekly as w
+    late={w.latepid(x) for x in json.load(open(os.path.join(ROOT,'late-filers.json'),encoding='utf-8'))['rows']}
+    for e in old:
+        if any(u['pid'] in late for u in w.find(e['st'],e['name'],e['region'])[:1]):
+            e['fin']=e['score']; e['ded']=5 if max(e['fy'],e.get('newer',0))==2024 else 10; e['score']=round(max(0,e['fin']-e['ded']),1)
 def build():
     p=os.path.join(ROOT,'entities.json'); old=[key(e) for e in json.load(open(p,encoding='utf-8'))] if os.path.exists(p) else []
     H={}; wait={}
@@ -37,6 +50,7 @@ def build():
         if os.path.exists(q):
             for st,n in json.load(open(q,encoding='utf-8')): wait.setdefault((st,n),[]).append(y)
     R=merge({y:json.load(open(f,encoding='utf-8')) for y,f in years().items()},old,wait,H)
+    deduct(R)
     with open(os.path.join(ROOT,'entities.json'),'w',encoding='utf-8',newline='\n') as o: o.write('[\n'+',\n'.join(json.dumps(e,separators=(',',':')) for e in R)+'\n]\n')
     with open(os.path.join(ROOT,'history.json'),'w',encoding='utf-8',newline='\n') as o: o.write('{\n'+',\n'.join(json.dumps(k)+':'+json.dumps(v,separators=(',',':')) for k,v in H.items())+'\n}\n')   # older years in full, for the year menu and comparisons
     return R

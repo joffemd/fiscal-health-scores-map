@@ -15,6 +15,8 @@ These instructions are for Claude Code running on Marc's Windows laptop, after t
 
 The commands below work on fiscal year 2025. For another year add `--year 2026` right after the script's name and give that year's archive, for example `python scripts/weekly.py --year 2026 "C:\Users\joffe\OneDrive\ACFR_2026" --save`. Files of other years carry the year in their names (`report_links_2026.json`, `weekly_report_2026.md`). Every save rebuilds `entities.json` with each government's newest scored year. After scoring a later year, run `python scripts/compare.py --year 2026` and read the large changes by hand. The report button for a year works only after its General Purpose folder is shared and the link is added to `SHARES` in `scripts/links.py`. The reviewer page still works on the FY2025 records.
 
+**Scores from 2024 and 2023 reports.** A government with no 2025 or 2026 score shows its score from a 2024 or 2023 report. `scripts/latest.py` takes 5 points off if its latest report is for 2024, or 10 if it is for 2023, but only if the government is on the late filers list, which gives the evidence that its 2025 report is past due. Everyone else keeps the full score. A government whose 2025 report is in hand but not scored is listed in `data/waiting_2025.json` and loses no points. Once the 2025 report is scored or the government comes off the late filers list, the deduction goes away the next time anything is saved. Never put a deduction in the yearly files: they hold the financial scores.
+
 ## Steps
 
 1. Recheck the Federal Audit Clearinghouse and the state repositories for reports that arrived since last week. In PowerShell:

@@ -6,10 +6,12 @@ Text goes to TEXT_FOLDER as NAME.txt.gz. A report that has text in any of the fo
 import sys,os,json,gzip,subprocess
 from concurrent.futures import ThreadPoolExecutor
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0,os.path.join(ROOT,'scripts','extract'))
+from fy import per
 EXE=os.environ.get('PDFTOTEXT') or r'C:\poppler\poppler-26.09.0\Library\bin\pdftotext.exe'
 def main():
     if len(sys.argv)<3: sys.exit(__doc__)
-    arc,out=sys.argv[1:3]; F=json.load(open(os.path.join(ROOT,'report_links.json'),encoding='utf-8'))['files']; W={}
+    arc,out=sys.argv[1:3]; F=json.load(open(os.path.join(ROOT,per('report_links.json')),encoding='utf-8'))['files']; W={}
     for d,_,fs in os.walk(arc):
         for f in fs: W.setdefault(f,os.path.join(d,f))
     names=sorted({os.path.basename(f) for f in F.values()}); T=lambda d,f: os.path.join(d,f[:-4]+'.txt.gz')

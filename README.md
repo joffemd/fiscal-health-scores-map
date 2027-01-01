@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of the latest available fiscal health scores for 10571 US cities, towns, villages, boroughs, counties, parishes and townships (6983 Cities, Towns and Villages, 1910 Counties and 1678 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Cities, Towns & Villages, Counties or Townships (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of the latest available fiscal health scores for 11822 US cities, towns, villages, boroughs, counties, parishes and townships (7969 Cities, Towns and Villages, 2102 Counties and 1751 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Cities, Towns & Villages, Counties or Townships (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -424,3 +424,12 @@ Checking the links also found scores that rested on the wrong file. On December 
 - **Added.** Seventy governments of 10,000 or more people whose newest filing in the Federal Audit Clearinghouse covers fiscal year 2023 or earlier. The first list had missed them because it started from FY2024 filings. The list now has 295.
 - **Rule.** Marc decided on December 31, 2026 that a government with no filing in the clearinghouse is counted as late, so its own website need not be searched. Of the 70, 29 had no other evidence of lateness, and for 21 of those the government's website was not opened.
 - **Left out.** Hayden, ID (2025 audit found) and nine counties believed to be audited two years at a time: Yankton, Clay, Oglala Lakota and Lake, SD; Bates, Cedar, Perry and Mississippi, MO; and Ramsey, ND. Perry and Mississippi, MO are assumed from similar counties.
+
+### January 1, 2027: scores from 2024 and 2023 reports
+
+- **Added.** 1,251 governments with no scored 2025 or 2026 report: 910 from their 2024 report and 341 from their 2023 report. The map now shows 11,822.
+- **Late report deduction.** Marc decided on January 1, 2027 that points come off only where a newer report is past due: 5 if the latest report is for 2024, 10 if it is for 2023. The evidence is the late filers list, so 165 governments have a deduction (123 of 5 points and 42 of 10), and 37 change color because of it. The page shows the financial score, the deduction and the total. The yearly files and workbooks hold the financial score only.
+- **No deduction.** The other 1,086 keep the full score. For 153 of them a 2025 or 2026 report is in hand but could not be scored yet, and the page says so.
+- **How they were read.** By the scripts used for 2025, and only where every figure tied to a statement total. Home values and jobs are for each report's own 12 months. 209 use the municipality's own employment figures, and the rest the county's.
+- **Left out after checking.** 43 governments: 13 whose report belongs to another government of the same name in a different county, 20 with a key figure that is not printed on the pages it was read from, and 10 with a figure that was misread or could not be confirmed.
+- **Not scored yet.** About 3,800 older reports, about half of them on a cash or state-rules basis and about 700 of them scans.
