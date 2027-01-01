@@ -84,6 +84,10 @@ header p{color:#c9d3ee;max-width:70ch;margin:.6em 0 0}
 #map{display:block;width:100%;height:auto}
 #map .st{fill:var(--land);stroke:var(--panel);stroke-width:1;vector-effect:non-scaling-stroke}
 #map circle{stroke:var(--border);cursor:pointer}
+#map .co{fill:var(--land);stroke:var(--panel);stroke-width:.5;vector-effect:non-scaling-stroke;cursor:zoom-in;outline:none}
+#map .co.sc{cursor:pointer}
+#map .sb,#map .hv{fill:none;stroke:var(--panel);stroke-width:1.6;vector-effect:non-scaling-stroke;pointer-events:none}
+#map .sb.sel,#map .hv{stroke:var(--ink)}#map .hv{stroke-width:2}
 #map .st{cursor:zoom-in}
 #map .prl{fill:var(--ink);opacity:.7;text-anchor:middle;pointer-events:none}
 .zoomwrap{position:sticky;top:12px;height:0;z-index:5}
@@ -146,7 +150,7 @@ th[aria-sort=descending] button::after{content:" ↓"}
       <div class="zhint" id="zhint">Use Ctrl + scroll (⌘ + scroll on Mac) to zoom the map</div>
       <p class="note" id="loading">Loading map and data…</p>
     </div>
-    <p class="note">Each dot is one government. Hollow dots are governments scored with a <a href="#method" id="mlink" style="color:inherit">different system</a>, because their reports do not follow GAAP; the rest use the <a href="#standard" style="color:inherit">standard system</a>. Hover for its name and score; click for the full scoring detail. Zoom with the + and − buttons, Ctrl/⌘ + scroll, a pinch, double-clicking a spot (Shift + double-click zooms out), or by clicking a state, and drag to pan. Searching zooms the map to the matching governments.</p>
+    <p class="note"><span id="nd">Each dot is one government. Hollow dots are governments</span><span id="nc" hidden>Each shape is one county. Striped shapes are counties</span> scored with a <a href="#method" id="mlink" style="color:inherit">different system</a>, because their reports do not follow GAAP; the rest use the <a href="#standard" style="color:inherit">standard system</a>. <span id="ng" hidden>Gray counties have no score yet, have no separate county government, or are hidden by the filters. </span>Hover for its name and score; click for the full scoring detail. Zoom with the + and − buttons, Ctrl/⌘ + scroll, a pinch, double-clicking a spot (Shift + double-click zooms out), or by clicking <span id="nz">a state</span>, and drag to pan. Searching zooms the map to the matching governments.</p>
     <section id="results">
       <div class="rhead"><h2 id="rtitle">Ranked list</h2><label>Sort by <select id="sort"></select></label></div>
       <div class="scroll">
@@ -387,14 +391,14 @@ function kpis(){
   $('kpis').innerHTML=[[L.length,'governments'],[c.g,'<span class="dot" style="background:'+COL.g+'"></span>score 70+'],[c.y,'<span class="dot" style="background:'+COL.y+'"></span>score 50–69'],[c.r,'<span class="dot" style="background:'+COL.r+'"></span>score below 50'],[med.toFixed(1),'median score'+(alt?' (standard system)':'')]].map(([b,s])=>`<div class="kpi"><b>${typeof b==='number'?b.toLocaleString('en-US'):b}</b><span>${s}</span></div>`).join('');
 }
 
-const svg=d3.select('#map'),tip=$('tip'),zg=svg.append('g'),gs=zg.append('g'),gc=zg.append('g');
+const svg=d3.select('#map'),tip=$('tip'),zg=svg.append('g'),gs=zg.append('g'),gk=zg.append('g'),gc=zg.append('g');
 let proj,bounds,W0=0,H0=0,R=4,K=1;
 const zoom=d3.zoom().scaleExtent([1,40])
   .filter(ev=>{if(ev.type==='wheel'){if(ev.ctrlKey||ev.metaKey)return true;flashHint();return false}return !ev.button})
   .on('zoom',ev=>{zg.attr('transform',ev.transform);K=ev.transform.k;restyle();tip.style.opacity=0});
 svg.call(zoom);
 let hintT;function flashHint(){const h=$('zhint');h.style.opacity=1;clearTimeout(hintT);hintT=setTimeout(()=>h.style.opacity=0,1200)}
-function restyle(){gc.selectAll('circle').attr('r',R/Math.pow(K,0.8)).attr('stroke-width',d=>d.alt?R*0.62/Math.pow(K,0.8):1.2/K);gs.selectAll('path').attr('stroke-width',1/K);gs.selectAll('text').attr('font-size',11/Math.pow(K,0.85))}
+function restyle(){gc.selectAll('circle').attr('r',R/Math.pow(K,0.8)).attr('stroke-width',d=>d.alt?R*0.62/Math.pow(K,0.8):1.2/K);gs.selectAll('path').attr('stroke-width',1/K);svg.selectAll('pattern').attr('patternTransform',`rotate(45) scale(${1/K})`);gs.selectAll('text').attr('font-size',11/Math.pow(K,0.85))}
 function zoomTo(pts,maxK,pad=Math.max(30,W0*0.04),ms=650){
   if(!pts.length)return;
   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
@@ -411,6 +415,38 @@ function zoomHome(ms=650){
 $('zin').addEventListener('click',()=>svg.transition().duration(300).call(zoom.scaleBy,2));
 $('zout').addEventListener('click',()=>svg.transition().duration(300).call(zoom.scaleBy,0.5));
 $('zreset').addEventListener('click',()=>svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity));
+// county outlines (counties.json, from Census files), loaded the first time the Counties filter is used
+let CTY=null;
+const loadCty=()=>loadCty.p=loadCty.p||fetch('counties.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(t=>{
+  const code=Object.fromEntries(Object.entries(STATE).map(([k,n])=>[n,k])),ab={};for(const f of states.features)ab[f.id]=code[f.properties.name];
+  const ent={};for(const e of E)if(e.cat==='County')ent[e.st+'|'+e.name]=e.id;
+  const o=t.objects.counties,F=topojson.feature(t,o).features;
+  for(const f of F){f.st=ab[f.id.slice(0,2)];f.eid=ent[f.st+'|'+f.properties.n]}
+  CTY={F,has:new Set(F.map(f=>f.eid).filter(i=>i!==undefined)),lines:topojson.mesh(t,o,(a,b)=>a!==b&&a.id.slice(0,2)!==b.id.slice(0,2)),
+    outline:s=>topojson.mesh(t,{type:'GeometryCollection',geometries:o.geometries.filter(g=>ab[g.id.slice(0,2)]===s)},(a,b)=>a===b)};
+  const defs=svg.append('defs');for(const k in COL){const p=defs.append('pattern').attr('id','h'+k).attr('width',6).attr('height',6).attr('patternUnits','userSpaceOnUse').attr('patternTransform',`rotate(45) scale(${1/K})`);p.append('rect').attr('width',6).attr('height',6).style('fill','var(--panel)');p.append('rect').attr('width',3.6).attr('height',6).attr('fill',COL[k])}
+}).then(()=>{if(sample==='County'&&$('detail').style.display!=='block')draw()}).catch(()=>{loadCty.p=null});
+function drawCty(V,path){
+  const show=sample==='County'&&CTY;
+  if(sample==='County'&&!CTY)loadCty();
+  $('nd').hidden=!!show;$('nz').textContent=show?'a gray county':'a state';$('nc').hidden=$('ng').hidden=!show;
+  gk.style('display',show?null:'none');gs.selectAll('path.st').style('display',f=>show&&f.id!=='72'?'none':null);
+  if(!show)return V;
+  if(CTY.w!==W0){CTY.w=W0;for(const f of CTY.F)f.d=path(f);CTY.ld=path(CTY.lines);CTY.sel={}}
+  const by=new Map(V.map(d=>[d.id,d])),hv=()=>gk.select('.hv');
+  const lab=(f,d)=>d?null:`<b>${esc(f.properties.n)}, ${f.st}</b>${f.properties.x?'No separate county government':f.eid===undefined?'Not scored yet':(fy?'No score for this year, or hidden':'Hidden')+' by the filters'}`;
+  const over=function(ev,f){const d=by.get(f.eid);hv().attr('d',f.d);showTip(this,d,lab(f,d),ev.type==='focus'?null:ev)},out=()=>{hv().attr('d',null);tip.style.opacity=0};
+  gk.selectAll('path.co').data(CTY.F,f=>f.id).join('path').attr('d',f=>f.d).each(function(f){
+    const d=by.get(f.eid);this.setAttribute('class',d?'co sc':'co');this.style.fill=d?(d.alt?`url(#h${band(d.score)})`:COL[band(d.score)]):'';
+    if(d){this.setAttribute('tabindex',0);this.setAttribute('role','link');this.setAttribute('aria-label',`${d.name}, ${d.st}: score ${d.score.toFixed(0)}${d.alt?', different scoring system':''}`)}
+    else for(const a of ['tabindex','role','aria-label'])this.removeAttribute(a)})
+    .on('mouseenter mousemove focus',over).on('mouseleave blur',out)
+    .on('click',(ev,f)=>{const d=by.get(f.eid);if(d)location.hash=link(d);else{const s=states.features.find(s=>s.id===f.id.slice(0,2));if(s)zoomTo(bounds(s),20)}})
+    .on('keydown',(ev,f)=>{const d=by.get(f.eid);if(d&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();location.hash=link(d)}});
+  gk.selectAll('path.sb').data([CTY.ld,st?CTY.sel[st]=CTY.sel[st]||path(CTY.outline(st)):null]).join('path').attr('class',(_,i)=>i?'sb sel':'sb').attr('d',d=>d).raise();
+  gk.selectAll('path.hv').data([0]).join('path').attr('class','hv').attr('d',null).raise();
+  return V.filter(d=>!CTY.has.has(d.id));
+}
 function draw(){
   if(!states)return;
   const W=svg.node().clientWidth||900,H=Math.round(W*0.62);
@@ -425,7 +461,7 @@ function draw(){
     .on('click',(ev,f)=>{const b=path.bounds(f);zoomTo([b[0],b[1]],20)});
   gs.selectAll('text').data(['Puerto Rico']).join('text').attr('class','prl').attr('x',(box[0][0]+box[1][0])/2).attr('y',box[0][1]-5).style('display',W<600?'none':null).text(d=>d);
   const r=R=Math.max(3.2,Math.min(6,W/170));
-  const V=visible().sort((a,b)=>b.score-a.score);
+  const V=drawCty(visible().sort((a,b)=>b.score-a.score),path);
   gc.selectAll('circle').data(V,d=>d.id).join('circle')
     .attr('cx',d=>(proj([d.lon,d.lat])||[-99,-99])[0]).attr('cy',d=>(proj([d.lon,d.lat])||[-99,-99])[1])
     .attr('r',r).attr('class',d=>d.alt?'alt':null).style('--c',d=>COL[band(d.score)]).attr('fill',d=>COL[band(d.score)]).attr('tabindex',0).attr('role','link')
@@ -443,11 +479,11 @@ let qT;function zoomToMatches(){
     if(P.length&&P.length<=60)zoomTo(P,P.length===1?6:14);
   },350);
 }
-function showTip(el,d){
+function showTip(el,d,text,at){
   const box=$('map').getBoundingClientRect(),c=el.getBoundingClientRect(),host=tip.parentElement.getBoundingClientRect();
-  tip.innerHTML=`<b>${esc(d.name)}, ${esc(d.st)}</b>Score ${d.score.toFixed(1)} · ${BANDNAME[band(d.score)]} · FY ${d.fy}${d.ded?`<br>Financial score ${d.fin.toFixed(1)}, less ${d.ded} for a late report`:''}${chg(d)?`<br>${chgT(chg(d))} from FY ${chg(d).y}`:''}${d.alt?'<br>Different scoring system ('+ALT[d.alt].n+')':''}`;
-  let x=c.left+c.width/2-host.left;const half=tip.offsetWidth/2;x=Math.max(half+4,Math.min(host.width-half-4,x));
-  tip.style.left=x+'px';tip.style.top=(c.top-host.top)+'px';tip.style.opacity=1;
+  tip.innerHTML=text||`<b>${esc(d.name)}, ${esc(d.st)}</b>Score ${d.score.toFixed(1)} · ${BANDNAME[band(d.score)]} · FY ${d.fy}${d.ded?`<br>Financial score ${d.fin.toFixed(1)}, less ${d.ded.toFixed(1)} for a late report`:''}${chg(d)?`<br>${chgT(chg(d))} from FY ${chg(d).y}`:''}${d.alt?'<br>Different scoring system ('+ALT[d.alt].n+')':''}`;
+  let x=(at?at.clientX:c.left+c.width/2)-host.left;const half=tip.offsetWidth/2;x=Math.max(half+4,Math.min(host.width-half-4,x));
+  tip.style.left=x+'px';tip.style.top=((at?at.clientY:c.top)-host.top)+'px';tip.style.opacity=1;
 }
 function list(){
   const [k,d,,how]=SORTS[so],V=visible().filter(e=>k!=='chg'||chg(e)).sort((a,b)=>(k==='chg'?chg(a).d-chg(b).d:k==='pop'&&!(a.pop&&b.pop)?(!a.pop-!b.pop)*d:k==='score'||k==='pop'?a[k]-b[k]:COLL.compare(a[k],b[k]))*d||(k==='st'||k==='score'?0:a.score-b.score)||COLL.compare(a.name,b.name)||COLL.compare(a.st,b.st));

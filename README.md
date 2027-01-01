@@ -443,3 +443,9 @@ Checking the links also found scores that rested on the wrong file. On December 
 - **Corrected.** Terrell County, TX: 2024 revenue was $7,083,019, not $5,450,728. Its score does not change.
 - **Checks.** Columns, activities and opinions were run on both years. They found ten new records with a figure read from one column or missed, all corrected before publishing. 37 Arkansas reports are labeled unaudited by the state, and their pages say so.
 - **Still not scored.** 2,671 older reports, listed with reasons in the same workbook. The main ones are reports with no readable statements, scans, Arkansas's short Schedule 1 form (no pension figures), and reports that name a pension plan but give no liability.
+
+### January 1, 2027: county shapes
+
+- With the "Counties" filter on, the map draws each county as a shape in its score color. Striped shapes use the different scoring system. Gray shapes have no score, have no separate county government, or are hidden by the filters. Other views still use dots.
+- `counties.json` (0.24 MB compressed) loads the first time the filter is used. `scripts/counties.py` builds it from the Census Bureau's 2025 cartographic boundary file, which follows the shoreline. Territories are left out.
+- The page matches shapes to scores by state and name. All 2,265 scored counties match. If a newly scored county stays gray, run `scripts/counties.py` again; if it prints the county under "scored counties without a code", add it to `BY` in that script.
