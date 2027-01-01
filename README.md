@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of the latest available fiscal health scores for 10570 US cities, towns, villages, boroughs, counties, parishes and townships (6983 Cities, Towns and Villages, 1910 Counties and 1677 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Cities, Towns & Villages, Counties or Townships (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of the latest available fiscal health scores for 10571 US cities, towns, villages, boroughs, counties, parishes and townships (6983 Cities, Towns and Villages, 1910 Counties and 1678 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Cities, Towns & Villages, Counties or Townships (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 

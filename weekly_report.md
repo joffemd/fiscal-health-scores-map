@@ -2,7 +2,7 @@
 
 Saved.
 
-## Scored (36)
+## Scored (37)
 
 - Ouachita Parish, LA: 76.9 (population 157,874; LA Ouachita Parish Police Jury 2025.pdf)
 - Monroe County, IN: 83.7 (population 140,702; IN Monroe County 2025.pdf)
@@ -21,6 +21,7 @@ Saved.
 - Robertson County, TX: 88.9 (population 17,659; TX Robertson County 2025.pdf; cash-basis method)
 - Wayne County, IL: 94.6 (population 15,928; IL Wayne County 2025.pdf; cash-basis method)
 - Festus, MO: 99.7 (population 13,730; MO Festus 2025.pdf)
+- North Lebanon Township, PA: 100 (population 12,224; PA North Lebanon Township 2025.pdf)
 - St. Helena Parish, LA: 61.7 (population 10,857; LA St. Helena Parish Police Jury 2025.pdf)
 - Carroll, IA: 91.1 (population 10,125; IA Carroll 2025.pdf; cash-basis method)
 - Maplewood, MO: 87.4 (population 8,077; MO Maplewood (Report 2) 2025.pdf)
@@ -45,7 +46,7 @@ Saved.
 
 - Monroe County, IN
 
-## For review (43)
+## For review (42)
 
 Late filers first, then by population. Details are in weekly_review.json.
 
@@ -91,4 +92,3 @@ Late filers first, then by population. Details are in weekly_review.json.
 - Fenwick, CT (population 43): figures are ready, but there is no home values. File: CT Fenwick 2025.pdf
 - O'Brien County, IA (population 14,260): figures are ready, but there is no home value. File: IA O'Brien County 2025.pdf
 - DeWitt County, IL: figures are ready (cash basis), but there is no home value. File: IL DeWitt County 2025.pdf
-- North Lebanon Township, PA (population 12,224): on last week's list with figures ready but no county jobs. Its report is not in the archive on the desktop, so it was not read this week.
