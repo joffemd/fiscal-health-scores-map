@@ -36,7 +36,7 @@ def main():
             inp={w.INP[k]:v[k] for k in w.K}|{'ZHVI start':q['z0'],'ZHVI end':q['z1'],'Employment start':q['e0'],'Employment end':q['e1']}
             rt,pt,sc=w.score(v,(q['z0'],q['z1']),(q['e0'],q['e1']),q['pop']); P=loc[q['st']]; new=q['name'] not in row
             r=row.setdefault(q['name'],max([4,*row.values()])+1); old=None if new else E[at[(q['st'],q['name'])]]['score']
-            val={'State':q['st'],'Entity':q['name'],'Type':'State','Population':q['pop'],'Employment region':'Statewide','Fiscal year end':q['fye'],'FYE month':f'{y}-{m:02d}','Change months':mon,'LTL method':'snp_line_items_direct','Source ACFR file':q['file'],'ACFR pages used':q['pages'],'Home value source':'Statewide ZHVI'}|inp
+            val={'State':q['st'],'Entity':q['name'],'Type':'State','Population':q['pop'],'Employment region':'Statewide','Fiscal year end':q['fye'],'FYE month':f'{y}-{m:02d}','Change months':mon,'LTL method':'snp_line_items_direct','Source ACFR file':q['file'],'ACFR pages used':q['pages'],'Home value source':q.get('hvsrc','Statewide ZHVI')}|inp
             for c in range(1,ws.max_column+1):
                 a,b=src.cell(5,c),ws.cell(r,c)
                 if isinstance(a.value,str) and a.value.startswith('='): b.value=re.sub(r'(?<![\$\d])([A-Z]{1,2})5\b',lambda z:z.group(1)+str(r),a.value)
