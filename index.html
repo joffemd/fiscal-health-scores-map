@@ -543,7 +543,12 @@ function list(){
 }
 const COLL=new Intl.Collator('en',{numeric:true});
 $('sort').innerHTML=SORTS.map((s,i)=>`<option value="${i}">${s[2]}</option>`).join('');
-function refresh(){kpis();draw();list()}
+// the fiscal year menu counts the scores each year has under the chosen category, state and scoring system
+function fyCounts(){
+  const n={};for(const e of E)if((sample==='All'||e.cat===sample)&&(!st||e.st===st))for(const [y,,a] of [[e.fy,e.score,e.alt],...(e.prev||[])])if(alt||!a)n[y]=(n[y]||0)+1;
+  for(const o of $('fy').options)if(o.value)o.textContent=`Fiscal year ${o.value} (${(n[o.value]||0).toLocaleString('en-US')})`;
+}
+function refresh(){fyCounts();kpis();draw();list()}
 
 const info=(k,id)=>`<button type="button" class="i" aria-expanded="false" aria-controls="${id}" aria-label="What is ${k}?">i</button>`;
 const list2=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
@@ -693,7 +698,7 @@ let roT=0;const ro=new ResizeObserver(()=>{cancelAnimationFrame(roT);roT=request
 
 Promise.all([fetch('states.json').then(r=>r.json()),fetch('entities.json').then(r=>r.json()),fetch('court-cases.json').then(r=>r.json()).catch(()=>({}))]).then(([topo,ents,court])=>{COURT=court;
   states=topojson.feature(topo,topo.objects.states);{const f=states.features.find(f=>f.id==='72');if(f)f.geometry.coordinates=f.geometry.coordinates.filter(p=>p[0].every(c=>c[0]>-67.5))}E=ents;for(const e of E)if(/ City$/.test(e.cat))e.cat=CITY;
-  $('state').innerHTML+=[...new Set(E.map(e=>e.st))].sort((a,b)=>COLL.compare(STATE[a],STATE[b])).map(s=>`<option value="${s}">${STATE[s]}</option>`).join('');st=$('state').value;{const n={};for(const e of E)for(const y of yearsOf(e))n[y]=(n[y]||0)+1;$('fy').innerHTML+=Object.keys(n).sort().reverse().map(y=>`<option value="${y}">Fiscal year ${y} (${n[y].toLocaleString('en-US')})</option>`).join('');fy='';$('fy').value=''}$('dek').textContent=`Latest available fiscal health scores for ${E.length.toLocaleString('en-US')} US states, cities, towns, villages, boroughs, counties, parishes and townships, built from each government's annual financial report plus Zillow home values and BLS employment. Each score comes from the government's newest report that could be scored, for fiscal years 2023 to 2026. If a newer report is past due under federal or state audit rules, we take off 5 points when the latest report is for 2024 and 10 points when it is for 2023. Scores run 0 to 100; below 50 signals financial vulnerability. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.`;$('loading').remove();refresh();route();
+  $('state').innerHTML+=[...new Set(E.map(e=>e.st))].sort((a,b)=>COLL.compare(STATE[a],STATE[b])).map(s=>`<option value="${s}">${STATE[s]}</option>`).join('');st=$('state').value;$('fy').innerHTML+=[...new Set(E.flatMap(yearsOf))].sort().reverse().map(y=>`<option value="${y}">Fiscal year ${y}</option>`).join('');fy='';$('fy').value='';$('dek').textContent=`Latest available fiscal health scores for ${E.length.toLocaleString('en-US')} US states, cities, towns, villages, boroughs, counties, parishes and townships, built from each government's annual financial report plus Zillow home values and BLS employment. Each score comes from the government's newest report that could be scored, for fiscal years 2023 to 2026. If a newer report is past due under federal or state audit rules, we take off 5 points when the latest report is for 2024 and 10 points when it is for 2023. Scores run 0 to 100; below 50 signals financial vulnerability. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.`;$('loading').remove();refresh();route();
 }).catch(err=>{$('loading').textContent='The map data could not be loaded. Please reload the page.'});
 }
 </script>
