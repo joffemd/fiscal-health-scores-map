@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of the latest available fiscal health scores for 12873 US cities, towns, villages, boroughs, counties, parishes and townships (8751 Cities, Towns and Villages, 2268 Counties and 1854 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Cities, Towns & Villages, Counties or Townships (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of the latest available fiscal health scores for 12874 US cities, towns, villages, boroughs, counties, parishes and townships (8751 Cities, Towns and Villages, 2269 Counties and 1854 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Cities, Towns & Villages, Counties or Townships (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -451,7 +451,8 @@ Checking the links also found scores that rested on the wrong file. On December 
 - `counties.json` (0.22 MB compressed) loads the first time the button is used. Its outlines are already projected, and the page draws them as about ten large paths. The first version drew 3,144 separate shapes and could freeze a slow or busy computer. `scripts/counties.py` builds it from the Census Bureau's 2025 cartographic boundary file, which follows the shoreline. Territories are left out.
 - The page matches shapes to scores by state and name. All 2,265 scored counties match. If a newly scored county stays gray, run `scripts/counties.py` again; if it prints the county under "scored counties without a code", add it to `BY` in that script.
 
-### January 1, 2027: three scanned county reports
+### January 1, 2027: four scanned county reports
 
 - **Added.** Garfield County (90.7) and Beaver County (96.8), from their reports for the year ended December 31, 2025. Both are scans with no text, so the weekly script had held them. An automated reader took the figures from the page images, and the liability lines, net position, opening balance plus change, and General Fund balance lines add up in both. No figure was checked by a person.
 - **Esmeralda County, NV** (87.2), year ended June 30, 2025, was read the same way from a scan supplied by Marc. Zillow has no home values for the county, so the average of the two adjoining Nevada counties, Mineral and Nye, is used.
+- **Piute County, UT** (88.0), year ended December 31, 2025, was read the same way. Zillow's home values for the county start in 2025, so the average of the five adjoining counties (Beaver, Garfield, Iron, Sevier and Wayne) is used.
