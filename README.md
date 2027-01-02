@@ -2,7 +2,7 @@
 
 **Demonstration project.** Inputs have not been fully checked and should not be relied upon. Feedback: marc@publicsectorcredit.org
 
-An interactive map of the latest available fiscal health scores for 12929 US cities, towns, villages, boroughs, counties, parishes and townships (8789 Cities, Towns and Villages, 2282 Counties and 1858 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Cities, Towns & Villages, Counties or Townships (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
+An interactive map of the latest available fiscal health scores for 12931 US cities, towns, villages, boroughs, counties, parishes and townships (8789 Cities, Towns and Villages, 2284 Counties and 1858 Townships). Each government is a dot coloured by score (green 70+, yellow 50–69, red below 50). Filter by Cities, Towns & Villages, Counties or Townships (Michigan, Illinois and Pennsylvania-style civil townships, and New Jersey and Kansas townships; New England and New York towns, and Puerto Rico municipios, are listed as cities). Hover for the name and score; click for a detail page showing how the metrics add up and the financial and economic inputs behind them.
 
 ## Files
 
@@ -65,7 +65,7 @@ Financial data come from each government's ACFR for a fiscal year ending in 2025
 
 ### Governments that do not use GAAP: a different scoring system
 
-Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 2,409 governments are scored on four indicators instead: 371 in Kansas, 153 in New Jersey and 1,885 in 25 other states (AR, IA, ID, IL, IN, KY, MO, MS, ND, NE, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
+Some states let local governments report on a cash or regulatory basis instead of GAAP. The statements in those reports leave out debts and pensions, so the five metrics above cannot be computed. 2,411 governments are scored on four indicators instead: 371 in Kansas, 155 in New Jersey and 1,885 in 25 other states (AR, IA, ID, IL, IN, KY, MO, MS, ND, NE, OH, OK, OR, PA, SD, VT, WA, WV, WY). The site shows them as hollow dots, tags them in the list, and explains the difference on each government's page. Governments in these states that report under GAAP keep the standard score.
 
 | Indicator | Points | 0 points at | Full points at |
 |---|---|---|---|
@@ -467,3 +467,4 @@ Checking the links also found scores that rested on the wrong file. On December 
 - **Pomfret, CT** was assigned to the wrong planning region in the Census crosswalk. `weekly.py` now uses the Northeastern Connecticut region.
 - **Not scored.** Natural Bridge, AL (a form with no statements); Fair Grove, MO, Oak Harbor, OH, and Gas City and Royal Center, IN (pension liability not in the report); West College Corner, IN (USDA debt is mentioned but no balance is given). Old Bridge, NJ was already on the map as Old Bridge Township.
 - `scripts/altrows.py` adds governments on the Kansas and New Jersey methods.
+- **Union County (61.3) and Camden County (51.8), NJ** were added later the same day from their 2025 and 2024 audits. All 21 New Jersey counties are now scored, and the map shows 12,931.
