@@ -37,6 +37,7 @@ def main(folder):
     for g in G.values(): out[g['pid']]={k:g[k] for k in ('pid','st','name','type','pop','region','fips','loc') if k in g}
     lost=[]
     for e in E:
+        if e['type']=='State': continue   # scored by states.py
         u=w.find(e['st'],e['name'],e['region']) or w.find(e['st'],bare(e['name']),e['region']); u=[x for x in u if (x['t']=='1')==(e['type']=='County') or x['cty'] is None or len(u)==1 and e['type'] in('County','Municipio')][:1]
         if not u: lost.append((e['st'],e['name'])); continue
         p=u[0]['pid']

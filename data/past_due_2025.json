@@ -1538,5 +1538,35 @@
 "evidence": "The Auditor of Public Accounts marks the 2025 report “Delayed”",
 "source": "https://www.apa.virginia.gov/local-government/reports",
 "checked": "2027-01-01"
+},
+{
+"st": "AZ",
+"name": "State of Arizona",
+"region": "Statewide",
+"due": "2026-03-31",
+"law": "2 CFR 200.512 (federal single audit, nine months after the fiscal year ends)",
+"evidence": "The state’s list of single audits ends with fiscal year 2024",
+"source": "https://gao.az.gov/financials/single-audit",
+"checked": "2027-01-01"
+},
+{
+"st": "NV",
+"name": "State of Nevada",
+"region": "Statewide",
+"due": "2026-03-31",
+"law": "2 CFR 200.512 (federal single audit, nine months after the fiscal year ends)",
+"evidence": "The State Controller’s list of annual reports ends with fiscal year 2024",
+"source": "https://www.controller.nv.gov/financial-reports/annual-comprehensive-financial-report-acfr/",
+"checked": "2027-01-01"
+},
+{
+"st": "OK",
+"name": "State of Oklahoma",
+"region": "Statewide",
+"due": "2026-03-31",
+"law": "2 CFR 200.512 (federal single audit, nine months after the fiscal year ends)",
+"evidence": "The state’s list of annual reports ends with fiscal year 2024",
+"source": "https://oklahoma.gov/omes/divisions/central-accounting-reporting/financial-reporting/acfr-archives.html",
+"checked": "2027-01-01"
 }
 ]

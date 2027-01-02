@@ -17,7 +17,7 @@ def places():
     """{(state, name): (BLS area code to try first, second)} for every government on the map that BLS may cover"""
     R={r['CENSUS_ID_PID6']:r for r in csv.DictReader(io.TextIOWrapper(gzip.open(w.D('data','census_general_purpose_2026.csv.gz')),encoding='utf8'))}; out={}; no=[]
     for e in w.rj(w.STORE):
-        if e['type']=='County' or e['st']=='PR' or not(e['st'] in NE or (e['pop'] or 0)>=MIN): continue
+        if e['type'] in('County','State') or e['st']=='PR' or not(e['st'] in NE or (e['pop'] or 0)>=MIN): continue
         k=(e['st'],e['name']); h=[u for u in w.find(e['st'],e['name'],e['region']) if u['t']!='1']; h=[u for u in h if u['pop']==e['pop']] or h; ids={u['pid'] for u in h}
         if k in BY: c=BY[k]
         elif len(ids)==1: r=R[ids.pop()]; c=r['FIPS_STATE']+r['FIPS_PLACE']

@@ -6,22 +6,22 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Latest available fiscal health scores for 12,932 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
+<meta name="description" content="Latest available fiscal health scores for 12,982 US states, cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fiscalhealth.publicsectorcredit.org/">
-<meta property="og:title" content="Fiscal Health Scores for US Local Governments">
-<meta property="og:description" content="Latest available fiscal health scores for 12,932 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
+<meta property="og:title" content="Fiscal Health Scores for US State and Local Governments">
+<meta property="og:description" content="Latest available fiscal health scores for 12,982 US states, cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
 <meta property="og:image" content="https://fiscalhealth.publicsectorcredit.org/social-card.png?v=7773">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="US map with green, yellow and red dots showing fiscal health scores for 12,932 cities, towns, villages, boroughs, counties, parishes and townships">
+<meta property="og:image:alt" content="US map with green, yellow and red dots showing fiscal health scores for 12,982 states, cities, towns, villages, boroughs, counties, parishes and townships">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@marcjoffe">
-<meta name="twitter:title" content="Fiscal Health Scores for US Local Governments">
-<meta name="twitter:description" content="Latest available fiscal health scores for 12,932 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
+<meta name="twitter:title" content="Fiscal Health Scores for US State and Local Governments">
+<meta name="twitter:description" content="Latest available fiscal health scores for 12,982 US states, cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
 <meta name="twitter:image" content="https://fiscalhealth.publicsectorcredit.org/social-card.png?v=7773">
-<title>Fiscal Health Scores for US Local Governments</title>
-<meta name="claude:search" content="An interactive US map of the latest available fiscal health scores for 12,932 cities, towns, villages, boroughs, counties, parishes and townships, with each government shown as a green, yellow or red dot by score. Hover a dot for its name and score, filter by category (cities, towns and villages; counties; townships), state or score band, search by name, and click through to a detail page that breaks the score into its metrics and lists the underlying financial and economic data. Also a municipal fiscal stress map, scorecard and drill-down dashboard.">
+<title>Fiscal Health Scores for US State and Local Governments</title>
+<meta name="claude:search" content="An interactive US map of the latest available fiscal health scores for 12,982 states, cities, towns, villages, boroughs, counties, parishes and townships, with each government shown as a green, yellow or red dot by score. Hover a dot for its name and score, filter by category (cities, towns and villages; counties; townships), state or score band, search by name, and click through to a detail page that breaks the score into its metrics and lists the underlying financial and economic data. Also a municipal fiscal stress map, scorecard and drill-down dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -58,8 +58,8 @@ header p{color:#c9d3ee;max-width:70ch;margin:.6em 0 0}
 </style>
 <header class="band">
   <div class="wrap">
-    <h1 id="headline">Fiscal Health Scores for US Local Governments</h1>
-    <p id="dek">Latest available fiscal health scores for 12,932 US cities, towns, villages, boroughs, counties, parishes and townships, built from each government's annual financial report plus Zillow home values and BLS employment. Each score comes from the government's newest report that could be scored, for fiscal years 2023 to 2026. If a newer report is past due under federal or state audit rules, we take off 5 points when the latest report is for 2024 and 10 points when it is for 2023. Scores run 0 to 100; below 50 signals financial vulnerability. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.</p>
+    <h1 id="headline">Fiscal Health Scores for US State and Local Governments</h1>
+    <p id="dek">Latest available fiscal health scores for 12,982 US states, cities, towns, villages, boroughs, counties, parishes and townships, built from each government's annual financial report plus Zillow home values and BLS employment. Each score comes from the government's newest report that could be scored, for fiscal years 2023 to 2026. If a newer report is past due under federal or state audit rules, we take off 5 points when the latest report is for 2024 and 10 points when it is for 2023. Scores run 0 to 100; below 50 signals financial vulnerability. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.</p>
     <div class="demo" role="note">Scoring inputs collected with AI and not yet manually reviewed.</div>
     <div class="kpis" id="kpis"></div>
     <p><a id="latelink" href="https://fiscalhealth.publicsectorcredit.org/late-filers.html" style="color:#fff;display:inline-block;padding:10px 0;font-weight:600">Suspected Late Filers: cities and counties with no 2025 audit found →</a><br><a id="aboutlink" href="https://fiscalhealth.publicsectorcredit.org/about.html" style="color:#fff;display:inline-block;padding:10px 0;font-weight:600">About this site →</a></p>
@@ -89,7 +89,7 @@ header p{color:#c9d3ee;max-width:70ch;margin:.6em 0 0}
 #map .cb,#map .sb,#map .hv{fill:none;stroke:var(--panel);stroke-width:.5;vector-effect:non-scaling-stroke}
 #map .sb{stroke-width:1.6}#map .sl,#map .hv{stroke:var(--ink)}#map .hv{stroke-width:2}
 #map .co{pointer-events:none}
-#map .st{cursor:zoom-in}
+#map .st{cursor:zoom-in}#map .st.has{cursor:pointer}#map.sts .st.has:hover{stroke:var(--ink);stroke-width:2}
 #map .prl{fill:var(--ink);opacity:.7;text-anchor:middle;pointer-events:none}
 .zoomwrap{position:sticky;top:12px;height:0;z-index:5}
 .zoomctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
@@ -152,7 +152,7 @@ th[aria-sort=descending] button::after{content:" ↓"}
       <div class="zhint" id="zhint">Use Ctrl + scroll (⌘ + scroll on Mac) to zoom the map</div>
       <p class="note" id="loading">Loading map and data…</p>
     </div>
-    <p class="note"><span id="nd">Each dot is one government. Hollow dots are governments</span><span id="nc" hidden>Each shape is one county. Striped shapes are counties</span> scored with a <a href="#method" id="mlink" style="color:inherit">different system</a>, because their reports do not follow GAAP; the rest use the <a href="#standard" style="color:inherit">standard system</a>. <span id="ng" hidden>Gray counties have no score yet, have no separate county government, or are hidden by the filters. </span>Hover for its name and score; click for the full scoring detail. Zoom with the + and − buttons, Ctrl/⌘ + scroll, a pinch, double-clicking a spot (Shift + double-click zooms out), or by clicking <span id="nz">a state</span>, and drag to pan. Searching zooms the map to the matching governments.</p>
+    <p class="note"><span id="nd">Each dot is one government. Hollow dots are governments</span><span id="nc" hidden>Each shape is one county. Striped shapes are counties</span><span id="nx" hidden>Each state is colored by the score of its own state government, not its cities and counties. All states use the <a href="#standard" style="color:inherit">standard system</a>. Gray states are hidden by the filters or have no score for the chosen year. </span><span id="nr"> scored with a <a href="#method" id="mlink" style="color:inherit">different system</a>, because their reports do not follow GAAP; the rest use the <a href="#standard" style="color:inherit">standard system</a>. </span><span id="ng" hidden>Gray counties have no score yet, have no separate county government, or are hidden by the filters. </span>Hover for its name and score; click for the full scoring detail. Zoom with the + and − buttons, Ctrl/⌘ + scroll, a pinch, double-clicking a spot (Shift + double-click zooms out), or by clicking <span id="nz">a state</span>, and drag to pan. Searching zooms the map to the matching governments.</p>
     <section id="results">
       <div class="rhead"><h2 id="rtitle">Ranked list</h2><label>Sort by <select id="sort"></select></label></div>
       <div class="scroll">
@@ -241,7 +241,7 @@ footer .wrap{padding-bottom:64px}
   <div class="wrap">
     <p><strong>Demonstration project:</strong> inputs have not been fully checked and should not be relied upon. Questions or corrections: <a href="mailto:marc@publicsectorcredit.org" style="color:inherit">marc@publicsectorcredit.org</a>.</p>
     <p>Method: five metrics scored linearly between a zero-point and a full-point value and capped (Warning Signs method): unrestricted net position / expenses (20), long-term liabilities / revenues (30), General Fund committed + assigned + unassigned balance / GF expenditures (30, on a lower scale above 250,000 people), one-year home value change (10) and one-year employment change (10). The 2,412 governments that do not report under GAAP are scored on <a href="#method" style="color:inherit">four different indicators</a>.</p>
-    <p>Sources: annual financial reports of cities, towns, villages, boroughs, counties, parishes and townships for fiscal years ending in 2023 to 2026 (California entities from the supplied extraction file; others hand- or script-extracted from acfrs.reason.org, plus a supplied fiscal-health-inputs.csv for the CSV additions), Zillow Home Value Index, and BLS Local Area Unemployment Statistics. Kansas and New Jersey: 2025 regulatory-basis reports, and New Jersey Division of Taxation equalized valuations for 2022 and 2025. Other non-GAAP states: 2025 cash-basis or regulatory reports and, where noted, state retirement system reports. Puerto Rico: municipio financial statements for the year ended June 30, 2025, and the FHFA house price index for the whole island, because Zillow does not cover it. Six municipios (Cataño, Cayey, Guayama, Salinas, Toa Alta and Vega Baja) do not report a pension liability; we estimate it from their retiree benefit payments, and their pages say so. Big cities are those with a 2024 Census population of 100,000 or more. The smaller-cities sample was extracted more lightly than the large-city sample, and CSV figures are used as supplied, except that for 233 CSV entities lacking long-term liabilities those were extracted by script from the ACFR's Statement of Net Position and not individually reviewed.</p>
+    <p>Sources: annual financial reports of states, cities, towns, villages, boroughs, counties, parishes and townships for fiscal years ending in 2023 to 2026 (California entities from the supplied extraction file; others hand- or script-extracted from acfrs.reason.org, plus a supplied fiscal-health-inputs.csv for the CSV additions), Zillow Home Value Index, and BLS Local Area Unemployment Statistics. Kansas and New Jersey: 2025 regulatory-basis reports, and New Jersey Division of Taxation equalized valuations for 2022 and 2025. Other non-GAAP states: 2025 cash-basis or regulatory reports and, where noted, state retirement system reports. Puerto Rico: municipio financial statements for the year ended June 30, 2025, and the FHFA house price index for the whole island, because Zillow does not cover it. Six municipios (Cataño, Cayey, Guayama, Salinas, Toa Alta and Vega Baja) do not report a pension liability; we estimate it from their retiree benefit payments, and their pages say so. Big cities are those with a 2024 Census population of 100,000 or more. The smaller-cities sample was extracted more lightly than the large-city sample, and CSV figures are used as supplied, except that for 233 CSV entities lacking long-term liabilities those were extracted by script from the ACFR's Statement of Net Position and not individually reviewed.</p>
   <p id="center">This site is a project of the <a href="https://projects.propublica.org/nonprofits/organizations/465149449" style="color:inherit">Center for Municipal Finance</a>, a 501(c)(3) nonprofit in Walnut Creek, California.</p>
   </div>
 </footer>
@@ -350,9 +350,9 @@ const TERMS={
  'House price index, end':'The Federal Housing Finance Agency house price index for all of Puerto Rico, second quarter of 2025.',
  'Zillow home value, start':'The typical home value 12 months before the fiscal year ended.',
  'Zillow home value, end':'The typical home value in the last month of the fiscal year.',
- 'Employment area':'The area whose employment figures are used: the municipality itself where BLS publishes it, otherwise its county.'};
+ 'Employment area':'The area whose employment figures are used: the municipality itself where BLS publishes it, otherwise its county. For a state, the whole state.'};
 // the data still splits cities by size; the page shows them as one category
-const CITY='City, town or village',SAMPLES=[['All','All'],[CITY,'Cities, Towns & Villages'],['County','Counties'],['Township','Townships']];
+const CITY='City, town or village',SAMPLES=[['All','All'],[CITY,'Cities, Towns & Villages'],['County','Counties'],['Township','Townships'],['State','States']];
 const STATE=Object.fromEntries('AL:Alabama,AK:Alaska,AZ:Arizona,AR:Arkansas,CA:California,CO:Colorado,CT:Connecticut,DE:Delaware,DC:District of Columbia,FL:Florida,GA:Georgia,HI:Hawaii,ID:Idaho,IL:Illinois,IN:Indiana,IA:Iowa,KS:Kansas,KY:Kentucky,LA:Louisiana,ME:Maine,MD:Maryland,MA:Massachusetts,MI:Michigan,MN:Minnesota,MS:Mississippi,MO:Missouri,MT:Montana,NE:Nebraska,NV:Nevada,NH:New Hampshire,NJ:New Jersey,NM:New Mexico,NY:New York,NC:North Carolina,ND:North Dakota,OH:Ohio,OK:Oklahoma,OR:Oregon,PA:Pennsylvania,PR:Puerto Rico,RI:Rhode Island,SC:South Carolina,SD:South Dakota,TN:Tennessee,TX:Texas,UT:Utah,VT:Vermont,VA:Virginia,WA:Washington,WV:West Virginia,WI:Wisconsin,WY:Wyoming'.split(',').map(s=>s.split(':')));
 const BANDS=[{k:'g',label:'70 and up',test:s=>s>=70},{k:'y',label:'50 to 69',test:s=>s>=50&&s<70},{k:'r',label:'Below 50',test:s=>s<50}];
 const COL={g:'#1a9850',y:'#f2b705',r:'#d73027'};
@@ -380,7 +380,7 @@ const loadHist=()=>loadHist.p=loadHist.p||fetch('history.json').then(r=>r.json()
 // change from the year before, for the score on show; none if the two years use different scoring systems
 const chg=e=>{const n=E[e.id],L=[[n.fy,n.score,n.alt],...(n.prev||[])],p=L.find(x=>x[0]<e.fy);return p&&(p[2]||'')===(e.alt||'')?{d:Math.round((e.score-p[1])*10)/10,y:p[0]}:null};
 // an old score: what was taken off for a past-due report, or that nothing was
-const lateT=e=>e.ded?`<p class="meta"><strong>Late report: ${e.ded.toFixed(1)} points taken off.</strong> The financial score is ${e.fin.toFixed(1)}. ${e.pd?`State law requires an audit, and the one for fiscal year 2025 was due ${new Date(e.pd[0]+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}. ${esc(e.pd[1])} (checked January 1, 2027).`:'The fiscal year 2025 report is past due.'} The latest one we scored is for fiscal year ${e.fy}. ${e.pd?`<a href="${esc(e.pd[2])}" target="_blank" rel="noopener">See the state\u2019s page</a>`:'<a href="late-filers.html">See the late filers list</a>'}</p>`:e.fy<2025&&!e.newer&&E[e.id].fy===e.fy?`<p class="meta">Latest report found: fiscal year ${e.fy}. No points were taken off, because we have no evidence that a newer report is past due.</p>`:'';
+const lateT=e=>e.ded?`<p class="meta"><strong>Late report: ${e.ded.toFixed(1)} points taken off.</strong> The financial score is ${e.fin.toFixed(1)}. ${e.pd?`${e.pd[3]?'Federal rules require':'State law requires'} an audit, and the one for fiscal year 2025 was due ${new Date(e.pd[0]+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}. ${esc(e.pd[1])} (checked January 1, 2027).`:'The fiscal year 2025 report is past due.'} The latest one we scored is for fiscal year ${e.fy}. ${e.pd?`<a href="${esc(e.pd[2])}" target="_blank" rel="noopener">${e.pd[3]?'See the source':'See the state\u2019s page'}</a>`:'<a href="late-filers.html">See the late filers list</a>'}</p>`:e.fy<2025&&!e.newer&&E[e.id].fy===e.fy?`<p class="meta">Latest report found: fiscal year ${e.fy}. No points were taken off, because we have no evidence that a newer report is past due.</p>`:'';
 const chgT=c=>c?(c.d>0?'+':c.d<0?'\u2212':'')+Math.abs(c.d).toFixed(1):'\u2014';
 const link=e=>'e-'+e.id+(E[e.id].fy===e.fy?'':'-'+e.fy);
 const noComma=s=>s.replace(/,/g,' ').replace(/\s+/g,' ').trim(),hay=e=>noComma(fold(e.name+' '+e.st+(e.st==='PR'?' puerto rico':'')));
@@ -394,7 +394,7 @@ function kpis(){
 }
 
 // the map is one picture to screen readers and the keyboard, which use the list below it. With a label on each of
-// 12,932 dots, browsers with accessibility support on froze for half a minute while loading
+// 12,982 dots, browsers with accessibility support on froze for half a minute while loading
 const svg=d3.select('#map'),tip=$('tip'),zg=svg.append('g').attr('aria-hidden','true'),gs=zg.append('g'),gk=zg.append('g'),gc=zg.append('g');
 let proj,bounds,W0=0,H0=0,R=4,K=1;
 const zoom=d3.zoom().scaleExtent([1,40])
@@ -485,6 +485,18 @@ function geo(W,H){
   const path=f=>f.id==='72'?prPath(f):usPath(f),D=new Map(states.features.map(f=>[f,path(f)]));path.bounds=f=>(f.id==='72'?prPath:usPath).bounds(f);
   return {W,us,box,path,d:f=>D.get(f),proj:p=>p[1]<19&&p[0]>-68&&p[0]<-65?pr(p):us(p)};
 }
+// in the States view each state's own shape is filled with its score's color
+let stBy=new Map();
+function drawStates(){
+  const by=sample==='State';svg.classed('sts',by);stBy=new Map(by?visible().map(e=>[STATE[e.st],e]):[]);
+  gs.selectAll('path.st').style('fill',f=>{const d=stBy.get(f.properties.name);return d?COL[band(d.score)]:null}).classed('has',f=>stBy.has(f.properties.name));
+  $('nx').hidden=!by;if(by){$('nd').hidden=$('nc').hidden=$('ng').hidden=true;$('nz').textContent='a gray state'}$('nr').hidden=by;
+  return by;
+}
+function stOver(ev,f){
+  if(sample!=='State'||ev.buttons)return;const d=stBy.get(f.properties.name);
+  showTip(svg.node(),d,d?null:`<b>${esc(f.properties.name)}</b>${f.properties.name===STATE.DC?'Scored with the cities':f.id==='72'?'Not scored yet':'No score for this year, or hidden by the filters'}`,ev);
+}
 function draw(){
   if(!states)return;
   const W=svg.node().clientWidth||900,H=Math.round(W*0.62);
@@ -494,12 +506,13 @@ function draw(){
   if(!GEO||GEO.W!==W)GEO=geo(W,H);
   const {us,box,path}=GEO;proj=GEO.proj;bounds=path.bounds;
   gs.selectAll('path.st').data(states.features).join('path').attr('class',f=>st&&f.properties.name===STATE[st]?'st sel':'st').attr('d',GEO.d)
-    .on('click',(ev,f)=>{const b=path.bounds(f);zoomTo([b[0],b[1]],20)});
+    .on('click',(ev,f)=>{const d=sample==='State'&&stBy.get(f.properties.name);if(d){location.hash=link(d);return}const b=path.bounds(f);zoomTo([b[0],b[1]],20)})
+    .on('pointermove',stOver).on('pointerleave',()=>{if(sample==='State')tip.style.opacity=0});
   gs.selectAll('text').data(['Puerto Rico']).join('text').attr('class','prl').attr('x',(box[0][0]+box[1][0])/2).attr('y',box[0][1]-5).style('display',W<600?'none':null).text(d=>d);
   const r=R=Math.max(3.2,Math.min(6,W/170));
-  if(drawCty(us)){restyle();if(resized&&st)zoomHome(0);return}
-  const V=visible().sort((a,b)=>b.score-a.score);
-  gc.selectAll('circle').data(V,d=>d.id).join('circle')
+  const cty=drawCty(us),by=drawStates();if(cty){restyle();if(resized&&st)zoomHome(0);return}
+  const V=visible().filter(e=>e.cat!=='State').sort((a,b)=>b.score-a.score);
+  gc.selectAll('circle').data(by?[]:V,d=>d.id).join('circle')
     .attr('cx',d=>(proj([d.lon,d.lat])||[-99,-99])[0]).attr('cy',d=>(proj([d.lon,d.lat])||[-99,-99])[1])
     .attr('r',r).attr('class',d=>d.alt?'alt':null).style('--c',d=>COL[band(d.score)]).attr('fill',d=>COL[band(d.score)])
     .on('mouseenter',function(ev,d){d3.select(this).attr('r',r*1.8/Math.pow(K,0.8)).raise();showTip(this,d)})
@@ -592,14 +605,14 @@ function compare(n){
   for(const [id,k] of [['ya','a'],['yb','b']])if($(id))$(id).onchange=ev=>{cmp[k]=+ev.target.value;if(cmp.a===cmp.b)cmp[k==='a'?'b':'a']=Y.find(y=>y!==cmp[k]);if(cmp.a>cmp.b)[cmp.a,cmp.b]=[cmp.b,cmp.a];compare(n)};
 }
 // Where the score stands among governments of the same kind that are scored the same way, for the same choice of year
-const PB=[0,5000,25000,100000,250000,Infinity],PL=['fewer than 5,000 people','5,000 to 24,999 people','25,000 to 99,999 people','100,000 to 249,999 people','250,000 or more people'],KIND={[CITY]:'cities, towns and villages',County:'counties',Township:'townships'};
+const PB=[0,5000,25000,100000,250000,Infinity],PL=['fewer than 5,000 people','5,000 to 24,999 people','25,000 to 99,999 people','100,000 to 249,999 people','250,000 or more people'],KIND={State:'states',[CITY]:'cities, towns and villages',County:'counties',Township:'townships'};
 function peers(e){
   const all=(e===E[e.id]?E:E.map(n=>yearOf(n,e.fy)).filter(Boolean)).filter(x=>x.cat===e.cat&&(x.alt||'')===(e.alt||'')),kind=KIND[e.cat];if(!kind)return '';
   const line=(L,t)=>{if(L.length<20)return '';const m=L.filter(x=>x.score<e.score).length,p=100*m/L.length,n=L.length.toLocaleString('en-US');
     return `<li>${!m?'Lowest score':p<1?'Scored in the lowest 1%':`Scored higher than <strong>${Math.floor(p)}%</strong>`} of the ${n} ${kind} ${t}</li>`};
   const k=e.pop?PB.findIndex(b=>e.pop<b)-1:-1;
-  const a=e.alt==='CB'?line(all.filter(x=>x.st===e.st),`in ${STATE[e.st]} scored with this system`):line(all,e.alt?`in ${STATE[e.st]} scored with this system`:'on the standard system');
-  const b=!e.alt&&k>=0?line(all.filter(x=>x.pop>=PB[k]&&x.pop<PB[k+1]),'with '+PL[k]):'',c=e.alt?'':line(all.filter(x=>x.st===e.st),`in ${STATE[e.st]}`);
+  const a=e.alt==='CB'?line(all.filter(x=>x.st===e.st),`in ${STATE[e.st]} scored with this system`):line(all,e.alt?`in ${STATE[e.st]} scored with this system`:e.cat==='State'?'':'on the standard system');
+  const b=!e.alt&&k>=0&&e.cat!=='State'?line(all.filter(x=>x.pop>=PB[k]&&x.pop<PB[k+1]),'with '+PL[k]):'',c=e.alt?'':line(all.filter(x=>x.st===e.st),`in ${STATE[e.st]}`);
   return a||b||c?`<div class="peers"><strong>Compared with similar governments</strong><ul>${b}${c}${a}</ul></div>`:''}
 function detail(e){
   const b=band(e.score),I=e.inp,PP=PA[e.alt]||P,AB=ABA[e.alt]||ABOUT,pc=PP.map((p,i)=>(e.pts[i]??0)/p.w);
@@ -652,7 +665,7 @@ async function route(){
   const c=w==='compare'&&HIST,e=n&&(w&&!c&&yearOf(n,+w)||n);
   $('mapview').style.display=e?'none':'';$('detail').style.display=e?'block':'none';
   if(e){c?compare(n):detail(e);document.title=e.name+' fiscal health';window.scrollTo(0,0);$('back').focus({preventScroll:true})}
-  else{document.title='Fiscal Health Scores for US Local Governments';tip.style.opacity=0;draw();if(/^#(method|standard)$/.test(location.hash))$(location.hash.slice(1)).scrollIntoView()}
+  else{document.title='Fiscal Health Scores for US State and Local Governments';tip.style.opacity=0;draw();if(/^#(method|standard)$/.test(location.hash))$(location.hash.slice(1)).scrollIntoView()}
 }
 
 $('samples').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;sample=t.dataset.s;shapes=false;for(const x of $('samples').children)x.setAttribute('aria-pressed',x===t);refresh()});
@@ -680,7 +693,7 @@ let roT=0;const ro=new ResizeObserver(()=>{cancelAnimationFrame(roT);roT=request
 
 Promise.all([fetch('states.json').then(r=>r.json()),fetch('entities.json').then(r=>r.json()),fetch('court-cases.json').then(r=>r.json()).catch(()=>({}))]).then(([topo,ents,court])=>{COURT=court;
   states=topojson.feature(topo,topo.objects.states);{const f=states.features.find(f=>f.id==='72');if(f)f.geometry.coordinates=f.geometry.coordinates.filter(p=>p[0].every(c=>c[0]>-67.5))}E=ents;for(const e of E)if(/ City$/.test(e.cat))e.cat=CITY;
-  $('state').innerHTML+=[...new Set(E.map(e=>e.st))].sort((a,b)=>COLL.compare(STATE[a],STATE[b])).map(s=>`<option value="${s}">${STATE[s]}</option>`).join('');st=$('state').value;{const n={};for(const e of E)for(const y of yearsOf(e))n[y]=(n[y]||0)+1;$('fy').innerHTML+=Object.keys(n).sort().reverse().map(y=>`<option value="${y}">Fiscal year ${y} (${n[y].toLocaleString('en-US')})</option>`).join('');fy='';$('fy').value=''}$('dek').textContent=`Latest available fiscal health scores for ${E.length.toLocaleString('en-US')} US cities, towns, villages, boroughs, counties, parishes and townships, built from each government's annual financial report plus Zillow home values and BLS employment. Each score comes from the government's newest report that could be scored, for fiscal years 2023 to 2026. If a newer report is past due under federal or state audit rules, we take off 5 points when the latest report is for 2024 and 10 points when it is for 2023. Scores run 0 to 100; below 50 signals financial vulnerability. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.`;$('loading').remove();refresh();route();
+  $('state').innerHTML+=[...new Set(E.map(e=>e.st))].sort((a,b)=>COLL.compare(STATE[a],STATE[b])).map(s=>`<option value="${s}">${STATE[s]}</option>`).join('');st=$('state').value;{const n={};for(const e of E)for(const y of yearsOf(e))n[y]=(n[y]||0)+1;$('fy').innerHTML+=Object.keys(n).sort().reverse().map(y=>`<option value="${y}">Fiscal year ${y} (${n[y].toLocaleString('en-US')})</option>`).join('');fy='';$('fy').value=''}$('dek').textContent=`Latest available fiscal health scores for ${E.length.toLocaleString('en-US')} US states, cities, towns, villages, boroughs, counties, parishes and townships, built from each government's annual financial report plus Zillow home values and BLS employment. Each score comes from the government's newest report that could be scored, for fiscal years 2023 to 2026. If a newer report is past due under federal or state audit rules, we take off 5 points when the latest report is for 2024 and 10 points when it is for 2023. Scores run 0 to 100; below 50 signals financial vulnerability. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.`;$('loading').remove();refresh();route();
 }).catch(err=>{$('loading').textContent='The map data could not be loaded. Please reload the page.'});
 }
 </script>

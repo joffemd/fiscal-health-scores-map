@@ -44,7 +44,7 @@ def deduct(R):
     for e in old:
         on=any(u['pid'] in late for u in w.find(e['st'],e['name'],e['region'])[:1]); x=law.get((e['st'],e['name'],e['region']))
         if on or x:
-            if not on: e['pd']=[x['due'],x['evidence'],x['source']]
+            if not on: e['pd']=[x['due'],x['evidence'],x['source']]+(['f'] if x.get('law','').startswith('2 CFR') else [])
             e['fin']=e['score']; e['ded']=5 if max(e['fy'],e.get('newer',0))==2024 else 10; e['score']=round(max(0,e['fin']-e['ded']),1)
 def build():
     p=os.path.join(ROOT,'entities.json'); old=[key(e) for e in json.load(open(p,encoding='utf-8'))] if os.path.exists(p) else []
