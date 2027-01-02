@@ -147,7 +147,7 @@ th[aria-sort=descending] button::after{content:" ↓"}
     </div>
     <div class="mapbox">
       <div class="zoomwrap"><div class="zoomctl" role="group" aria-label="Map zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zreset" class="rs" aria-label="Reset zoom">Reset</button></div></div>
-      <svg id="map" role="img" aria-label="US map of fiscal health scores"></svg>
+      <svg id="map" role="img" aria-label="US map of fiscal health scores. The list below the map has the same governments."></svg>
       <div id="tip" role="tooltip"></div>
       <div class="zhint" id="zhint">Use Ctrl + scroll (⌘ + scroll on Mac) to zoom the map</div>
       <p class="note" id="loading">Loading map and data…</p>
@@ -393,7 +393,9 @@ function kpis(){
   $('kpis').innerHTML=[[L.length,'governments'],[c.g,'<span class="dot" style="background:'+COL.g+'"></span>score 70+'],[c.y,'<span class="dot" style="background:'+COL.y+'"></span>score 50–69'],[c.r,'<span class="dot" style="background:'+COL.r+'"></span>score below 50'],[med.toFixed(1),'median score'+(alt?' (standard system)':'')]].map(([b,s])=>`<div class="kpi"><b>${typeof b==='number'?b.toLocaleString('en-US'):b}</b><span>${s}</span></div>`).join('');
 }
 
-const svg=d3.select('#map'),tip=$('tip'),zg=svg.append('g'),gs=zg.append('g'),gk=zg.append('g'),gc=zg.append('g');
+// the map is one picture to screen readers and the keyboard, which use the list below it. With a label on each of
+// 12,870 dots, browsers with accessibility support on froze for half a minute while loading
+const svg=d3.select('#map'),tip=$('tip'),zg=svg.append('g').attr('aria-hidden','true'),gs=zg.append('g'),gk=zg.append('g'),gc=zg.append('g');
 let proj,bounds,W0=0,H0=0,R=4,K=1;
 const zoom=d3.zoom().scaleExtent([1,40])
   .filter(ev=>{if(ev.type==='wheel'){if(ev.ctrlKey||ev.metaKey)return true;flashHint();return false}return !ev.button})
@@ -499,12 +501,10 @@ function draw(){
   const V=visible().sort((a,b)=>b.score-a.score);
   gc.selectAll('circle').data(V,d=>d.id).join('circle')
     .attr('cx',d=>(proj([d.lon,d.lat])||[-99,-99])[0]).attr('cy',d=>(proj([d.lon,d.lat])||[-99,-99])[1])
-    .attr('r',r).attr('class',d=>d.alt?'alt':null).style('--c',d=>COL[band(d.score)]).attr('fill',d=>COL[band(d.score)]).attr('tabindex',0).attr('role','link')
-    .attr('aria-label',d=>`${d.name}, ${d.st}: score ${d.score.toFixed(0)}${d.alt?', different scoring system':''}`)
-    .on('mouseenter focus',function(ev,d){d3.select(this).attr('r',r*1.8/Math.pow(K,0.8)).raise();showTip(this,d)})
-    .on('mouseleave blur',function(){d3.select(this).attr('r',r/Math.pow(K,0.8));tip.style.opacity=0})
-    .on('click',(ev,d)=>{location.hash=link(d)})
-    .on('keydown',(ev,d)=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();location.hash=link(d)}});
+    .attr('r',r).attr('class',d=>d.alt?'alt':null).style('--c',d=>COL[band(d.score)]).attr('fill',d=>COL[band(d.score)])
+    .on('mouseenter',function(ev,d){d3.select(this).attr('r',r*1.8/Math.pow(K,0.8)).raise();showTip(this,d)})
+    .on('mouseleave',function(){d3.select(this).attr('r',r/Math.pow(K,0.8));tip.style.opacity=0})
+    .on('click',(ev,d)=>{location.hash=link(d)});
   restyle();if(resized&&st)zoomHome(0);
 }
 let qT;function zoomToMatches(){
