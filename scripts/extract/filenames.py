@@ -16,3 +16,8 @@ def clean(f):
     n=re.sub(r'\s+(city|town|village|borough|township|charter township|county|parish)\s+of$',lambda m:' '+m.group(1) if m.group(1).lower() in('county','parish','township','charter township') else '',n.strip(),flags=re.I)
     n=re.sub(r'\s*,\s*$','',n)
     return st,(n+' '+cty).strip()
+def special(f):
+    """True if a file name belongs to a special-purpose unit. A name on the Census list is a real government, whatever words it has:
+    Winthrop Harbor, State Center and Fair Lawn were skipped until January 1, 2027."""
+    if not BAD.search(f[3:]): return False
+    st,n=clean(f); return not find(st,n)

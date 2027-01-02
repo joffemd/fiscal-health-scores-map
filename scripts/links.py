@@ -78,7 +78,7 @@ def main():
     BY=C.defaultdict(list)
     for st,L in F.items():
         for f in sorted(L,key=lambda f:(len(f),f)):
-            if w.BAD.search(f[3:]): continue
+            if w.special(f): continue
             for u in unit(f)[:12]: BY[u['pid']].append(f)
     jobs=[]
     for e in E:

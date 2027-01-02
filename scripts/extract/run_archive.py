@@ -156,7 +156,7 @@ def main(root,out):
         if st=='PR' or st not in STN: continue
         for f in sorted(os.listdir(root+'/General Purpose/'+st)):
             if not f.lower().endswith('.pdf') or f in have: continue
-            if BAD.search(f[3:]): c['special']+=1; continue
+            if special(f): c['special']+=1; continue
             s,n=clean(f); mm=re.match(r'^(.*\b(?:township|town|city|village)\b),\s*(.+ county)$',n,re.I); h=find(s,mm.group(1),mm.group(2)) if mm else find(s,n)
             if h and all(u['pid'] in done for u in h): c['already scored']+=1; continue
             L.append((root+'/General Purpose/'+st+'/'+f,st,n,[u['pid'] for u in h if u['pid'] not in done][:12]))

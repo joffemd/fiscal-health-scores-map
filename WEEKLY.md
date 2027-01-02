@@ -102,6 +102,8 @@ Reports on a cash or state-rules basis use a different scoring system. Outside K
     python scripts/cashrows.py rows.json
     python scripts/cashrows.py rows.json --save
 
+For Kansas and New Jersey, use `scripts/altrows.py` in the same way; the top of the script shows the format. If Zillow has no usable home values for an Alaska government or its borough, use Zillow's statewide Alaska series (Marc approved this on January 1, 2027). Elsewhere, use the average of adjoining counties or towns, and say so in the note.
+
 Figures that are complete but waiting for county employment or a home value are kept outside the repository, in the collector's `rescore` folder: `hand15.json` for `weekly.py --hand` and `cb16.json` for `cashrows.py`. Try both files each week; governments already on the map are skipped. Saving also updates the state counts in the README and on the page.
 
 Leave other cash-basis reports in review, and take the government off the late list if its 2025 report is valid.

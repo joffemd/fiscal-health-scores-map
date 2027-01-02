@@ -20,7 +20,7 @@ POP=[q for q in (r'C:\poppler\poppler-26.09.0\Library\bin\pdftotext.exe',r'C:\Pr
 PDF=os.environ.get('PDFTOTEXT') or (POP+[None])[0] or tool('pdftotext')  # Poppler first: the pdftotext that comes with Git loses the columns
 OFFICE=tool('soffice',r'C:\Program Files\LibreOffice\program\soffice.exe',r'C:\Program Files (x86)\LibreOffice\program\soffice.exe')
 if PDF: os.environ['PDFTOTEXT']=PDF
-from filenames import BAD,clean
+from filenames import BAD,clean,special
 from census import U,find,STN,REPO
 from identify import ident,altok
 import run_archive as ra
@@ -104,6 +104,8 @@ def reference():
             if x.get('hv'): x['hv']=(x['hv'][i:i+24]+[0]*24)[:24]
     for g in j['governments']:                      # the Census list leaves out a "City" that is part of these names
         if (g['st'],g['name']) in (('TX','Gun Barrel'),('CA','Sand'),('OH','Grove')): g['name']+=' City'
+    for g in j['governments']:                      # the Census crosswalk puts Pomfret in the wrong planning region
+        if g['pid']=='207643': g['region'],g['fips']='Northeastern Connecticut Planning Region','09150'
     CO={(a,b):x for a,b,x in j['counties']}; ZP={}
     for e in rj('entities.json'): ZP.setdefault((e['st'],e['region']),[]).append((e['lat'],e['lon']))
     for k,c in CO.items():                          # Connecticut's planning regions have no position of their own
@@ -277,7 +279,7 @@ def main():
                 if not f.lower().endswith('.pdf') or (a.only and a.only.lower() not in f.lower()): continue
                 p=os.path.join(root,st,f); size=str(os.path.getsize(p))
                 if (st,size) in old and not a.again: c['seen before']+=1; continue
-                if BAD.search(f[3:]): c['special-purpose']+=1; continue
+                if special(f): c['special-purpose']+=1; continue
                 n,h=named(st,f)
                 if f in USED or h and all(u['pid'] in done for u in h): c['already on the map']+=1; continue
                 L.append(((p,st,n,[u['pid'] for u in h if u['pid'] not in done][:12]),size))
