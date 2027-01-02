@@ -6,22 +6,22 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Latest available fiscal health scores for 12,870 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
+<meta name="description" content="Latest available fiscal health scores for 12,873 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fiscalhealth.publicsectorcredit.org/">
 <meta property="og:title" content="Fiscal Health Scores for US Local Governments">
-<meta property="og:description" content="Latest available fiscal health scores for 12,870 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
+<meta property="og:description" content="Latest available fiscal health scores for 12,873 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
 <meta property="og:image" content="https://fiscalhealth.publicsectorcredit.org/social-card.png?v=7773">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="US map with green, yellow and red dots showing fiscal health scores for 12,870 cities, towns, villages, boroughs, counties, parishes and townships">
+<meta property="og:image:alt" content="US map with green, yellow and red dots showing fiscal health scores for 12,873 cities, towns, villages, boroughs, counties, parishes and townships">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@marcjoffe">
 <meta name="twitter:title" content="Fiscal Health Scores for US Local Governments">
-<meta name="twitter:description" content="Latest available fiscal health scores for 12,870 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
+<meta name="twitter:description" content="Latest available fiscal health scores for 12,873 US cities, towns, villages, boroughs, counties, parishes and townships on an interactive map. A demonstration project by Marc Joffe.">
 <meta name="twitter:image" content="https://fiscalhealth.publicsectorcredit.org/social-card.png?v=7773">
 <title>Fiscal Health Scores for US Local Governments</title>
-<meta name="claude:search" content="An interactive US map of the latest available fiscal health scores for 12,870 cities, towns, villages, boroughs, counties, parishes and townships, with each government shown as a green, yellow or red dot by score. Hover a dot for its name and score, filter by category (cities, towns and villages; counties; townships), state or score band, search by name, and click through to a detail page that breaks the score into its metrics and lists the underlying financial and economic data. Also a municipal fiscal stress map, scorecard and drill-down dashboard.">
+<meta name="claude:search" content="An interactive US map of the latest available fiscal health scores for 12,873 cities, towns, villages, boroughs, counties, parishes and townships, with each government shown as a green, yellow or red dot by score. Hover a dot for its name and score, filter by category (cities, towns and villages; counties; townships), state or score band, search by name, and click through to a detail page that breaks the score into its metrics and lists the underlying financial and economic data. Also a municipal fiscal stress map, scorecard and drill-down dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +59,7 @@ header p{color:#c9d3ee;max-width:70ch;margin:.6em 0 0}
 <header class="band">
   <div class="wrap">
     <h1 id="headline">Fiscal Health Scores for US Local Governments</h1>
-    <p id="dek">Latest available fiscal health scores for 12,870 US cities, towns, villages, boroughs, counties, parishes and townships, built from each government's annual financial report plus Zillow home values and BLS employment. Each score comes from the government's newest report that could be scored, for fiscal years 2023 to 2026. If a newer report is past due under federal or state audit rules, we take off 5 points when the latest report is for 2024 and 10 points when it is for 2023. Scores run 0 to 100; below 50 signals financial vulnerability. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.</p>
+    <p id="dek">Latest available fiscal health scores for 12,873 US cities, towns, villages, boroughs, counties, parishes and townships, built from each government's annual financial report plus Zillow home values and BLS employment. Each score comes from the government's newest report that could be scored, for fiscal years 2023 to 2026. If a newer report is past due under federal or state audit rules, we take off 5 points when the latest report is for 2024 and 10 points when it is for 2023. Scores run 0 to 100; below 50 signals financial vulnerability. Governments that do not report under GAAP, including most in Kansas and New Jersey, are scored with a different system.</p>
     <div class="demo" role="note">Scoring inputs collected with AI and not yet manually reviewed.</div>
     <div class="kpis" id="kpis"></div>
     <p><a id="latelink" href="https://fiscalhealth.publicsectorcredit.org/late-filers.html" style="color:#fff;display:inline-block;padding:10px 0;font-weight:600">Suspected Late Filers: cities and counties with no 2025 audit found →</a><br><a id="aboutlink" href="https://fiscalhealth.publicsectorcredit.org/about.html" style="color:#fff;display:inline-block;padding:10px 0;font-weight:600">About this site →</a></p>
@@ -394,7 +394,7 @@ function kpis(){
 }
 
 // the map is one picture to screen readers and the keyboard, which use the list below it. With a label on each of
-// 12,870 dots, browsers with accessibility support on froze for half a minute while loading
+// 12,873 dots, browsers with accessibility support on froze for half a minute while loading
 const svg=d3.select('#map'),tip=$('tip'),zg=svg.append('g').attr('aria-hidden','true'),gs=zg.append('g'),gk=zg.append('g'),gc=zg.append('g');
 let proj,bounds,W0=0,H0=0,R=4,K=1;
 const zoom=d3.zoom().scaleExtent([1,40])
